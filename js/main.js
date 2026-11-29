@@ -28,13 +28,15 @@
   }
   function styleModal(modal) {
     if (!modal) return;
+    const overlayId = modal.closest('.about-overlay')?.id || '';
+    const isAdminModal = overlayId === 'admin-modal' || overlayId === 'update-modal';
     modal.style.position = "fixed";
     modal.style.zIndex = "2001";
     modal.style.display = "flex";
     modal.style.flexDirection = "column";
     modal.style.overflowY = "auto";
     modal.style.maxHeight = "85vh";
-    if (window.matchMedia && window.matchMedia("(max-width: 1024px)").matches) {
+    if (window.matchMedia && window.matchMedia("(max-width: 1024px)").matches && !isAdminModal) {
       modal.style.top = "auto";
       modal.style.right = "0";
       modal.style.bottom = "0";
@@ -47,7 +49,10 @@
       modal.style.left = "50%";
       modal.style.transform = "translate(-50%, -50%)";
       modal.style.width = "min(90vw, 500px)";
-      modal.style.maxWidth = "500px";
+      modal.style.maxWidth = isAdminModal ? "500px" : "500px";
+      if (window.matchMedia && window.matchMedia("(max-width: 1024px)").matches && isAdminModal) {
+        modal.style.maxHeight = "70vh";
+      }
     }
   }
   window.showOverlayModal = function (overlayId) {
@@ -631,14 +636,15 @@ function initNavbar(html) {
 }
 
 // 1. Render immediately from sessionStorage if available (eliminates the blink)
-const NAVBAR_CACHE_KEY = "holodeck_navbar_html_v1.9.29";
+const APP_VERSION = typeof CURRENT_VERSION !== "undefined" ? CURRENT_VERSION : "dev";
+const NAVBAR_CACHE_KEY = `holodeck_navbar_html_${APP_VERSION}`;
 const cachedNavbar = sessionStorage.getItem(NAVBAR_CACHE_KEY);
 if (cachedNavbar) {
   initNavbar(cachedNavbar);
 }
 
 // 2. Fetch fresh copy in background and update cache
-fetch("navbar.html?v=1.9.29")
+fetch(`navbar.html?v=${encodeURIComponent(APP_VERSION)}`)
   .then((response) => response.text())
   .then((data) => {
     sessionStorage.setItem(NAVBAR_CACHE_KEY, data);
