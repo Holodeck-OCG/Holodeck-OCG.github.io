@@ -1096,10 +1096,48 @@ dragArea.addEventListener("touchend", () => {
 
 function tapToggle(el) {
   if (window.innerWidth > 1199) return;
+  if (el.closest("#current-deck")) return;
 
   const cardId = el.getAttribute("data-id");
   if (cardId) openBottomSheet(cardId);
 }
+
+window.toggleAltArtInSheet = function (currentCardId) {
+  const baseId = currentCardId.split("_")[0];
+  const variants = window.cardVariants?.[baseId];
+  if (!variants || variants.length < 2) return;
+  const currentIndex = variants.indexOf(currentCardId);
+  const nextId = variants[(currentIndex + 1) % variants.length];
+
+  const deck = getDeck();
+  const deckIndex = deck.findIndex((c) => c.card_id === currentCardId);
+  if (deckIndex > -1) {
+    const nextCardData = masterCardPool.find((c) => c.card_id === nextId);
+    if (nextCardData) {
+      deck.splice(deckIndex, 1, nextCardData);
+      localStorage.setItem("ocgCustomDeck", JSON.stringify(deck));
+      renderDeck();
+    }
+  }
+
+  document.querySelectorAll(`.card-item[data-id="${currentCardId}"]`).forEach((cardElement) => {
+    const img = cardElement.querySelector("img");
+    const setPrefix = nextId.split("-")[0];
+    if (img && !img.classList.contains("holo-logo-loader")) img.src = `images/${setPrefix}/${nextId}.webp`;
+    cardElement.setAttribute("data-id", nextId);
+    const nextCard = masterCardPool.find((c) => c.card_id === nextId);
+    if (nextCard) {
+      cardElement.setAttribute("data-name", nextCard.card_name);
+      cardElement.querySelectorAll(".card-id, .proxy-stats").forEach((el) => (el.innerText = nextId));
+      cardElement.querySelectorAll(".list-sub").forEach((el) => {
+        const parts = el.innerText.split("•");
+        if (parts.length > 1) el.innerText = `${parts[0].trim()} • ${nextId}`;
+      });
+    }
+  });
+
+  openBottomSheet(nextId);
+};
 
 function openBottomSheet(cardId) {
   const card = masterCardPool.find((c) => c.card_id === cardId);
@@ -1114,8 +1152,8 @@ function openBottomSheet(cardId) {
   const level = safeBloom ? `[${safeBloom}] ` : "";
 
   let btnHtml = isSaved
-    ? `<button class="bookmark-btn saved" data-card-id="${escapeHtml(card.card_id)}" onclick="event.stopPropagation(); window.toggleBookmarkFromSheet('${escapeHtml(card.card_id)}')"><i class="ti ti-star-filled"></i></button>`
-    : `<button class="bookmark-btn unsaved" data-card-id="${escapeHtml(card.card_id)}" onclick="event.stopPropagation(); window.toggleBookmarkFromSheet('${escapeHtml(card.card_id)}')"><i class="ti ti-star"></i></button>`;
+    ? `<button class="bookmark-btn saved" data-card-id="${escapeHtml(card.card_id)}" onclick="event.stopPropagation(); window.toggleBookmarkFromSheet('${escapeHtml(card.card_id)}')" style="width:33px;height:33px;min-width:33px;min-height:33px;"><i class="ti ti-star-filled"></i></button>`
+    : `<button class="bookmark-btn unsaved" data-card-id="${escapeHtml(card.card_id)}" onclick="event.stopPropagation(); window.toggleBookmarkFromSheet('${escapeHtml(card.card_id)}')" style="width:33px;height:33px;min-width:33px;min-height:33px;"><i class="ti ti-star"></i></button>`;
 
   let hpHtml = card.hp
     ? `<div class="tl-hp" style="font-size: 22px; color: #FFD700; font-weight: 800; text-align: center; padding-top: 12px; margin-top: 12px; border-top: 1px solid var(--border-dim);">HP: ${escapeHtml(card.hp)}</div>`
@@ -1126,13 +1164,22 @@ function openBottomSheet(cardId) {
     ? card.thumbnail
     : `images/${setPrefix}/${card.card_id}.webp`;
 
+  const baseId = card.card_id.split("_")[0];
+  const hasAltArts = window.cardVariants && window.cardVariants[baseId] && window.cardVariants[baseId].length > 1;
+  const sheetAltBtn = hasAltArts
+    ? `<button class="btn-alt-toggle" aria-label="Switch Art" onclick="event.stopPropagation(); window.toggleAltArtInSheet('${escapeHtml(card.card_id)}')" title="Switch Art" style="top:6px;left:6px;width:28px;height:28px;min-width:28px;min-height:28px;padding:0;align-items:center;justify-content:center;border-radius:50%;"><i class="ti ti-refresh" style="font-size:12px;"></i></button>`
+    : "";
+
   
   const safeName = escapeHtml(card.card_name);
   const safeId = escapeHtml(card.card_id);
   
   document.getElementById("sheet-content").innerHTML = `
           <div style="display: flex; gap: 16px; margin-bottom: 20px;">
-              <img src="${imagePath}" style="width: 110px; border-radius: 8px; border: 1px solid var(--border-dim); object-fit: cover;" onerror="this.onerror=null; this.src='${fallbackImage}'"/>
+              <div style="position:relative; width:110px; flex-shrink:0;">
+                <img id="sheet-card-img" src="${imagePath}" style="width: 110px; border-radius: 8px; border: 1px solid var(--border-dim); object-fit: cover; display:block;" onerror="this.onerror=null; this.src='${fallbackImage}'"/>
+                ${sheetAltBtn}
+              </div>
               <div style="flex: 1;">
                   <div class="tl-header" style="margin-bottom: 8px; justify-content: flex-start; gap: 12px;">
                       <span class="tl-type badge ${typeClass}">${type.toUpperCase()}</span>
@@ -1283,6 +1330,30 @@ function updateVisitorCounter() {
 }
 
 updateVisitorCounter();
+
+window.toggleMobileFullView = function (btn) {
+  const panel = btn.closest(".panel-col");
+  if (!panel) return;
+  const isOpen = panel.classList.toggle("mobile-full-view");
+  const icon = btn.querySelector("i");
+  if (icon) icon.className = isOpen ? "ti ti-arrows-minimize" : "ti ti-arrows-maximize";
+  btn.setAttribute("aria-label", isOpen ? "Exit full view" : "Full view");
+  btn.setAttribute("title", isOpen ? "Exit full view" : "Full view");
+  document.body.style.overflow = document.querySelector(".panel-col.mobile-full-view") ? "hidden" : "";
+};
+
+window.addEventListener("resize", () => {
+  if (window.innerWidth > 1024) {
+    document.querySelectorAll(".panel-col.mobile-full-view").forEach((panel) => {
+      panel.classList.remove("mobile-full-view");
+      const btn = panel.querySelector(".btn-mobile-fullview");
+      const icon = btn?.querySelector("i");
+      if (icon) icon.className = "ti ti-arrows-maximize";
+      if (btn) { btn.setAttribute("aria-label", "Full view"); btn.setAttribute("title", "Full view"); }
+    });
+    if (!document.querySelector(".panel-col.mobile-full-view")) document.body.style.overflow = "";
+  }
+});
 
 // ── LAYOUT TOGGLE LOGIC ──
 window.toggleLayout = function (mode) {
