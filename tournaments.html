@@ -16,12 +16,12 @@
     />
     <link rel="icon" type="image/svg+xml" href="images/Holodeck-logo.svg.svg" />
     <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link rel="stylesheet" href="css/theme.css?v=1.9.9" />
-    <link rel="stylesheet" href="css/component.css?v=1.9.9" />
-    <link rel="stylesheet" href="css/tournaments.css?v=1.9.9" />
-    <link rel="stylesheet" href="css/polish.css?v=1.9.9" />
-    <script src="js/polish.js?v=1.9.9" defer></script>
-    <script type="module" src="js/tournaments.js?v=1.9.9"></script>
+    <link rel="stylesheet" href="css/theme.css?v=1.9.27" />
+    <link rel="stylesheet" href="css/component.css?v=1.9.27" />
+    <link rel="stylesheet" href="css/tournaments.css?v=1.9.27" />
+    <link rel="stylesheet" href="css/polish.css?v=1.9.27" />
+    <script src="js/polish.js?v=1.9.27" defer></script>
+    <script type="module" src="js/tournaments.js?v=1.9.27"></script>
   </head>
   <body>
     <div id="navbar-placeholder"></div>
@@ -514,7 +514,7 @@
     </div>
 
     <!-- ── ADMIN MODAL FOR ADDING TOURNAMENTS ── -->
-    <div id="admin-modal" class="about-overlay" onclick="if (event.target === this) { this.classList.remove('open'); var i=this.querySelector('.about-modal'); if(i) i.classList.remove('open'); }">
+    <div id="admin-modal" class="about-overlay" onclick="if (event.target === this) window.closeOverlayModal(this.id)">
       <div class="about-modal" style="max-width: 500px">
         <div class="about-header">
           <h3
@@ -530,7 +530,7 @@
           <button
             class="btn-close-modal"
             onclick="
-              (function(){var m=document.getElementById('admin-modal');m.classList.remove('open');var i=m.querySelector('.about-modal');if(i)i.classList.remove('open');})()
+              window.closeOverlayModal('admin-modal')
             "
           >
             ✕
@@ -650,7 +650,7 @@
     </div>
     </div>
     <!-- UPDATE TOURNAMENT MODAL -->
-    <div id="update-modal" class="about-overlay" onclick="if (event.target === this) { this.classList.remove('open'); var i=this.querySelector('.about-modal'); if(i) i.classList.remove('open'); }">
+    <div id="update-modal" class="about-overlay" onclick="if (event.target === this) window.closeOverlayModal(this.id)">
       <div class="about-modal" style="max-width: 500px">
         <div class="about-header">
           <h3
@@ -666,7 +666,7 @@
           <button
             class="btn-close-modal"
             onclick="
-              (function(){var m=document.getElementById('update-modal');m.classList.remove('open');var i=m.querySelector('.about-modal');if(i)i.classList.remove('open');})()
+              window.closeOverlayModal('update-modal')
             "
           >
             ✕
@@ -881,8 +881,8 @@
         />
       </div>
     </div>
-    <script src="js/version.js?v=1.9.9"></script>
-    <script src="js/main.js?v=1.9.9"></script>
+    <script src="js/version.js?v=1.9.27"></script>
+    <script src="js/main.js?v=1.9.29"></script>
     <script>
       function toggleMobileFilters() {
         const panel = document.getElementById('sidebar-panel');

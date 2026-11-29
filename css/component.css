@@ -93,10 +93,8 @@
   align-items: center;
   flex: 0 1 auto;
   min-width: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
+  overflow: visible;
 }
-.tabs::-webkit-scrollbar { display: none; }
 .tab {
   display: inline-flex;
   align-items: center;
@@ -430,21 +428,50 @@ html[data-theme="light"] .tab.active {
 
 /* About modal specific (backward compat) */
 .about-overlay { 
+  position: fixed;
+  inset: 0;
   background: var(--overlay-bg); 
   backdrop-filter: var(--overlay-backdrop);
   -webkit-backdrop-filter: var(--overlay-backdrop);
+  z-index: 2000;
+  display: none;
 }
-.about-modal { 
+.about-overlay.open {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-4);
+}
+.about-modal {
+  position: fixed;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
   background: var(--surface-1);
-  border-color: var(--border-mid);
+  border: var(--border-w) solid var(--border-mid);
   border-radius: var(--radius-panel);
   box-shadow: var(--elevation-4);
+  width: 90%;
+  max-width: 500px;
+  max-height: 85vh;
+  overflow-y: auto;
+  display: none;
+  flex-direction: column;
+  z-index: 2001;
+}
+.about-modal.open,
+.about-overlay.open .about-modal {
+  display: flex;
 }
 .about-header { 
   background: var(--surface-2);
-  border-bottom-color: var(--border-dim);
+  border-bottom: 1px solid var(--border-dim);
   border-radius: var(--radius-panel) var(--radius-panel) 0 0;
   padding: var(--space-4) var(--space-5);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
 }
 .about-header h3 { 
   font-size: var(--text-h3); 

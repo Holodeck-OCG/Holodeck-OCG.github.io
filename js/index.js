@@ -1173,14 +1173,8 @@ window.toggleBookmarkFromSheet = function (cardId) {
 };
 
 /* ── ABOUT MODAL LOGIC ── */
-window.openAboutModal = function () {
-  document.getElementById("about-modal").classList.add("open");
-  document.getElementById("about-overlay").classList.add("open");
-};
-window.closeAboutModal = function () {
-  document.getElementById("about-modal").classList.remove("open");
-  document.getElementById("about-overlay").classList.remove("open");
-};
+window.openAboutModal = function () { window.showOverlayModal("about-overlay"); };
+window.closeAboutModal = function () { window.closeOverlayModal("about-overlay"); };
 
 // BOOKMARKS GRID RENDERING
 function renderDeck() {

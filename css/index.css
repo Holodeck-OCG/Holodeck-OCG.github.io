@@ -1292,16 +1292,19 @@ html[data-theme="dark"] .tl-hp {
 /* ── 10. ALT-ART TOGGLE ── */
 .btn-alt-toggle {
   position: absolute;
-  top: var(--space-2);
-  right: var(--space-2);
+  top: -20px;
+  left: -20px;
+  right: auto;
   z-index: 20;
   display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  align-items: flex-end;
+  justify-content: flex-end;
   width: 40px;
   height: 40px;
   min-width: 40px;
   min-height: 40px;
+  padding-right: 7px;
+  padding-bottom: 7px;
   border: 1px solid var(--brand-main);
   border-radius: 50%;
   background: var(--surface-1);
@@ -1334,6 +1337,11 @@ html[data-theme="dark"] .tl-hp {
   top: 50%;
   right: 104px;
   bottom: auto;
+  left: auto;
+  align-items: center;
+  justify-content: center;
+  padding-right: 0;
+  padding-bottom: 0;
   transform: translateY(-50%);
 }
 
@@ -1874,13 +1882,17 @@ html[data-theme="dark"] .tl-hp {
 /* ── 20. COMPACT ALT-ART TOGGLE ON NARROW PHONES ── */
 @media (max-width: 480px) {
   .card-grid:not(.list-view) .btn-alt-toggle {
-    top: 4px;
-    left: 4px;
+    top: -11px;
+    left: -11px;
     right: auto;
     width: 22px;
     height: 22px;
     min-width: 0;
     min-height: 0;
+    padding-right: 3px;
+    padding-bottom: 3px;
+    align-items: flex-end;
+    justify-content: flex-end;
     border-width: 1px;
     border-radius: 50%;
     background: rgba(11, 17, 26, 0.78);

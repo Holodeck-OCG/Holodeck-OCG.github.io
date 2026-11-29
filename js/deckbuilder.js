@@ -25,7 +25,7 @@
         "data/hSD.csv",
       ];
 
-      let masterCardPool = [];
+      window.window.masterCardPool = [];
       let currentFilteredPool = [];
       let renderedCount = 0;
       const CHUNK_SIZE = 40;
@@ -265,7 +265,7 @@
           } catch (error) {}
         }
 
-        masterCardPool = combinedDatabase;
+        window.window.masterCardPool = combinedDatabase;
         sortPool();
         document.getElementById("search-db-input").value = "";
         renderCardPool("");
@@ -275,7 +275,7 @@
       }
 
       function sortPool() {
-        masterCardPool.sort((a, b) => {
+        window.masterCardPool.sort((a, b) => {
           if (currentSort === "name-asc")
             return a.card_name.localeCompare(b.card_name);
           if (currentSort === "name-desc")
@@ -546,12 +546,12 @@
       function renderCardPool(searchQuery = "") {
         const poolContainer = document.getElementById("scanned-pool");
         const countDisplay = document.getElementById("cardCount");
-        if (masterCardPool.length === 0) return;
+        if (window.masterCardPool.length === 0) return;
 
         // ≡ƒæë NEW: Split the search query into individual words
         const queryWords = searchQuery.toLowerCase().trim().split(/\s+/);
 
-        currentFilteredPool = masterCardPool.filter((card) => {
+        currentFilteredPool = window.masterCardPool.filter((card) => {
           const nameSafe = card.card_name ? card.card_name.toLowerCase() : "";
           const idSafe = card.card_id ? card.card_id.toLowerCase() : "";
           const typeSafe = card.raw_type
@@ -924,7 +924,7 @@
       }
 
       function openBottomSheet(cardId) {
-        const card = masterCardPool.find((c) => c.card_id === cardId);
+        const card = window.masterCardPool.find((c) => c.card_id === cardId);
         if (!card) return;
 
         const isSaved = getDeck().some((c) => c.card_id === cardId);
@@ -986,14 +986,8 @@
       };
 
       /* ΓöÇΓöÇ ABOUT MODAL LOGIC ΓöÇΓöÇ */
-      window.openAboutModal = function () {
-        document.getElementById("about-modal").classList.add("open");
-        document.getElementById("about-overlay").classList.add("open");
-      };
-      window.closeAboutModal = function () {
-        document.getElementById("about-modal").classList.remove("open");
-        document.getElementById("about-overlay").classList.remove("open");
-      };
+      window.openAboutModal = function () { window.showOverlayModal("about-overlay"); };
+      window.closeAboutModal = function () { window.closeOverlayModal("about-overlay"); };
 
       // BOOKMARKS GRID RENDERING
       function renderDeck() {
@@ -1144,8 +1138,16 @@
         });
 
       window.handleAddClick = function (cardId) {
-        const cardToCopy = masterCardPool.find((c) => c.card_id === cardId);
+        const cardToCopy = window.masterCardPool.find((c) => c.card_id === cardId);
         if (cardToCopy) addCardToDeck(cardToCopy);
+      };
+      window.removeCardFromDeckByCardId = function (cardId) {
+        const deck = getDeck();
+        const idx = deck.findIndex((c) => c.card_id === cardId);
+        if (idx > -1) {
+          deck.splice(idx, 1);
+          saveDeck(deck);
+        }
       };
 
       /* ΓöÇΓöÇ VISITOR COUNTER ΓöÇΓöÇ */
@@ -1159,17 +1161,17 @@
 
       updateVisitorCounter();
       // ΓöÇΓöÇ DECK BUILDER STATE ΓöÇΓöÇ
-      let currentDeck = {
+      window.currentDeck = {
         oshi: null, // Stores a single card object
         main: {}, // Stores { card_id: quantity }
         cheer: {}, // Stores { card_id: quantity }
       };
 
-      function addCardToDeck(cardInput) {
+      window.addCardToDeck = function (cardInput) {
         // Failsafe: Support both ID strings and full card objects
         const targetId =
           typeof cardInput === "object" ? cardInput.card_id : cardInput;
-        const card = masterCardPool.find((c) => c.card_id === targetId);
+        const card = window.masterCardPool.find((c) => c.card_id === targetId);
 
         if (!card) return;
 
@@ -1221,7 +1223,7 @@
         renderDecklist();
       }
 
-      function removeCardFromDeck(cardId, zone) {
+      window.removeCardFromDeck = function (cardId, zone) {
         if (zone === "oshi") {
           currentDeck.oshi = null;
         } else {
@@ -1255,7 +1257,7 @@
         for (let cardId in currentDeck.main) {
           let qty = currentDeck.main[cardId];
           mainCount += qty;
-          let card = masterCardPool.find((c) => c.card_id === cardId);
+          let card = window.masterCardPool.find((c) => c.card_id === cardId);
           if (card) mainHtml += createDeckRowHtml(card, qty, "main");
         }
         mainContainer.innerHTML =
@@ -1271,7 +1273,7 @@
         for (let cardId in currentDeck.cheer) {
           let qty = currentDeck.cheer[cardId];
           cheerCount += qty;
-          let card = masterCardPool.find((c) => c.card_id === cardId);
+          let card = window.masterCardPool.find((c) => c.card_id === cardId);
           if (card) cheerHtml += createDeckRowHtml(card, qty, "cheer");
         }
         cheerContainer.innerHTML =
@@ -1378,7 +1380,7 @@
 
           // 1. Decode Oshi
           if (parts[0]) {
-            let oshiCard = masterCardPool.find((c) => c.card_id === parts[0]);
+            let oshiCard = window.masterCardPool.find((c) => c.card_id === parts[0]);
             if (oshiCard) newDeck.oshi = oshiCard;
           }
 
@@ -1418,14 +1420,14 @@
 
         exportStr += `[MAIN DECK]\n`;
         for (let cardId in currentDeck.main) {
-          let card = masterCardPool.find((c) => c.card_id === cardId);
+          let card = window.masterCardPool.find((c) => c.card_id === cardId);
           if (card)
             exportStr += `${currentDeck.main[cardId]}x ${card.card_id} - ${card.card_name}\n`;
         }
 
         exportStr += `\n[CHEER DECK]\n`;
         for (let cardId in currentDeck.cheer) {
-          let card = masterCardPool.find((c) => c.card_id === cardId);
+          let card = window.masterCardPool.find((c) => c.card_id === cardId);
           if (card)
             exportStr += `${currentDeck.cheer[cardId]}x ${card.card_id} - ${card.card_name}\n`;
         }
@@ -1510,12 +1512,12 @@
         if (currentDeck.oshi) addCardToHtml(currentDeck.oshi, 1, "OSHI");
 
         for (let cardId in currentDeck.main) {
-          let card = masterCardPool.find((c) => c.card_id === cardId);
+          let card = window.masterCardPool.find((c) => c.card_id === cardId);
           if (card) addCardToHtml(card, currentDeck.main[cardId], "MAIN");
         }
 
         for (let cardId in currentDeck.cheer) {
-          let card = masterCardPool.find((c) => c.card_id === cardId);
+          let card = window.masterCardPool.find((c) => c.card_id === cardId);
           if (card) addCardToHtml(card, currentDeck.cheer[cardId], "CHEER");
         }
 
@@ -1609,7 +1611,7 @@
 
         let htmlBuilder = "";
         startingHand.forEach((cardId, index) => {
-          let card = masterCardPool.find((c) => c.card_id === cardId);
+          let card = window.masterCardPool.find((c) => c.card_id === cardId);
           if (card) {
             const typeClass = getTypeClass(card.card_type);
             const iconClass = getIconClass(card.card_type);

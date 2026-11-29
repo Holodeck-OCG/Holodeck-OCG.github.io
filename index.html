@@ -15,11 +15,11 @@
       href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"
     />
     <link rel="icon" type="image/svg+xml" href="images/Holodeck-logo.svg.svg" />
-    <link rel="stylesheet" href="css/theme.css?v=1.9.9" />
-    <link rel="stylesheet" href="css/component.css?v=1.9.9" />
-    <link rel="stylesheet" href="css/index.css?v=1.9.9" />
-    <link rel="stylesheet" href="css/polish.css?v=1.9.9" />
-    <script src="js/polish.js?v=1.9.9" defer></script>
+    <link rel="stylesheet" href="css/theme.css?v=1.9.27" />
+    <link rel="stylesheet" href="css/component.css?v=1.9.27" />
+    <link rel="stylesheet" href="css/index.css?v=1.9.27" />
+    <link rel="stylesheet" href="css/polish.css?v=1.9.27" />
+    <script src="js/polish.js?v=1.9.27" defer></script>
   </head>
   <body>
     <div class="holo-bg-container">
@@ -289,124 +289,43 @@
     <div id="about-modal" class="about-modal">
       <div class="about-header">
         <h3>About hOCG DB</h3>
-        <button
-          class="btn-close-modal"
-          onclick="closeAboutModal()"
-          aria-label="Close About"
-        >
+        <button class="btn-close-modal" onclick="closeAboutModal()" aria-label="Close About">
           <i class="ti ti-x"></i>
         </button>
       </div>
       <div class="about-content">
-        <div
-          style="
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 16px;
-          "
-        >
-          <span
-            class="app-version"
-            style="
-              background: var(--navy-4);
-              color: var(--brand-main);
-              padding: 4px 8px;
-              border-radius: 6px;
-              font-size: 12px;
-              font-weight: 800;
-              border: 1px solid var(--border-mid);
-              letter-spacing: 0.05em;
-            "
-          ></span>
+        <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px;">
+          <p style="margin: 0"><strong>Developed by:</strong> Siuspras</p>
+          <span class="app-version" style="background: var(--navy-4); color: var(--brand-main); padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: 800; border: 1px solid var(--border-mid); letter-spacing: 0.05em;"></span>
         </div>
 
-        <h4 style="color: var(--brand-main); margin-bottom: 8px">Credits</h4>
-        <p style="margin-bottom: 16px">
-          <strong>Developed by:</strong> Siuspras<br />
-          <strong>Translations:</strong> ogbajoj
-          <a
-            href="https://docs.google.com/spreadsheets/d/1IdaueY-Jw8JXjYLOhA9hUd2w0VRBao9Z1URJwmCWJ64/edit?pli=1&gid=975361685#gid=975361685"
-            target="_blank"
-            aria-label="View Translation Sheet"
-            ><i class="ti ti-external-link"></i></a
-          ><br />
-          <strong>Images:</strong>
-          <a href="https://hololive-official-cardgame.com/" target="_blank"
-            >hololive-official-cardgame</a
-          >
-        </p>
-
-        <h4 style="color: var(--brand-main); margin-bottom: 8px">Contact</h4>
         <p style="margin-bottom: 16px; line-height: 1.8">
-          <i
-            class="ti ti-brand-discord"
-            style="color: #5865f2; font-size: 16px"
-          ></i>
-          Discord:
-          <span style="color: var(--text-bright); font-weight: 600"
-            >Siuspras</span
-          ><br />
+          <strong>Contact & Feedback:</strong><br />
+          <i class="ti ti-brand-discord" style="color: #5865f2; font-size: 16px"></i>
+          Discord: <span style="color: var(--text-bright); font-weight: 600">Siuspras</span><br />
           <i class="ti ti-mail" style="color: var(--danger); font-size: 16px"></i>
-          Email:
-          <a
-            href="mailto:Holodecktcg@gmail.com"
-            style="
-              display: inline;
-              border: none;
-              margin: 0;
-              font-weight: 600;
-              color: var(--brand-main);
-            "
-            >Holodecktcg@gmail.com</a
-          >
+          Email: <a href="mailto:Holodecktcg@gmail.com" style="display: inline; border: none; margin: 0; font-weight: 600; color: var(--brand-main);">Holodecktcg@gmail.com</a>
         </p>
 
-        <div
-          style="
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin: 20px 0;
-            background: rgba(127, 127, 127, 0.1);
-            padding: 10px 14px;
-            border-radius: 8px;
-            border: 1px solid var(--border-dim);
-          "
-        >
-          <span
-            style="font-weight: 700; color: var(--text-mid); font-size: 14px"
-            >Total Visitors</span
-          >
-          <span
-            id="visitor-count"
-            style="
-              font-weight: 800;
-              color: var(--brand-main);
-              font-size: 16px;
-              background: var(--navy-4);
-              padding: 2px 8px;
-              border-radius: 4px;
-              border: 0.5px solid var(--border-mid);
-            "
-            >...</span
-          >
+        <p>
+          <strong>Translations provided by:</strong> ogbajoj<br />
+          <a href="https://docs.google.com/spreadsheets/d/1IdaueY-Jw8JXjYLOhA9hUd2w0VRBao9Z1URJwmCWJ64/edit?pli=1&gid=975361685#gid=975361685" target="_blank"><i class="ti ti-external-link"></i> View Translation Sheet</a>
+        </p>
+        <p>
+          <strong>Card Images sourced from:</strong> hololive-official-cardgame<br />
+          <a href="https://hololive-official-cardgame.com/" target="_blank"><i class="ti ti-external-link"></i> Visit holocard hololive-official-cardgame</a>
+        </p>
+
+        <hr style="border-color: var(--border-dim); margin: 20px 0" />
+
+        <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 20px; background: rgba(0, 0, 0, 0.2); padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border-dim);">
+          <span style="font-weight: 700; color: var(--text-mid); font-size: 14px">Total Visitors</span>
+          <span id="visitor-count" style="font-weight: 800; color: var(--brand-main); font-size: 16px; background: var(--navy-4); padding: 2px 8px; border-radius: 4px; border: 0.5px solid var(--border-mid);">...</span>
         </div>
 
-        <!-- Muted Disclaimer -->
-        <p
-          style="
-            font-size: 11px;
-            color: var(--text-dim);
-            margin: 0;
-            line-height: 1.4;
-            padding-top: 12px;
-            border-top: 1px solid var(--border-dim);
-          "
-        >
-          This is an unofficial fan-made application. Not affiliated with or
-          endorsed by COVER Corp. or Hololive Production. All intellectual
-          property belongs to their respective owners.
+        <hr style="border-color: var(--border-dim); margin: 20px 0" />
+        <p style="font-size: 12px; color: var(--text-dim); margin: 0; line-height: 1.4;">
+          This is an unofficial fan-made application. Not affiliated with or endorsed by COVER Corp. or Hololive Production. All intellectual property belongs to their respective owners.
         </p>
       </div>
     </div>
@@ -430,9 +349,9 @@
     >
       <i class="ti ti-arrow-up"></i>
     </button>
-    <script src="js/index.js?v=1.9.9"></script>
-    <script src="js/version.js?v=1.9.9"></script>
-    <script src="js/main.js?v=1.9.9"></script>
+    <script src="js/index.js?v=1.9.27"></script>
+    <script src="js/version.js?v=1.9.27"></script>
+    <script src="js/main.js?v=1.9.29"></script>
     <script>
       // Keyboard-aware bottom sheet
       (function() {

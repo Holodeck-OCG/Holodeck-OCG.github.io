@@ -8,12 +8,10 @@
 // ===== BLOCK 1 =====
 
       window.openAboutModal = function () {
-        document.getElementById("about-modal").classList.add("open");
-        document.getElementById("about-overlay").classList.add("open");
+        window.showOverlayModal("about-overlay");
       };
       window.closeAboutModal = function () {
-        document.getElementById("about-modal").classList.remove("open");
-        document.getElementById("about-overlay").classList.remove("open");
+        window.closeOverlayModal("about-overlay");
       };
       /* ΓöÇΓöÇ VISITOR COUNTER ΓöÇΓöÇ */
       // counterapi.dev retired this counter (HTTP 410) — hide the row, no request.
@@ -1211,10 +1209,7 @@
       window.openAddModal = async function () {
         if (!(await window.ensureAdminLogin("Admin Email required to add an event:")))
           return;
-        const adminModal = document.getElementById("admin-modal");
-        adminModal.classList.add("open");
-        const adminInner = adminModal.querySelector(".about-modal");
-        if (adminInner) adminInner.classList.add("open");
+        window.showOverlayModal("admin-modal");
       };
 
       window.openUpdateModal = async function () {
@@ -1252,14 +1247,11 @@
 
         resetEditDeckPhotoControllers();
 
-        const updateModal = document.getElementById("update-modal");
-        updateModal.classList.add("open");
-        const updateInner = updateModal.querySelector(".about-modal");
-        if (updateInner) updateInner.classList.add("open");
+        window.showOverlayModal("update-modal");
       };
 
       window.saveTournamentUpdates = async function () {
-        (function(){var m=document.getElementById("update-modal");m.classList.remove("open");var i=m.querySelector(".about-modal");if(i)i.classList.remove("open");})();
+        window.closeOverlayModal("update-modal");
 
         if (!activeTournament) return;
 
@@ -1380,7 +1372,7 @@
           await updateDoc(tournamentRef, updates);
 
           alert("Tournament updated successfully!");
-          (function(){var m=document.getElementById("update-modal");m.classList.remove("open");var i=m.querySelector(".about-modal");if(i)i.classList.remove("open");})();
+          window.closeOverlayModal("update-modal");
 
           await fetchTournaments();
         } catch (error) {
@@ -1393,7 +1385,7 @@
       };
 
       window.generateTournament = async function () {
-        (function(){var m=document.getElementById("admin-modal");m.classList.remove("open");var i=m.querySelector(".about-modal");if(i)i.classList.remove("open");})();
+        window.closeOverlayModal("admin-modal");
         if (!(await window.ensureAdminLogin("Admin Email required to add an event:")))
           return;
         const eventName = document.getElementById("add-event-name").value;
@@ -1486,7 +1478,7 @@
           await addDoc(collection(db, "tournaments"), newEvent);
           alert("Tournament saved securely!");
 
-          (function(){var m=document.getElementById("admin-modal");m.classList.remove("open");var i=m.querySelector(".about-modal");if(i)i.classList.remove("open");})();
+          window.closeOverlayModal("admin-modal");
 
           await fetchTournaments();
 

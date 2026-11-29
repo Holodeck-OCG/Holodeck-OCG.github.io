@@ -333,14 +333,8 @@
     }
 }
       /* ΓöÇΓöÇ ABOUT MODAL LOGIC ΓöÇΓöÇ */
-    window.openAboutModal = function() {
-      document.getElementById("about-modal").classList.add("open");
-      document.getElementById("about-overlay").classList.add("open");
-    };
-    window.closeAboutModal = function() {
-      document.getElementById("about-modal").classList.remove("open");
-      document.getElementById("about-overlay").classList.remove("open");
-    };
+    window.openAboutModal = function() { window.showOverlayModal("about-overlay"); };
+    window.closeAboutModal = function() { window.closeOverlayModal("about-overlay"); };
     /* ΓöÇΓöÇ VISITOR COUNTER ΓöÇΓöÇ */
     // counterapi.dev retired this counter (HTTP 410) — hide the row, no request.
     function updateVisitorCounter() {

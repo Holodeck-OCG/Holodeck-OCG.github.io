@@ -221,6 +221,15 @@
         saveDeck(deck);
       }
 
+      window.removeCardFromDeckByCardId = function (cardId) {
+        const deck = getDeck();
+        const idx = deck.findIndex((c) => c.card_id === cardId);
+        if (idx > -1) {
+          deck.splice(idx, 1);
+          saveDeck(deck);
+        }
+      };
+
       function updateBookmarkButtons() {
         const savedCardIds = new Set(getDeck().map((c) => c.card_id));
         const buttons = document.querySelectorAll(".btn-bookmark-toggle");
@@ -798,14 +807,8 @@
 
       initializeDatabase();
       /* ΓöÇΓöÇ ABOUT MODAL LOGIC ΓöÇΓöÇ */
-      window.openAboutModal = function () {
-        document.getElementById("about-modal").classList.add("open");
-        document.getElementById("about-overlay").classList.add("open");
-      };
-      window.closeAboutModal = function () {
-        document.getElementById("about-modal").classList.remove("open");
-        document.getElementById("about-overlay").classList.remove("open");
-      };
+      window.openAboutModal = function () { window.showOverlayModal("about-overlay"); };
+      window.closeAboutModal = function () { window.closeOverlayModal("about-overlay"); };
 
       /* ΓöÇΓöÇ Visitor CounterΓöÇΓöÇ */
       // counterapi.dev retired this counter (HTTP 410) — hide the row, no request.

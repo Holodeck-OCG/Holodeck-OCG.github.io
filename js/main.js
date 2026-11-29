@@ -1,4 +1,80 @@
 // ========================================================
+// 0. SHARED MODAL HELPERS
+// ========================================================
+// Applied as inline styles so the About/Add/Edit dialogs still render when a
+// cached stylesheet is stale. Respects the mobile bottom-sheet layout used by
+// the per-page CSS files.
+(function () {
+  const STYLE_PROPS = [
+    "position", "inset", "zIndex", "display", "alignItems", "justifyContent",
+    "top", "right", "bottom", "left", "transform", "flexDirection",
+    "width", "maxWidth", "maxHeight", "overflowY", "borderRadius",
+    "paddingBottom", "background", "backdropFilter",
+  ];
+  function clear(el) {
+    if (!el) return;
+    STYLE_PROPS.forEach((p) => { el.style[p] = ""; });
+  }
+  function styleOverlay(overlay) {
+    if (!overlay) return;
+    overlay.style.position = "fixed";
+    overlay.style.inset = "0";
+    overlay.style.zIndex = "2000";
+    overlay.style.display = "flex";
+    overlay.style.alignItems = "center";
+    overlay.style.justifyContent = "center";
+    overlay.style.background = overlay.style.background || "rgba(0,0,0,0.6)";
+    overlay.style.backdropFilter = overlay.style.backdropFilter || "blur(4px)";
+  }
+  function styleModal(modal) {
+    if (!modal) return;
+    modal.style.position = "fixed";
+    modal.style.zIndex = "2001";
+    modal.style.display = "flex";
+    modal.style.flexDirection = "column";
+    modal.style.overflowY = "auto";
+    modal.style.maxHeight = "85vh";
+    if (window.matchMedia && window.matchMedia("(max-width: 1024px)").matches) {
+      modal.style.top = "auto";
+      modal.style.right = "0";
+      modal.style.bottom = "0";
+      modal.style.left = "0";
+      modal.style.width = "100%";
+      modal.style.maxWidth = "none";
+      modal.style.transform = "none";
+    } else {
+      modal.style.top = "50%";
+      modal.style.left = "50%";
+      modal.style.transform = "translate(-50%, -50%)";
+      modal.style.width = "min(90vw, 500px)";
+      modal.style.maxWidth = "500px";
+    }
+  }
+  window.showOverlayModal = function (overlayId) {
+    const overlay = document.getElementById(overlayId);
+    if (!overlay) return;
+    const nested = overlay.classList && overlay.classList.contains("about-overlay")
+      ? overlay.querySelector(".about-modal")
+      : null;
+    const modal = nested || document.getElementById("about-modal");
+    overlay.classList.add("open");
+    styleOverlay(overlay);
+    if (modal) { modal.classList.add("open"); styleModal(modal); }
+  };
+  window.closeOverlayModal = function (overlayId) {
+    const overlay = document.getElementById(overlayId);
+    if (!overlay) return;
+    const nested = overlay.classList && overlay.classList.contains("about-overlay")
+      ? overlay.querySelector(".about-modal")
+      : null;
+    const modal = nested || document.getElementById("about-modal");
+    overlay.classList.remove("open");
+    clear(overlay);
+    if (modal) { modal.classList.remove("open"); clear(modal); }
+  };
+})();
+
+// ========================================================
 // 1. SYSTEM PROMPTS
 // ========================================================
 const hololiveSystemPrompt = `You are an expert translator for the Hololive Official Card Game. 
@@ -549,32 +625,23 @@ function initNavbar(html) {
     }
   });
 
-  // Initialize mobile drawer after navbar is injected
-  // (the burger already calls openMobileDrawer() from its inline onclick)
-  // Close on escape, bound once even if the navbar is re-injected
-  if (!initNavbar.keydownBound) {
-    document.addEventListener('keydown', handleDrawerKeydown);
-    initNavbar.keydownBound = true;
-  }
-  // Dropdown toggles in drawer
-  document.querySelectorAll('.mobile-drawer-nav .dropdown').forEach(dd => {
-    dd.addEventListener('click', handleDrawerDropdown);
-  });
   // Keep the injected theme switches in sync with the active theme
   syncThemeIcons();
+  initMobileNav();
 }
 
 // 1. Render immediately from sessionStorage if available (eliminates the blink)
-const cachedNavbar = sessionStorage.getItem("holodeck_navbar_html");
+const NAVBAR_CACHE_KEY = "holodeck_navbar_html_v1.9.29";
+const cachedNavbar = sessionStorage.getItem(NAVBAR_CACHE_KEY);
 if (cachedNavbar) {
   initNavbar(cachedNavbar);
 }
 
 // 2. Fetch fresh copy in background and update cache
-fetch("navbar.html?v=1.9.9")
+fetch("navbar.html?v=1.9.29")
   .then((response) => response.text())
   .then((data) => {
-    sessionStorage.setItem("holodeck_navbar_html", data);
+    sessionStorage.setItem(NAVBAR_CACHE_KEY, data);
     if (data !== cachedNavbar) {
       initNavbar(data);
     }
@@ -610,6 +677,43 @@ function handleDrawerKeydown(e) {
   if (e.key === 'Escape') closeMobileDrawer();
 }
 
+// Dedicated mobile nav setup - isolated so it never clashes with other nav/init logic.
+function initMobileNav() {
+  const drawer = document.getElementById('mobile-drawer');
+  const overlay = document.getElementById('mobile-drawer-overlay');
+  const toggle = document.getElementById('mobile-drawer-toggle');
+  if (!drawer) return;
+
+  // Ensure all nav items are visible (guards against stale/broken CSS states).
+  drawer.querySelectorAll('.mobile-drawer-nav > *').forEach((el) => {
+    el.style.removeProperty('display');
+    el.style.removeProperty('visibility');
+    el.style.removeProperty('opacity');
+  });
+
+  // Burger/overlay already have inline onclick handlers in navbar.html;
+  // avoid double-binding them to prevent toggle conflicts.
+
+  // Bind drawer dropdowns once per element.
+  drawer.querySelectorAll('.mobile-drawer-nav .dropdown').forEach((dd) => {
+    if (dd.dataset.mobileNavBound) return;
+    dd.dataset.mobileNavBound = '1';
+    dd.addEventListener('click', (e) => {
+      if (e.target.closest('.dropdown-item')) return;
+      e.preventDefault();
+      dd.classList.toggle('open');
+    });
+  });
+
+  // Close on escape once globally.
+  if (!window.__mobileNavEscapeBound) {
+    window.__mobileNavEscapeBound = true;
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') window.closeMobileDrawer();
+    });
+  }
+}
+
 function handleDrawerDropdown(e) {
   if (e.target.closest('.dropdown-item')) return;
   this.classList.toggle('open');
@@ -617,6 +721,7 @@ function handleDrawerDropdown(e) {
 
 window.openMobileDrawer = openMobileDrawer;
 window.closeMobileDrawer = closeMobileDrawer;
+document.addEventListener('DOMContentLoaded', initMobileNav);
 
 // GoatCounter: only load on real http(s) sites, so local file:// previews
 // don't produce a failed script request.
