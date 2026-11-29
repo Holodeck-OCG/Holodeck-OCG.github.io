@@ -727,21 +727,21 @@
       /* ── ALT ART TOGGLE BUTTON ── */
       .btn-alt-toggle {
         position: absolute;
-        top: -16px;
-        left: -16px;
+        top: -18px;
+        left: -18px;
         right: auto;
         z-index: 20;
         background: rgba(11, 17, 26, 0.85);
         border: 1px solid var(--brand-main);
         color: var(--brand-main);
-        width: 32px;
-        height: 32px;
+        width: 36px;
+        height: 36px;
         border-radius: 50%;
         display: flex;
         align-items: flex-end;
         justify-content: flex-end;
-        padding-right: 5px;
-        padding-bottom: 5px;
+        padding-right: 6px;
+        padding-bottom: 6px;
         cursor: pointer;
         transition: 0.2s;
         backdrop-filter: blur(2px);

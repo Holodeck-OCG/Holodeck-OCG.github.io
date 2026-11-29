@@ -1292,19 +1292,19 @@ html[data-theme="dark"] .tl-hp {
 /* ── 10. ALT-ART TOGGLE ── */
 .btn-alt-toggle {
   position: absolute;
-  top: -20px;
-  left: -20px;
+  top: -22px;
+  left: -22px;
   right: auto;
   z-index: 20;
   display: inline-flex;
   align-items: flex-end;
   justify-content: flex-end;
-  width: 40px;
-  height: 40px;
-  min-width: 40px;
-  min-height: 40px;
-  padding-right: 7px;
-  padding-bottom: 7px;
+  width: 44px;
+  height: 44px;
+  min-width: 44px;
+  min-height: 44px;
+  padding-right: 8px;
+  padding-bottom: 8px;
   border: 1px solid var(--brand-main);
   border-radius: 50%;
   background: var(--surface-1);
@@ -1882,15 +1882,15 @@ html[data-theme="dark"] .tl-hp {
 /* ── 20. COMPACT ALT-ART TOGGLE ON NARROW PHONES ── */
 @media (max-width: 480px) {
   .card-grid:not(.list-view) .btn-alt-toggle {
-    top: -11px;
-    left: -11px;
+    top: -14px;
+    left: -14px;
     right: auto;
-    width: 22px;
-    height: 22px;
+    width: 28px;
+    height: 28px;
     min-width: 0;
     min-height: 0;
-    padding-right: 3px;
-    padding-bottom: 3px;
+    padding-right: 4px;
+    padding-bottom: 4px;
     align-items: flex-end;
     justify-content: flex-end;
     border-width: 1px;
@@ -1903,6 +1903,7 @@ html[data-theme="dark"] .tl-hp {
   .card-grid:not(.list-view) .btn-alt-toggle i {
     font-size: 12px;
     margin: 0;
+    line-height: 1;
   }
 
   .card-grid:not(.list-view) .btn-alt-toggle:hover {
