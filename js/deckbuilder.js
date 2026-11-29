@@ -917,7 +917,6 @@
 
       function tapToggle(el) {
         if (window.innerWidth > 768) return;
-        if (el.closest(".card-grid").classList.contains("list-view")) return;
 
         const cardId = el.getAttribute("data-id");
         if (cardId) openBottomSheet(cardId);

@@ -1096,7 +1096,6 @@ dragArea.addEventListener("touchend", () => {
 
 function tapToggle(el) {
   if (window.innerWidth > 1199) return;
-  if (el.closest(".card-grid").classList.contains("list-view")) return;
 
   const cardId = el.getAttribute("data-id");
   if (cardId) openBottomSheet(cardId);

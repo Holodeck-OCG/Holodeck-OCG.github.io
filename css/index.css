@@ -1772,6 +1772,7 @@ html[data-theme="dark"] .tl-hp {
   .card-grid.list-view .btn-alt-toggle {
     top: 50%;
     right: 92px;
+    padding-right:4px;
   }
 }
 
