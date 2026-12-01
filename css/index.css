@@ -1318,8 +1318,8 @@ html[data-theme="dark"] .tl-hp {
   display: inline-flex;
   align-items: flex-end;
   justify-content: flex-end;
-  width: 44px;
-  height: 44px;
+  width: 50px;
+  height: 50px;
   min-width: 44px;
   min-height: 44px;
   padding-right: 8px;
@@ -1344,7 +1344,6 @@ html[data-theme="dark"] .tl-hp {
   background: var(--brand-main);
   color: var(--navy);
   border-color: transparent;
-  transform: scale(1.08) rotate(45deg);
   box-shadow: var(--elevation-3);
 }
 
