@@ -7,25 +7,14 @@
 
 // ===== BLOCK 1 =====
 
-      // SVG Fallback for Missing Low-Res Images
-      const fallbackImage =
-        "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 336'%3E%3Crect width='240' height='336' fill='%2315202B' rx='12'/%3E%3Crect x='10' y='10' width='220' height='316' fill='none' stroke='%2341C3E3' stroke-width='2' stroke-dasharray='6 6' rx='8'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='28' font-weight='bold' fill='%2341C3E3' opacity='0.3'%3EhOCG%3C/text%3E%3C/svg%3E";
+import {
+  loadCardDatabase,
+  getTypeClass,
+  getIconClass,
+  fallbackImage,
+} from "./csv-loader.js";
 
-      const csvFilesToLoad = [
-        "data/hBP01.csv",
-        "data/hBP02.csv",
-        "data/hBP03.csv",
-        "data/hBP04.csv",
-        "data/hBP05.csv",
-        "data/hBP06.csv",
-        "data/hBP07.csv",
-        "data/hBP08.csv",
-        "data/hBP09.csv",
-        "data/hEB01.csv",
-        "data/hSD.csv",
-      ];
-
-      window.window.masterCardPool = [];
+      window.masterCardPool = [];
       let currentFilteredPool = [];
       let renderedCount = 0;
       const CHUNK_SIZE = 40;
@@ -111,161 +100,8 @@
         return [lowerQuery];
       }
 
-      function getTypeClass(type) {
-        if (type === "Oshi") return "oshi";
-        if (type === "Holomem") return "member";
-        if (type === "Support") return "support";
-        if (type === "Cheer") return "cheer";
-        return "support";
-      }
-
-      function getIconClass(type) {
-        if (type === "Oshi") return "ti-star";
-        if (type === "Holomem") return "ti-device-gamepad-2";
-        if (type === "Support") return "ti-bolt";
-        if (type === "Cheer") return "ti-heart";
-        return "ti-cards";
-      }
-
-      function parseCSV(text) {
-        let result = [];
-        let row = [];
-        let inQuotes = false;
-        let val = "";
-        for (let i = 0; i < text.length; i++) {
-          let char = text[i];
-          if (inQuotes) {
-            if (char === '"') {
-              if (i + 1 < text.length && text[i + 1] === '"') {
-                val += '"';
-                i++;
-              } else {
-                inQuotes = false;
-              }
-            } else {
-              val += char;
-            }
-          } else {
-            if (char === '"') {
-              inQuotes = true;
-            } else if (char === ",") {
-              row.push(val.trim());
-              val = "";
-            } else if (char === "\n" || char === "\r") {
-              row.push(val.trim());
-              result.push(row);
-              row = [];
-              val = "";
-              if (char === "\r" && i + 1 < text.length && text[i + 1] === "\n")
-                i++;
-            } else {
-              val += char;
-            }
-          }
-        }
-        if (val !== "" || row.length > 0) {
-          row.push(val.trim());
-          result.push(row);
-        }
-        return result;
-      }
-
       async function initializeDatabase() {
-        let combinedDatabase = [];
-        let seenIds = new Set();
-
-        for (const fileName of csvFilesToLoad) {
-          try {
-            const response = await fetch(fileName);
-            if (!response.ok) continue;
-            const text = await response.text();
-            if (
-              text.trim().toLowerCase().startsWith("<!doctype html") ||
-              text.trim().toLowerCase().startsWith("<html")
-            )
-              continue;
-
-            const rows = parseCSV(text);
-            if (rows.length < 2) continue;
-
-            const headers = rows[0].map((h) =>
-              h.replace(/"/g, "").trim().toLowerCase(),
-            );
-            let typeIdx = 3,
-              hpIdx = 6,
-              tagsIdx = -1,
-              textIdx = 8;
-            for (let i = 0; i < headers.length; i++) {
-              if (headers[i].includes("type")) typeIdx = i;
-              if (headers[i].includes("life") || headers[i].includes("hp"))
-                hpIdx = i;
-              if (headers[i].includes("tag")) tagsIdx = i;
-              if (headers[i].includes("text")) textIdx = i;
-            }
-
-            for (let i = 1; i < rows.length; i++) {
-              const cols = rows[i];
-              if (cols.length < 3) continue;
-
-              const setCode = cols[0];
-              const nameRaw = cols[1];
-              if (
-                !setCode ||
-                !nameRaw ||
-                setCode.toLowerCase().includes("setcode")
-              )
-                continue;
-
-              const finalCardId = setCode.trim();
-              if (seenIds.has(finalCardId)) continue;
-              seenIds.add(finalCardId);
-
-              let cardName = nameRaw;
-              const match = nameRaw.match(/\((.*?)\)/);
-              if (match) cardName = match[1].trim();
-
-              const typeRaw = cols[typeIdx] || "";
-              let cardType = "Unknown";
-              let bloomLevel = null;
-
-              if (typeRaw.toLowerCase().includes("holomem")) {
-                if (typeRaw.includes("Oshi")) cardType = "Oshi";
-                else {
-                  cardType = "Holomem";
-                  if (typeRaw.includes("Debut")) bloomLevel = "Debut";
-                  if (typeRaw.includes("1st")) bloomLevel = "1st";
-                  if (typeRaw.includes("2nd")) bloomLevel = "2nd";
-                  if (typeRaw.includes("Spot")) bloomLevel = "Spot";
-                  if (typeRaw.includes("Buzz")) bloomLevel = "Buzz";
-                  if (typeRaw.includes("PC")) bloomLevel = "PC";
-                }
-              } else if (typeRaw.includes("Support")) cardType = "Support";
-              else if (typeRaw.includes("Cheer")) cardType = "Cheer";
-
-              const hpRaw = cols[hpIdx];
-              let hp = hpRaw ? parseInt(hpRaw.replace(/,/g, "")) : null;
-
-              let rawSkills = cols[textIdx] || "None";
-              let rawTags = tagsIdx !== -1 ? cols[tagsIdx] || "" : "";
-              let finalSkillsText = rawTags
-                ? `${rawTags} | ${rawSkills}`
-                : rawSkills;
-
-              combinedDatabase.push({
-                card_name: cardName,
-                card_type: cardType,
-                bloom_level: bloomLevel,
-                card_id: finalCardId,
-                hp: isNaN(hp) ? null : hp,
-                skills_text: finalSkillsText,
-                thumbnail: null,
-                raw_type: typeRaw.toLowerCase(),
-              });
-            }
-          } catch (error) {}
-        }
-
-        window.window.masterCardPool = combinedDatabase;
+        window.masterCardPool = await loadCardDatabase();
         sortPool();
         document.getElementById("search-db-input").value = "";
         renderCardPool("");
@@ -779,7 +615,7 @@
                   
                   <div class="card-face ${typeClass} grid-element">
                       <img src="${imagePath}" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='${fallbackImage}'" />
-                      <i class="ti ${iconClass}"></i>
+                      <i class="${iconClass}"></i>
                       <span class="face-label">${type.toUpperCase()}</span>
                   </div>
                   <div class="card-meta grid-element">
@@ -1029,7 +865,7 @@
                   
                   <div class="card-face ${typeClass} grid-element">
                       <img src="${imagePath}" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='${fallbackImage}'" />
-                      <i class="ti ${iconClass}"></i>
+                      <i class="${iconClass}"></i>
                       <span class="face-label">${type.toUpperCase()}</span>
                   </div>
                   <div class="card-meta grid-element">
@@ -1482,7 +1318,7 @@
                 ${qtyBadge}
                 <div class="card-face ${typeClass} grid-element">
                     <img src="${imagePath}" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='${fallbackImage}'" />
-                    <i class="ti ${iconClass}"></i>
+                    <i class="${iconClass}"></i>
                     <span class="face-label">${card.card_type.toUpperCase()}</span>
                 </div>
                 <div class="card-meta grid-element">
@@ -1626,7 +1462,7 @@
                   <div class="card-item ${premiumClass}" style="width: 200px; min-height: 280px;">
                       <div class="card-face ${typeClass} grid-element">
                           <img src="${imagePath}" loading="lazy" decoding="async" onerror="this.onerror=null; this.style.display='none'" />
-                          <i class="ti ${iconClass}"></i>
+                          <i class="${iconClass}"></i>
                           <span class="face-label">${card.card_type.toUpperCase()}</span>
                       </div>
                   </div>

@@ -1651,6 +1651,13 @@ html[data-theme="dark"] .tl-hp {
     display: none;
   }
 
+  .bookmark-btn {
+    width: 33px;
+    height: 33px;
+    min-width: 33px;
+    min-height: 33px;
+  }
+
   .btn-mobile-fullview {
     display: inline-flex;
   }

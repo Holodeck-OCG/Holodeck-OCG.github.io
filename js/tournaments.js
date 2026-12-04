@@ -48,6 +48,7 @@
         getAuth,
         signInWithEmailAndPassword,
       } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
+      import { parseCSV, csvFilesToLoad } from "./csv-loader.js";
 
       const firebaseConfig = {
         apiKey: "AIzaSyCAIHsG9fB7dRih74FgPv805Lud2q0BfGE",
@@ -357,65 +358,9 @@
       }
 
 
-      const csvFilesToLoad = [
-        "data/hBP01.csv",
-        "data/hBP02.csv",
-        "data/hBP03.csv",
-        "data/hBP04.csv",
-        "data/hBP05.csv",
-        "data/hBP06.csv",
-        "data/hBP07.csv",
-        "data/hBP08.csv",
-        "data/hBP09.csv",
-        "data/hEB01.csv",
-        "data/hSD.csv",
-      ];
       let masterCardPool = [];
       let tournamentHistory = [];
       let activeTournament = null;
-
-      function parseCSV(text) {
-        let result = [],
-          row = [],
-          inQuotes = false,
-          val = "";
-        for (let i = 0; i < text.length; i++) {
-          let char = text[i];
-          if (inQuotes) {
-            if (char === '"') {
-              if (i + 1 < text.length && text[i + 1] === '"') {
-                val += '"';
-                i++;
-              } else {
-                inQuotes = false;
-              }
-            } else {
-              val += char;
-            }
-          } else {
-            if (char === '"') {
-              inQuotes = true;
-            } else if (char === ",") {
-              row.push(val.trim());
-              val = "";
-            } else if (char === "\n" || char === "\r") {
-              row.push(val.trim());
-              result.push(row);
-              row = [];
-              val = "";
-              if (char === "\r" && i + 1 < text.length && text[i + 1] === "\n")
-                i++;
-            } else {
-              val += char;
-            }
-          }
-        }
-        if (val !== "" || row.length > 0) {
-          row.push(val.trim());
-          result.push(row);
-        }
-        return result;
-      }
 
       async function loadCsvCards(fileName) {
         try {
