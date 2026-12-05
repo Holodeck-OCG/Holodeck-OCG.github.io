@@ -240,6 +240,7 @@ export function buildCardHtml(card, isSaved) {
                     </div>
                     <div class="list-actions">
                         ${btnHtml}
+                        ${hasAltArts ? `<button class="btn-alt-toggle" aria-label="Switch Art" onclick="event.stopPropagation(); window.toggleAltArt(this, '${escapeHtml(baseId)}')" title="Switch Art"><i class="ti ti-refresh"></i></button>` : ""}
                         <i class="ti ti-plus accordion-icon"></i>
                     </div>
                 </div>

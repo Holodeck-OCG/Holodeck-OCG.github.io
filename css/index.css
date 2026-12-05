@@ -1166,6 +1166,84 @@ html[data-theme="dark"] .tl-hp {
   gap: var(--space-3);
 }
 
+/* ── Bookmarks action bar: star, alt art, + in normal flow ── */
+#current-deck .list-actions {
+  flex: 0 0 auto;
+  gap: 6px;
+}
+
+#current-deck .list-actions .bookmark-btn,
+#current-deck .list-actions .btn-alt-toggle,
+#current-deck .list-actions .accordion-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 36px;
+  width: 36px;
+  height: 36px;
+  min-width: 36px;
+  min-height: 36px;
+  padding: 0;
+  line-height: 1;
+}
+
+/* Rotate the glyph, not the 36px box: a rotated box would grow to ~51px
+   and cover part of the neighbouring alt-art button. */
+#current-deck .list-actions .accordion-icon,
+#current-deck .card-item.expanded .list-actions .accordion-icon {
+  font-size: 18px;
+  transform: none;
+}
+
+#current-deck .list-actions .accordion-icon::before {
+  display: inline-block;
+  transition: transform var(--duration-normal) var(--ease);
+}
+
+#current-deck .card-item.expanded .list-actions .accordion-icon::before {
+  transform: rotate(45deg);
+}
+
+/* Neutralise the overlay styling of the shared .btn-alt-toggle so the
+   bookmarks copy sits in the action bar like the star and + controls. */
+#current-deck .list-actions .btn-alt-toggle {
+  position: static;
+  inset: auto;
+  z-index: auto;
+  transform: none;
+  border-radius: var(--radius-control);
+}
+
+#current-deck .list-actions .btn-alt-toggle:hover {
+  transform: scale(1.05);
+}
+
+#current-deck .list-actions .btn-alt-toggle:active {
+  transform: scale(0.95);
+}
+
+/* Hide the old absolute overlay toggle in the bookmarks list so only the
+   in-flow action-bar control is shown. */
+#current-deck.list-view .card-item > .btn-alt-toggle {
+  display: none;
+}
+
+/* Phones: the three 36px controls leave little room for the title, so
+   tighten the row and let the name wrap instead of truncating to "Amane K…". */
+#current-deck .list-name {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  white-space: normal;
+  line-height: 1.25;
+}
+
+@media (max-width: 480px) {
+  #current-deck .list-header {
+    gap: var(--space-2);
+  }
+}
+
 .accordion-icon {
   font-size: 20px;
   color: var(--text-dim);
@@ -1482,6 +1560,12 @@ html[data-theme="dark"] .tl-hp {
   overflow-y: auto;
   overscroll-behavior: contain;
   padding: 0 var(--space-5) var(--space-6);
+}
+
+/* Card-detail popup: translation body text at 1.2rem instead of the
+   inline 0.9rem, so skill/effect text is readable on a phone. */
+#sheet-content [style*="font-size: 0.9rem"] {
+  font-size: 1.2rem !important;
 }
 
 /* ── 13. BACKGROUND FX ── */
@@ -1944,6 +2028,164 @@ html[data-theme="dark"] .tl-hp {
     content: "";
     position: absolute;
     inset: -9px;
+  }
+}
+
+/* ── 21. MOBILE READABILITY & SPACING (≤768px) ─────────────────────────
+   Phone/tablet pass: one 12px gutter, controls on one row, 16px card
+   names that wrap. Everything here is scoped to small screens, so the
+   desktop layout (≥769px) is unchanged. */
+@media (max-width: 768px) {
+  /* Containers — a single gutter, no nested side padding */
+  .main-panel {
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-3) calc(var(--space-5) + env(safe-area-inset-bottom));
+  }
+
+  .panel-col {
+    padding: var(--space-3) var(--space-3) var(--space-1);
+  }
+
+  .section-header {
+    gap: var(--space-2);
+    padding: 0 0 var(--space-2);
+    margin-bottom: var(--space-2);
+  }
+
+  /* The 20px lift above the action row only helps the desktop header */
+  .section-header .header-actions {
+    margin-top: 0;
+  }
+
+  /* Set select and layout buttons share one row instead of stacking */
+  .header-actions .select-control {
+    flex: 1 1 0;
+    min-width: 0;
+    min-height: var(--tap);
+  }
+
+  .search-bar {
+    height: var(--tap);
+    min-height: var(--tap);
+    padding: 0 var(--space-3);
+  }
+
+  .db-tools {
+    margin-bottom: var(--space-2);
+  }
+
+  .filter-chips {
+    gap: 6px;
+    padding: var(--space-1) 0;
+  }
+
+  /* Chips: 40px targets, tighter padding so more filters fit on screen */
+  .chip {
+    min-height: 40px;
+    min-width: 40px;
+    padding: 0 var(--space-3);
+    font-size: 15px;
+  }
+
+  .card-grid {
+    gap: var(--space-2);
+  }
+
+  /* Cards — 16px names that wrap instead of being clipped */
+  .card-name-jp {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    white-space: normal;
+    font-size: var(--text-body);
+    line-height: 1.3;
+  }
+
+  .card-id {
+    font-size: var(--text-xs);
+  }
+
+  .badge,
+  .face-label,
+  .premium-label,
+  .effect-label {
+    font-size: 13px;
+  }
+
+  /* Effect/tag labels inside cards and the card sheet are inline 0.8rem */
+  .card-item [style*="font-size: 0.8rem"],
+  #sheet-content [style*="font-size: 0.8rem"] {
+    font-size: 13px !important;
+  }
+
+  /* Bookmark rows — give the title column back the space */
+  #current-deck .list-header {
+    gap: var(--space-2);
+    padding: var(--space-3);
+  }
+
+  /* 40px-high targets without taking width from the title */
+  #current-deck .list-actions .bookmark-btn,
+  #current-deck .list-actions .btn-alt-toggle,
+  #current-deck .list-actions .accordion-icon {
+    min-height: 40px;
+  }
+
+  /* Card-detail sheet and About sheet — 16px gutters */
+  .sheet-content {
+    padding: 0 var(--space-4) var(--space-5);
+  }
+
+  .about-header {
+    padding: var(--space-3) var(--space-4);
+  }
+
+  .about-content {
+    padding: var(--space-4);
+  }
+
+  /* 12px inline labels inside the About sheet */
+  .about-content [style*="font-size: 12px"] {
+    font-size: 13px !important;
+  }
+}
+
+/* Narrow phones: keep the compact 3-column grid, but at readable sizes */
+@media (max-width: 480px) {
+  /* Keep the original 8px phone gutter (the ≤768 block uses 12px) */
+  .main-panel {
+    padding: var(--space-2) var(--space-2) calc(var(--space-4) + env(safe-area-inset-bottom));
+  }
+
+  .card-grid:not(.list-view) .card-name-jp {
+    font-size: var(--text-body);
+  }
+
+  .card-grid:not(.list-view) .card-id {
+    font-size: var(--text-xs);
+    letter-spacing: 0;
+  }
+
+  .card-grid:not(.list-view) .badge,
+  .card-grid:not(.list-view) .face-label {
+    font-size: 13px;
+  }
+
+  #current-deck .list-thumb {
+    width: 48px;
+    height: 68px;
+  }
+
+  #current-deck .list-sub {
+    font-size: var(--text-xs);
+    line-height: 1.35;
+  }
+}
+
+/* Narrow phones: two readable columns instead of three cramped ones */
+@media (max-width: 400px) {
+  .card-grid:not(.list-view) {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
   }
 }
 
