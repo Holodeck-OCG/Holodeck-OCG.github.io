@@ -1193,3 +1193,22 @@ html[data-theme="dark"] .toggle-thumb i {
     min-height: var(--tap);
   }
 }
+
+/* ── Card text readability (all pages) ──
+   skill-formatter / deckbuilder emit inline 0.9rem for skill and arts
+   bodies. Bump that copy to 1.2rem wherever it is shown: the card
+   detail bottom sheet and expanded list rows. */
+#sheet-content [style*="font-size: 0.9rem"],
+#sheet-content [style*="font-size: 1.05rem"],
+.list-details [style*="font-size: 0.9rem"],
+.list-details [style*="font-size: 1.05rem"] {
+  font-size: 1.2rem !important;
+}
+
+/* Labels (Tag, Card Effect, Arts Skill) inline at 0.8rem/0.85rem — make 13px */
+#sheet-content [style*="font-size: 0.8rem"],
+#sheet-content [style*="font-size: 0.85rem"],
+.list-details [style*="font-size: 0.8rem"],
+.list-details [style*="font-size: 0.85rem"] {
+  font-size: 13px !important;
+}
