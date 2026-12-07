@@ -1,0 +1,13 @@
+# Cloudflare Worker / server project — must NOT be published by GitHub Pages.
+# (It contains server source and a Cloudinary API key; secrets live in Wrangler.)
+holodeck-api/
+
+# Dependencies / build artifacts
+node_modules/
+.wrangler/
+*.log
+
+# OS / editor junk
+.DS_Store
+Thumbs.db
+desktop.ini

@@ -6,7 +6,9 @@
 // Import shared CSV loader
 import { loadCardDatabase } from "./csv-loader.js";
 
-// Submits the final score to the Firebase database
+const WORKER_BASE = "https://holodeck-api.swifterstar2.workers.dev";
+
+// Submits the final score to the Cloudflare Worker (which writes to Firestore)
 window.submitScoreToFirebase = async function(score, btnElement) {
     if (!sessionPlayerName) {
         alert("No player name found!");
@@ -21,12 +23,16 @@ window.submitScoreToFirebase = async function(score, btnElement) {
     if (statusDiv) statusDiv.innerText = "";
     
     try {
-        // Uses the exposed window.db and window.addDoc from your module script
-        await window.addDoc(window.collection(window.db, "highscores"), {
-            name: sessionPlayerName,
-            score: score,
-            timestamp: new Date()
+        const resp = await fetch(`${WORKER_BASE}/api/submit-score`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ name: sessionPlayerName, score })
         });
+        
+        if (!resp.ok) {
+            const err = await resp.json().catch(() => ({ error: "Submit failed" }));
+            throw new Error(err.error || `HTTP ${resp.status}`);
+        }
         
         // Success UI update
         btnElement.innerText = "Submitted!";
@@ -275,25 +281,26 @@ initializeDatabase();
 window.loadLeaderboard = async function() {
 const leaderboardContainer = document.getElementById("leaderboard-container");
 const leaderboardList = document.getElementById("leaderboard-list");
-  
+   
 // Show the container and set a loading message
 leaderboardContainer.style.display = "block";
 leaderboardList.innerHTML = `<div style="text-align: center; color: var(--text-dim);">Loading scores...</div>`;
 
 try {
-  // 1. Query Firebase: Get "highscores" ordered by score (descending), limited to top 10
-  const scoresRef = window.collection(window.db, "highscores");
-  const q = window.query(scoresRef, window.orderBy("score", "desc"), window.limit(10));
+  // 1. Query Worker API: Get top 10 highscores
+  const resp = await fetch(`${WORKER_BASE}/api/highscores`);
   
-  const querySnapshot = await window.getDocs(q);
+  if (!resp.ok) {
+    throw new Error(`HTTP ${resp.status}`);
+  }
+  
+  const scores = await resp.json();
   
   // 2. Build the HTML for the list
   let listHtml = "";
   let rank = 1;
   
-  querySnapshot.forEach((doc) => {
-    const data = doc.data();
-    
+  scores.forEach((data) => {
     // Add a gold color for 1st place!
     const rankColor = rank === 1 ? "var(--holo-gold)" : "var(--text-dim)";
     
@@ -345,37 +352,3 @@ window.toggleLeaderboard = function() {
       });
     }
   });
-
-// Import the core Firebase App
-import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
-import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-analytics.js";
-  
-// Single, clean import for all Firestore tools
-import { getFirestore, collection, addDoc, query, orderBy, limit, getDocs, setDoc, doc, getDoc } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
-
-const firebaseConfig = {
-  apiKey: "AIzaSyCAIHsG9fB7dRih74FgPv805Lud2q0BfGE",
-  authDomain: "holoocg-ef4bf.firebaseapp.com",
-  projectId: "holoocg-ef4bf",
-  storageBucket: "holoocg-ef4bf.firebasestorage.app",
-  messagingSenderId: "942377973020",
-  appId: "1:942377973020:web:51f7dfa9c8251a29a9b6d9",
-  measurementId: "G-K26ZT2BFEP"
-};
-
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);
-
-// Initialize Firestore and attach it to the window
-const db = getFirestore(app);
-window.db = db;
-window.collection = collection;
-window.addDoc = addDoc;
-window.query = query;
-window.orderBy = orderBy;
-window.limit = limit;
-window.getDocs = getDocs;
-window.setDoc = setDoc;
-window.doc = doc;
-window.getDoc = getDoc;

@@ -27,83 +27,40 @@
 
 // ===== BLOCK 2 =====
 
-      import { initializeApp } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-app.js";
-      import {
-        getFirestore,
-        collection,
-        getDocs,
-        addDoc,
-        orderBy,
-        query,
-        doc,
-        updateDoc,
-      } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-firestore.js";
-      import {
-        getStorage,
-        ref,
-        uploadBytes,
-        getDownloadURL,
-      } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-storage.js";
-      import {
-        getAuth,
-        signInWithEmailAndPassword,
-      } from "https://www.gstatic.com/firebasejs/12.19.0/firebase-auth.js";
-      import { parseCSV, csvFilesToLoad } from "./csv-loader.js";
+import { parseCSV, csvFilesToLoad } from "./csv-loader.js";
 
-      const firebaseConfig = {
-        apiKey: "AIzaSyCAIHsG9fB7dRih74FgPv805Lud2q0BfGE",
-        authDomain: "holoocg-ef4bf.firebaseapp.com",
-        projectId: "holoocg-ef4bf",
-        storageBucket: "holoocg-ef4bf.firebasestorage.app",
-        messagingSenderId: "942377973020",
-        appId: "1:942377973020:web:3e26c80a1e67ce97a9b6d9",
-        measurementId: "G-ER0KDYMX7M",
-      };
+const WORKER_BASE = "https://holodeck-api.swifterstar2.workers.dev";
 
-      const app = initializeApp(firebaseConfig);
-      const db = getFirestore(app);
-      const storage = getStorage(app);
-      const auth = getAuth(app);
+const ADMIN_KEY_STORAGE = "holodeck_admin_key";
+function getAdminKey() {
+  try {
+    return sessionStorage.getItem(ADMIN_KEY_STORAGE) || "";
+  } catch {
+    return "";
+  }
+}
+function adminHeaders(extra = {}) {
+  const key = getAdminKey();
+  return key ? { ...extra, "X-Admin-Key": key } : extra;
+}
 
-      // ΓöÇΓöÇ CLOUDINARY + WEBP COMPRESSION HELPER ΓöÇΓöÇ
-      async function compressAndUploadToCloudinary(file) {
-        const CLOUD_NAME = "btkyve5m";
-        const UPLOAD_PRESET = "a7mvclsr";
+// ΓöÇΓöÇ WORKER IMAGE UPLOAD HELPER ΓöÇΓöÇ
+async function uploadImageToWorker(file) {
+  const formData = new FormData();
+  formData.append("file", file);
 
-        // 1. In-browser WebP Compression
-        const webpBlob = await new Promise((resolve) => {
-          const img = new Image();
-          img.src = URL.createObjectURL(file);
-          img.onload = () => {
-            const canvas = document.createElement("canvas");
-            const maxDim = 1600;
-            const scale = Math.min(1, maxDim / Math.max(img.width, img.height));
-            canvas.width = img.width * scale;
-            canvas.height = img.height * scale;
-            const ctx = canvas.getContext("2d");
-            ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
-            canvas.toBlob((blob) => resolve(blob), "image/webp", 0.8);
-          };
-        });
+  const resp = await fetch(`${WORKER_BASE}/api/upload-image`, {
+    method: "POST",
+    headers: adminHeaders(),
+    body: formData,
+  });
 
-        // 2. Direct Cloudinary Upload
-        const formData = new FormData();
-        formData.append("file", webpBlob, "deck.webp");
-        formData.append("upload_preset", UPLOAD_PRESET);
-
-        const res = await fetch(
-          `https://api.cloudinary.com/v1_1/${CLOUD_NAME}/image/upload`,
-          {
-            method: "POST",
-            body: formData,
-          },
-        );
-
-        const data = await res.json();
-        if (!data.secure_url)
-          throw new Error(data.error?.message || "Cloudinary upload failed");
-        return data.secure_url;
-      }
+  const data = await resp.json();
+  if (!resp.ok || !data.url) {
+    throw new Error(data.error || "Worker upload failed");
+  }
+  return data.url;
+}
 
       // ΓöÇΓöÇ DECK / COMMEMORATE PHOTO INPUT CONTROLLERS ΓöÇΓöÇ
       // Owned selection state per photo input: a plain file input cannot
@@ -482,16 +439,11 @@
         }
 
         try {
-          const q = query(
-            collection(db, "tournaments"),
-            orderBy("date", "desc"),
-          );
-          const querySnapshot = await getDocs(q);
+          const resp = await fetch(`${WORKER_BASE}/api/tournaments`);
+          if (!resp.ok) throw new Error(`HTTP ${resp.status}: ${resp.statusText}`);
+          const data = await resp.json();
 
-          tournamentHistory = [];
-          querySnapshot.forEach((doc) => {
-            tournamentHistory.push({ id: doc.id, ...doc.data() });
-          });
+          tournamentHistory = data.tournaments || [];
 
           // Save to local cache
           try {
@@ -512,17 +464,17 @@
               "Database is empty.";
             document.getElementById("event-meta").innerHTML = "";
             document.getElementById("winning-deck-container").innerHTML =
-              `<div class="empty-state">Your Firebase database is connected, but it has no data. Click "Add Event" to save your first tournament!</div>`;
+              `<div class="empty-state">No tournaments found. Click "Add Event" to save your first tournament!</div>`;
           }
         } catch (error) {
-          console.error("Firebase Error: ", error);
+          console.error("Worker Error: ", error);
           if (tournamentHistory.length === 0) {
             document.getElementById("champ-name").innerText = "Connection Error";
             document.getElementById("champ-deck-name").innerText =
-              "Check your Firebase Rules";
+              "Could not load tournaments";
             document.getElementById("event-meta").innerHTML = "";
             document.getElementById("winning-deck-container").innerHTML =
-              `<div class="empty-state" style="color: var(--danger);">Failed to load data. Please ensure your Firestore Database is created and your Rules are set to <b>allow read, write: if true;</b></div>`;
+              `<div class="empty-state" style="color: var(--danger);">Failed to load data from API.</div>`;
           }
         }
       }
@@ -1132,22 +1084,30 @@
       };
 
       window.ensureAdminLogin = async function (promptMessage) {
-        if (auth.currentUser) return true;
+        if (getAdminKey()) return true;
 
-        const email = prompt(promptMessage);
-        if (!email) return false;
-
-        const password = await window.promptPassword("Admin Password:");
+        const password = await window.promptPassword(
+          "Admin password required:",
+        );
         if (!password) return false;
 
         try {
-          await signInWithEmailAndPassword(auth, email, password);
+          const resp = await fetch(`${WORKER_BASE}/api/admin-login`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ password }),
+          });
+          if (!resp.ok) {
+            alert("Access Denied: Incorrect admin password.");
+            return false;
+          }
+          sessionStorage.setItem(ADMIN_KEY_STORAGE, password);
+          return true;
         } catch (error) {
-          console.error("Auth error:", error);
-          alert("Access Denied: Incorrect email or password.");
+          console.error("Admin login error:", error);
+          alert("Access Denied: Could not verify admin password.");
           return false;
         }
-        return true;
       };
 
       // Add flow: log in FIRST (same as the edit flow), then open the form.
@@ -1241,8 +1201,6 @@
             .getElementById("edit-deck-code")
             .value.trim();
 
-          const tournamentRef = doc(db, "tournaments", activeTournament.id);
-
           // Per-photo diffing: a field is only written when it was replaced
           // (new file uploaded) or removed; untouched photos keep their DB
           // value and are omitted from the update entirely.
@@ -1278,8 +1236,8 @@
 
             if (ctrl.state === "new" && ctrl.files[0]) {
               saveBtn.innerHTML =
-                "Compressing & Uploading... <i class='ti ti-loader' style='animation: spin 1s linear infinite;'></i>";
-              updates[`winner.${dbKey}`] = await compressAndUploadToCloudinary(
+                "Uploading... <i class='ti ti-loader' style='animation: spin 1s linear infinite;'></i>";
+              updates[`winner.${dbKey}`] = await uploadImageToWorker(
                 ctrl.files[0],
               );
             } else if (ctrl.state === "removed" && existing) {
@@ -1310,11 +1268,19 @@
           ) {
             const finalList = commemorativeCtrl.listItems.slice();
             for (const photoFile of commemorativeCtrl.files)
-              finalList.push(await compressAndUploadToCloudinary(photoFile));
+              finalList.push(await uploadImageToWorker(photoFile));
             updates.commemorativePhotos = finalList;
           }
 
-          await updateDoc(tournamentRef, updates);
+          const resp = await fetch(`${WORKER_BASE}/api/tournaments/${activeTournament.id}`, {
+            method: "PATCH",
+            headers: adminHeaders({ "Content-Type": "application/json" }),
+            body: JSON.stringify(updates),
+          });
+          if (!resp.ok) {
+            const err = await resp.json();
+            throw new Error(err.error || `HTTP ${resp.status}`);
+          }
 
           alert("Tournament updated successfully!");
           window.closeOverlayModal("update-modal");
@@ -1380,22 +1346,16 @@
           const commemorateUrls = [];
 
           saveButton.innerHTML =
-            "Compressing & Uploading... <i class='ti ti-loader' style='animation: spin 1s linear infinite;'></i>";
+            "Uploading... <i class='ti ti-loader' style='animation: spin 1s linear infinite;'></i>";
 
           if (firstDeckCtrl.files[0])
-            imageUrl = await compressAndUploadToCloudinary(
-              firstDeckCtrl.files[0],
-            );
+            imageUrl = await uploadImageToWorker(firstDeckCtrl.files[0]);
           if (secondDeckCtrl.files[0])
-            secondImageUrl = await compressAndUploadToCloudinary(
-              secondDeckCtrl.files[0],
-            );
+            secondImageUrl = await uploadImageToWorker(secondDeckCtrl.files[0]);
           if (thirdDeckCtrl.files[0])
-            thirdImageUrl = await compressAndUploadToCloudinary(
-              thirdDeckCtrl.files[0],
-            );
+            thirdImageUrl = await uploadImageToWorker(thirdDeckCtrl.files[0]);
           for (const photoFile of commemorateCtrl.files)
-            commemorateUrls.push(await compressAndUploadToCloudinary(photoFile));
+            commemorateUrls.push(await uploadImageToWorker(photoFile));
 
           saveButton.innerHTML =
             "Saving to Database... <i class='ti ti-loader' style='animation: spin 1s linear infinite;'></i>";
@@ -1420,7 +1380,16 @@
             commemorativePhotos: commemorateUrls,
           };
 
-          await addDoc(collection(db, "tournaments"), newEvent);
+          const resp = await fetch(`${WORKER_BASE}/api/tournaments`, {
+            method: "POST",
+            headers: adminHeaders({ "Content-Type": "application/json" }),
+            body: JSON.stringify(newEvent),
+          });
+          if (!resp.ok) {
+            const err = await resp.json();
+            throw new Error(err.error || `HTTP ${resp.status}`);
+          }
+
           alert("Tournament saved securely!");
 
           window.closeOverlayModal("admin-modal");

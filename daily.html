@@ -8,12 +8,15 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico" />
+    <link rel="icon" type="image/png" sizes="32x32" href="images/holo-ocg-logo.png" />
     <link rel="icon" type="image/svg+xml" href="images/Holodeck-logo.svg.svg" />
-    <link rel="stylesheet" href="css/theme.css?v=1.9.9" />
-    <link rel="stylesheet" href="css/component.css?v=1.9.9" />
-    <link rel="stylesheet" href="css/daily.css?v=1.9.9">
-    <link rel="stylesheet" href="css/polish.css?v=1.9.9" />
-    <script src="js/polish.js?v=1.9.9" defer></script>
+    <link rel="apple-touch-icon" href="images/holo-ocg-logo.png" />
+    <link rel="stylesheet" href="css/theme.css?v=1.10.0" />
+    <link rel="stylesheet" href="css/component.css?v=1.10.0" />
+    <link rel="stylesheet" href="css/daily.css?v=1.10.0">
+    <link rel="stylesheet" href="css/polish.css?v=1.10.0" />
+    <script src="js/polish.js?v=1.10.0" defer></script>
 </head>
 <body>
 
@@ -562,38 +565,34 @@
         leaderboardList.innerHTML = `<div style="text-align: center; color: var(--text-dim);">Loading leaderboards...</div>`;
 
         try {
-            const scoresRef = window.collection(window.db, "daily_gauntlet");
+            const resp = await fetch(`${WORKER_BASE}/api/daily-leaderboard`);
+            if (!resp.ok) throw new Error(`HTTP ${resp.status}: ${resp.statusText}`);
+            const data = await resp.json();
+            
             let listHtml = "";
+            const allTime = data.allTime || [];
+            const groupedScores = data.groupedScores || {};
 
             // --- 1. FETCH ALL-TIME FASTEST (Top 3 Perfect Scores) ---
-            try {
-                // Query: Only get perfect 10s, sort by fastest time, limit to top 3
-                const allTimeQ = window.query(scoresRef, window.where("score", "==", 10), window.orderBy("time", "asc"), window.limit(3));
-                const allTimeSnap = await window.getDocs(allTimeQ);
+            if (allTime.length > 0) {
+                listHtml += `<div style="margin-top: 8px; margin-bottom: 8px; font-weight: 900; color: var(--holo-orange); border-bottom: 2px solid var(--holo-orange); padding-bottom: 4px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em;">👑 All-Time Fastest (10/10)</div>`;
                 
-                if (!allTimeSnap.empty) {
-                    listHtml += `<div style="margin-top: 8px; margin-bottom: 8px; font-weight: 900; color: var(--holo-orange); border-bottom: 2px solid var(--holo-orange); padding-bottom: 4px; font-size: 14px; text-transform: uppercase; letter-spacing: 0.05em;">👑 All-Time Fastest (10/10)</div>`;
-                    
-                    let rank = 1;
-                    allTimeSnap.forEach((doc) => {
-                        const data = doc.data();
-                        listHtml += `
-                            <div style="display: flex; justify-content: space-between; background: rgba(239, 159, 39, 0.15); padding: 8px 12px; border-radius: 6px; border: 1px solid var(--holo-orange); margin-bottom: 6px;">
-                                <div style="display: flex; gap: 12px; align-items: center;">
-                                    <span style="color: #FFD700; font-weight: 800; width: 20px;">#${rank}</span>
-                                    <span style="color: var(--text-bright); font-weight: 800;">${data.name}</span>
-                                </div>
-                                <div style="display: flex; gap: 15px; align-items: center;">
-                                    <span style="color: var(--holo-teal); font-weight: 800;">${data.score}/10</span>
-                                    <span style="color: var(--holo-orange); font-weight: 800; width: 50px; text-align: right;">${data.time}s</span>
-                                </div>
+                let rank = 1;
+                allTime.forEach((entry) => {
+                    listHtml += `
+                        <div style="display: flex; justify-content: space-between; background: rgba(239, 159, 39, 0.15); padding: 8px 12px; border-radius: 6px; border: 1px solid var(--holo-orange); margin-bottom: 6px;">
+                            <div style="display: flex; gap: 12px; align-items: center;">
+                                <span style="color: #FFD700; font-weight: 800; width: 20px;">#${rank}</span>
+                                <span style="color: var(--text-bright); font-weight: 800;">${entry.name}</span>
                             </div>
-                        `;
-                        rank++;
-                    });
-                }
-            } catch (indexError) {
-                console.warn("All-Time query failed (Index likely building): ", indexError);
+                            <div style="display: flex; gap: 15px; align-items: center;">
+                                <span style="color: var(--holo-teal); font-weight: 800;">${entry.score}/10</span>
+                                <span style="color: var(--holo-orange); font-weight: 800; width: 50px; text-align: right;">${entry.time}s</span>
+                            </div>
+                        </div>
+                    `;
+                    rank++;
+                });
             }
 
             // --- 2. FETCH 7-DAY LEADERBOARDS ---
@@ -607,21 +606,8 @@
                 datesToFetch.push(`${year}-${month}-${day}`);
             }
             
-            const q = window.query(scoresRef, window.where("date", "in", datesToFetch));
-            const querySnapshot = await window.getDocs(q);
-            
-            let groupedScores = {};
-            datesToFetch.forEach(date => groupedScores[date] = []); 
-
-            querySnapshot.forEach((doc) => {
-                const data = doc.data();
-                if (groupedScores[data.date]) {
-                    groupedScores[data.date].push(data);
-                }
-            });
-
             datesToFetch.forEach((dateStr, index) => {
-                let dailyScores = groupedScores[dateStr];
+                let dailyScores = groupedScores[dateStr] || [];
                 
                 dailyScores.sort((a, b) => {
                     if (b.score !== a.score) return b.score - a.score; 
@@ -637,18 +623,18 @@
                     listHtml += `<div style="text-align: center; color: var(--text-dim); font-size: 13px; margin-bottom: 12px;">No scores for this day.</div>`;
                 } else {
                     let rank = 1;
-                    dailyScores.forEach((data) => {
+                    dailyScores.forEach((entry) => {
                         const rankColor = rank === 1 ? "#FFD700" : rank === 2 ? "#C0C0C0" : rank === 3 ? "#CD7F32" : "var(--text-dim)";
                         
                         listHtml += `
                             <div style="display: flex; justify-content: space-between; background: rgba(0,0,0,0.2); padding: 8px 12px; border-radius: 6px; border: 1px solid var(--border-dim); margin-bottom: 6px;">
                                 <div style="display: flex; gap: 12px; align-items: center;">
                                     <span style="color: ${rankColor}; font-weight: 800; width: 20px;">#${rank}</span>
-                                    <span style="color: var(--text-bright); font-weight: 700;">${data.name}</span>
+                                    <span style="color: var(--text-bright); font-weight: 700;">${entry.name}</span>
                                 </div>
                                 <div style="display: flex; gap: 15px; align-items: center;">
-                                    <span style="color: var(--holo-teal); font-weight: 800;">${data.score}/10</span>
-                                    <span style="color: var(--holo-orange); font-weight: 800; width: 50px; text-align: right;">${data.time}s</span>
+                                    <span style="color: var(--holo-teal); font-weight: 800;">${entry.score}/10</span>
+                                    <span style="color: var(--holo-orange); font-weight: 800; width: 50px; text-align: right;">${entry.time}s</span>
                                 </div>
                             </div>
                         `;
@@ -677,20 +663,21 @@ window.submitGauntletScore = async function(score, timeNum, btnElement) {
             // Get today's date as a string (e.g., "2026-07-03")
             const todayStr = getLocalTodayString();
             
-            // Create a unique ID for this player for TODAY only
-            const docId = `${todayStr}_${sessionPlayerName}`;
-            
-            // Point to a BRAND NEW collection for the daily mode
-            const playerDocRef = window.doc(window.db, "daily_gauntlet", docId);
-
-            // Save the data
-            await window.setDoc(playerDocRef, {
-                name: sessionPlayerName,
-                score: score,
-                time: timeNum, // Save the raw number so we can sort by fastest time!
-                date: todayStr,
-                timestamp: new Date()
+            // Save the data via Worker
+            const resp = await fetch(`${WORKER_BASE}/api/submit-daily-score`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({
+                    name: sessionPlayerName,
+                    score: score,
+                    time: timeNum,
+                    date: todayStr,
+                }),
             });
+            if (!resp.ok) {
+                const err = await resp.json();
+                throw new Error(err.error || `HTTP ${resp.status}`);
+            }
 
             statusText.style.color = "var(--holo-teal)"; 
             statusText.innerText = "Daily Score saved!";
@@ -700,11 +687,10 @@ window.submitGauntletScore = async function(score, timeNum, btnElement) {
             const btnSpan = document.querySelector("#btn-toggle-leaderboard span");
             if (btnSpan) btnSpan.innerText = "Hide Leaderboard";
             
-            // We will need to update loadLeaderboard next to fetch from "daily_gauntlet"
             loadLeaderboard(); 
 
         } catch (error) {
-            console.error("Firebase Error: ", error);
+            console.error("Worker Error: ", error);
             statusText.style.color = "var(--danger)";
             statusText.innerText = "Error saving score.";
         }
@@ -756,44 +742,10 @@ window.submitGauntletScore = async function(score, timeNum, btnElement) {
         }
       });
     </script>
+<script>
+  const WORKER_BASE = "https://holodeck-api.swifterstar2.workers.dev";
 </script>
-<script type="module">
-  // Import the core Firebase App
-  import { initializeApp } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-app.js";
-  import { getAnalytics } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-analytics.js";
-  
-  // 👉 Single, clean import for all Firestore tools (including 'where')
-  import { getFirestore, collection, addDoc, query, orderBy, limit, getDocs, setDoc, doc, getDoc, where } from "https://www.gstatic.com/firebasejs/12.15.0/firebase-firestore.js";
-
-  const firebaseConfig = {
-    apiKey: "AIzaSyCAIHsG9fB7dRih74FgPv805Lud2q0BfGE",
-    authDomain: "holoocg-ef4bf.firebaseapp.com",
-    projectId: "holoocg-ef4bf",
-    storageBucket: "holoocg-ef4bf.firebasestorage.app",
-    messagingSenderId: "942377973020",
-    appId: "1:942377973020:web:51f7dfa9c8251a29a9b6d9",
-    measurementId: "G-K26ZT2BFEP"
-  };
-
-  // Initialize Firebase
-  const app = initializeApp(firebaseConfig);
-  const analytics = getAnalytics(app);
-
-  // Initialize Firestore and attach it to the window
-  const db = getFirestore(app);
-  window.db = db;
-  window.collection = collection;
-  window.addDoc = addDoc;
-  window.query = query;
-  window.orderBy = orderBy;
-  window.limit = limit;
-  window.getDocs = getDocs;
-  window.setDoc = setDoc;
-  window.doc = doc;
-  window.getDoc = getDoc;
-  window.where = where;
-</script>
-    <script src="js/version.js?v=1.9.9"></script>
-    <script src="js/main.js?v=1.9.9"></script>
+    <script src="js/version.js?v=1.10.0"></script>
+    <script src="js/main.js?v=1.10.0"></script>
 </body>
 </html>
