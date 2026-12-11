@@ -10,7 +10,11 @@ import {
   getTypeClass,
   escapeHtml,
   fallbackImage,
-} from "./csv-loader.js";
+  collectSetCodes,
+  setLabel,
+  setLibraryValue,
+  sortSetsNewestFirst,
+} from "./csv-loader.js?v=1.10.2";
 import { formatSkillText, buildCardHtml } from "./skill-formatter.js";
 
 let masterCardPool = [];
@@ -255,10 +259,53 @@ window.toggleAltArt = function (btn, baseId) {
   if (typeof updateBookmarkButtons === "function") updateBookmarkButtons();
 };
 
+/**
+ * Build the set filter from the loaded pool so a new set CSV needs no HTML
+ * edit. Options stay newest-first and only list sets that actually match at
+ * least one card id (the filter is a prefix match).
+ */
+function populateSetOptions(pool) {
+  const setSelect = document.getElementById("set-select");
+  if (!setSelect) return;
+
+  const options = sortSetsNewestFirst(collectSetCodes(pool))
+    .map((code) => {
+      const value = setLibraryValue(code);
+      const hasCards = pool.some((card) =>
+        (card.card_id || "").startsWith(value),
+      );
+      if (!hasCards) return "";
+      const label = setLabel(code);
+      const suffix = label && label !== code ? ` (${label})` : "";
+      return `<option value="${escapeHtml(value)}">${escapeHtml(value)}${escapeHtml(suffix)}</option>`;
+    })
+    .filter(Boolean);
+
+  if (!options.length) return; // keep the static fallback options
+  setSelect.innerHTML = `<option value="all">All Sets</option>${options.join("")}`;
+}
+
 async function initializeDatabase() {
   masterCardPool = await loadCardDatabase();
   document.getElementById("search-db-input").value = "";
   document.getElementById("search-db-input2").value = "";
+
+  populateSetOptions(masterCardPool);
+
+  // Preselect a set filter from ?set= (used by the landing page set cards)
+  const params = new URLSearchParams(window.location.search);
+  const requestedSet = params.get("set");
+  if (requestedSet) {
+    const setSelect = document.getElementById("set-select");
+    const hasOption =
+      setSelect &&
+      Array.from(setSelect.options).some((o) => o.value === requestedSet);
+    if (hasOption) {
+      currentSetFilter = requestedSet;
+      setSelect.value = requestedSet;
+    }
+  }
+
   renderCardPool("");
 }
 

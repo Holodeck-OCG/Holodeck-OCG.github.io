@@ -1,0 +1,36 @@
+Role & Objective:
+You are an elite frontend UI/UX engineer and design systems expert. Build a high-performance landing page (`index.html`) for "HoloDeck CHANNEL" — a community TCG platform for the hololive OFFICIAL CARD GAME featuring web card translation, a deck translation builder, atmospheric minigames, and weekly tournament reports.
+
+Mandatory First Step (Before Editing):
+1. Inspect `index.html`, `css/theme.css`, `css/component.css`, and `css/polish.css` to map existing DOM IDs, `<script>` tags, and navigation routes (`tournaments.html`, deck builder, card database, minigames).
+2. Preserve all existing `<script>` tags, Firebase/data hooks, and working internal links. Make clean, surgical edits without breaking existing logic.
+
+Core Scope to Highlight:
+1. Web Card Translation (Japanese-to-English community card translations)
+2. Deck Translation Builder (Oshi, 50-card Main Deck, and 20-card Cheer Deck builder)
+3. Atmospheric Minigames (daily hololive OCG trivia/guessing minigames)
+4. Weekly Tournament Reports (local shop tournament results & meta breakdown)
+
+Design & Layout Architecture:
+1. Editorial Homepage & Spotlight (`Spellbinder.gg` pattern):
+   - Prominent "Deck / Oshi of the Week" spotlight section highlighting a recent winning archetype with a direct link to view or clone the list.
+2. Two-Column Card Detail Preview (`Archidekt` pattern):
+   - Fixed card art + JP/EN translation toggle on the left; clean card metadata badges (Card ID, Bloom Level, Color, Arts/Skills) and effect text on the right.
+3. Data-Dense Tournament Table (`ManyTCG` pattern):
+   - Scannable table for weekly tournament reports (e.g., Arcanum Hobbies Bintaro), Oshi archetypes, win-rate progress bars in `--brand-main`, and pill badges, linking to `tournaments.html`.
+4. Fanned Group Hover (`CardCon` pattern):
+   - Smooth group-hover fan-out effect on featured set/translation cards using GPU-only transforms.
+
+Aesthetic Direction (Op-Sequence Theme):
+1. Color Palette (define as CSS variables in `css/theme.css`):
+   - Dark circuit-board base: `--navy: #0a0f1a`
+   - Panels / Surfaces: `--navy-2: #151f2b` and `--navy-3: #1e2835`
+   - Glowing brand cyan: `--brand-main: #00d4ff` (used on "Deck", active borders, focus states, and subtle glows)
+2. Hero Section:
+   - Background: Dark circuit-board grid using lightweight pure CSS gradients + animated glowing cyan energy ribbons and vertical scanline sweep (`transform` and `opacity` only).
+   - Central visual: Dark rounded-square play button icon (`#0a0f1a` fill, `2px solid #00d4ff` border, rounded corners, crisp white play triangle inside), flanked by three subtly fanned cyan-accented card previews with smooth magnetic hover/tilt.
+   - Typography: "HoloDeck" (with "Deck" in glowing `#00d4ff`) + wide-spaced uppercase "CHANNEL" subtitle. Keep hero copy concise—no generic SaaS fluff.
+3. Technical Requirements:
+   - Vanilla HTML, CSS, and lightweight vanilla JS.
+   - Clean separation across `css/theme.css` (tokens/base), `css/component.css` (hero emblem, cards, tables, buttons), and `css/polish.css` (animations/hover states).
+   - Mobile-first responsive layout verified down to 375px width.

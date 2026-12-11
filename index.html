@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>HoloDeck — Modern Library</title>
+    <title>HoloDeck — Landing Page</title>
+    <meta name="description" content="Hololive OCG database & deck builder" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -12,286 +13,254 @@
     />
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@latest/tabler-icons.min.css"
+      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.31.0/dist/tabler-icons.min.css"
     />
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="images/holo-ocg-logo.png" />
     <link rel="icon" type="image/svg+xml" href="images/Holodeck-logo.svg.svg" />
     <link rel="apple-touch-icon" href="images/holo-ocg-logo.png" />
-    <link rel="stylesheet" href="css/theme.css?v=1.10.0" />
-    <link rel="stylesheet" href="css/component.css?v=1.10.0" />
-    <link rel="stylesheet" href="css/index.css?v=1.10.0" />
-    <link rel="stylesheet" href="css/polish.css?v=1.10.0" />
-    <script src="js/polish.js?v=1.10.0" defer></script>
+    <link rel="stylesheet" href="css/theme.css?v=1.10.2" />
+    <link rel="stylesheet" href="css/component.css?v=1.10.2" />
+    <link rel="stylesheet" href="css/landing.css?v=1.10.2" />
+    <link rel="stylesheet" href="css/polish.css?v=1.10.2" />
+    <script src="js/polish.js?v=1.10.2" defer></script>
   </head>
   <body>
-    <div class="holo-bg-container">
-      <div class="holo-bg-aurora"></div>
-      <div class="holo-bg-ray"></div>
-      <div class="holo-bg-grid"></div>
-    </div>
     <div id="navbar-placeholder"></div>
-    <div class="body-wrapper">
-      <main class="main-panel">
-        <!-- ── BOOKMARKS ── -->
-        <div class="panel-col">
-          <div class="section-header">
-            <div class="title-group">
-              <h3><i class="ti ti-bookmark"></i> Bookmarks</h3>
-              <span id="deck-count" aria-live="polite">0</span>
-            </div>
 
-            <div class="header-actions">
-              <button
-                id="btn-copy-deck"
-                class="btn-action"
-                onclick="window.exportDecklist()"
-              >
-                <i class="ti ti-clipboard-text"></i> <span>Copy</span>
-              </button>
-              <button
-                class="btn-action danger"
-                onclick="window.clearAllBookmarks()"
-              >
-                <i class="ti ti-trash"></i> <span>Clear</span>
-              </button>
-              <div class="segmented" role="group" aria-label="Bookmarks layout">
-                <button
-                  class="btn-action icon-only btn-max-left"
-                  onclick="toggleLayout('left')"
-                  title="Maximize bookmarks"
-                  aria-label="Maximize bookmarks"
-                >
-                  <i class="ti ti-arrows-maximize"></i>
-                </button>
-                <button
-                  class="btn-action icon-only btn-def-left"
-                  onclick="toggleLayout('default')"
-                  title="Default view"
-                  aria-label="Default view"
-                >
-                  <i class="ti ti-layout-columns"></i>
-                </button>
-              </div>
-            </div>
-          </div>
-
-          <div class="card-grid list-view" id="current-deck"></div>
+    <main class="main-panel">
+      <!-- ── HERO SECTION ── -->
+      <section class="hero-section">
+        <div class="hero-grid-bg"></div>
+        <!-- Full-hero card rain (spans the entire section) -->
+        <div class="hero-rain" aria-hidden="true">
+          <!-- Rain cards injected by initHeroRain() -->
         </div>
+        <div class="hero-content">
+          <h1 class="hero-title">HoloDeck</h1>
+          <p class="hero-subtitle">The tactical interface for Hololive Official Card Game</p>
 
-        <!-- ── DATABASE ── -->
-        <div class="panel-col">
-          <div class="section-header">
-            <div class="title-group">
-              <h3><i class="ti ti-database"></i> Database</h3>
-              <span class="result-count" aria-live="polite">
-                <b id="cardCount">…</b> cards
-              </span>
-            </div>
-
-            <div class="header-actions">
-              <select
-                id="set-select"
-                class="select-control"
-                aria-label="Filter by card set"
-              >
-                <option value="all">All Sets</option>
-                <option value="hBP01">hBP01</option>
-                <option value="hBP02">hBP02</option>
-                <option value="hBP03">hBP03</option>
-                <option value="hBP04">hBP04</option>
-                <option value="hBP05">hBP05</option>
-                <option value="hBP06">hBP06</option>
-                <option value="hBP07">hBP07</option>
-                <option value="hBP08">hBP08</option>
-                <option value="hBP09">hBP09</option>
-                <option value="hEB01">hEB01</option>
-                <option value="hSD">hSD (Starter Decks)</option>
-              </select>
-
-              <div class="segmented" role="group" aria-label="Database layout">
-                <button
-                  class="btn-action icon-only btn-max-right"
-                  onclick="toggleLayout('right')"
-                  title="Maximize database"
-                  aria-label="Maximize database"
-                >
-                  <i class="ti ti-arrows-maximize"></i>
-                </button>
-                <button
-                  class="btn-action icon-only btn-def-right"
-                  onclick="toggleLayout('default')"
-                  title="Default view"
-                  aria-label="Default view"
-                >
-                  <i class="ti ti-layout-columns"></i>
-                </button>
-                <button
-                  id="btn-grid-view"
-                  class="btn-action icon-only active"
-                  onclick="setView('grid')"
-                  aria-label="Grid view"
-                  aria-pressed="true"
-                >
-                  <i class="ti ti-layout-grid"></i>
-                </button>
-                <button
-                  id="btn-list-view"
-                  class="btn-action icon-only"
-                  onclick="setView('list')"
-                  aria-label="List view"
-                  aria-pressed="false"
-                >
-                  <i class="ti ti-layout-list"></i>
-                </button>
-              </div>
-            </div>
+          <!-- Hero Stats -->
+          <div class="hero-stats" id="hero-stats">
+            <!-- Populated by initHeroStats() -->
           </div>
 
-          <div class="db-tools">
-            <div class="search-bar hide-on-mobile">
-              <i class="ti ti-search"></i>
-              <input
-                type="search"
-                id="search-db-input"
-                placeholder="Search name, ID, type, or #tag (e.g. #buzz)…"
-                aria-label="Search cards"
-                autocomplete="off"
-                autocapitalize="off"
-                spellcheck="false"
-                enterkeyhint="search"
-              />
-            </div>
-            <div class="search-bar hide-on-desktop">
-              <i class="ti ti-search"></i>
-              <input
-                type="search"
-                id="search-db-input2"
-                placeholder="Search name, ID, type, or #tag (e.g. #buzz)…"
-                aria-label="Search cards"
-                autocomplete="off"
-                autocapitalize="off"
-                spellcheck="false"
-                enterkeyhint="search"
-              />
-            </div>
-
-            <div class="filter-chips">
-              <button class="chip active" onclick="setChipFilter('', this)">
-                All Cards
-              </button>
-              <button class="chip" onclick="setChipFilter('support', this)">
-                Support
-              </button>
-              <button class="chip" onclick="setChipFilter('PC', this)">
-                PC
-              </button>
-              <button class="chip" onclick="setChipFilter('oshi', this)">
-                Oshi
-              </button>
-              <button class="chip" onclick="setChipFilter('cheer', this)">
-                Cheer
-              </button>
-              <button class="chip" onclick="setChipFilter('#debut', this)">
-                Debut
-              </button>
-              <button class="chip" onclick="setChipFilter('#1st', this)">
-                1st
-              </button>
-              <button class="chip" onclick="setChipFilter('#2nd', this)">
-                2nd
-              </button>
-              <button class="chip" onclick="setChipFilter('#buzz', this)">
-                Buzz
-              </button>
-            </div>
-
-            <div class="filter-chips">
-              <span class="premium-label">Premium:</span>
-              <button class="chip" onclick="setChipFilter('_SR', this)">
-                SR
-              </button>
-              <button class="chip" onclick="setChipFilter('_HR', this)">
-                HR
-              </button>
-              <button class="chip" onclick="setChipFilter('_UR', this)">
-                UR
-              </button>
-              <button class="chip" onclick="setChipFilter('_OUR', this)">
-                OUR
-              </button>
-              <button class="chip" onclick="setChipFilter('_SEC', this)">
-                SEC
-              </button>
-            </div>
-          </div>
-
-          <div class="card-grid" id="scanned-pool">
-            <div id="db-loading-state" class="skeleton-grid">
-              <!-- Generate 12 skeleton cards for visual placeholder -->
-              <div class="skeleton-card"></div>
-              <div class="skeleton-card"></div>
-              <div class="skeleton-card"></div>
-              <div class="skeleton-card"></div>
-              <div class="skeleton-card"></div>
-              <div class="skeleton-card"></div>
-              <div class="skeleton-card"></div>
-              <div class="skeleton-card"></div>
-              <div class="skeleton-card"></div>
-              <div class="skeleton-card"></div>
-              <div class="skeleton-card"></div>
-              <div class="skeleton-card"></div>
-            </div>
-            
-            <!-- Hero section shown when no cards are loaded and no filters active -->
-            <div id="hero-section" class="hero-section" style="display: none;">
-              <div class="hero-icon">
-                <i class="ti ti-database"></i>
-              </div>
-              <h2 class="hero-title">Welcome to hOCG DB</h2>
-              <p class="hero-subtitle">
-                Browse the complete Hololive Official Card Game database.
-                Search, filter, and bookmark your favorite cards.
-              </p>
-              <div class="hero-actions">
-                <button class="btn-action primary" onclick="document.getElementById('search-db-input').focus()">
-                  <i class="ti ti-search"></i> <span>Start Searching</span>
-                </button>
-                <button class="btn-action" onclick="setChipFilter('oshi', document.querySelector('.chip:nth-child(6)'))">
-                  <i class="ti ti-star"></i> <span>Oshi Cards</span>
-                </button>
-                <button class="btn-action" onclick="setChipFilter('_SR', document.querySelector('.chip:nth-child(14)'))">
-                  <i class="ti ti-crown"></i> <span>Super Rare</span>
-                </button>
-              </div>
-              <div class="hero-stats">
-                <div class="hero-stat">
-                  <span id="hero-total-cards" class="hero-stat-value">—</span>
-                  <span class="hero-stat-label">Total Cards</span>
-                </div>
-                <div class="hero-stat">
-                  <span id="hero-total-sets" class="hero-stat-value">—</span>
-                  <span class="hero-stat-label">Sets</span>
-                </div>
-                <div class="hero-stat">
-                  <span id="hero-total-rarities" class="hero-stat-value">—</span>
-                  <span class="hero-stat-label">Rarities</span>
-                </div>
-              </div>
-            </div>
+          <!-- Hero Actions -->
+          <div class="hero-actions" id="hero-actions">
+            <sakuga-button class="hero-cta" data-href="Modern-Library.html">Launch Database</sakuga-button>
           </div>
         </div>
-      </main>
-    </div>
+      </section>
 
-    <div
-      id="about-overlay"
-      class="about-overlay"
-      onclick="closeAboutModal()"
-    ></div>
+      <!-- ── WEEKLY CHAMPION / SPOTLIGHT ── -->
+      <section class="spotlight-section" id="spotlight-section">
+        <div class="section-header-bar">
+          <h2 class="section-title">Weekly Tournament Champion</h2>
+        </div>
+
+        <div class="wc-duo" id="wc-duo">
+          <figure class="wc-frame wc-frame--oshi">
+            <img id="wc-oshi-img" src="" alt="Winning Oshi card" loading="lazy" />
+            <figcaption id="wc-oshi-cap">Winning Oshi</figcaption>
+          </figure>
+          <figure class="wc-frame wc-frame--photo">
+            <img id="wc-photo-img" src="" alt="Tournament commemorative photo" loading="lazy" />
+            <figcaption id="wc-photo-cap">Commemorative Photo</figcaption>
+          </figure>
+        </div>
+
+        <!-- Unified CTA -->
+        <div id="spotlight-cta" style="display:flex; justify-content:center; margin-top: var(--space-6);">
+          <a class="spotlight-cta hero-cta" href="tournaments.html">
+            <i class="ti ti-trophy"></i>
+            <span>View Tournaments</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- ── OSHI OF THE REFRESH ── -->
+      <section class="oshi-day" id="oshi-day">
+        <div class="section-header">
+          <h2 class="section-title">Random Oshi on refresh</h2>
+          <p class="section-subtitle" id="oshi-subtitle">
+            A new Oshi every time you reload
+          </p>
+        </div>
+
+        <div class="oshi-panel">
+          <div class="oshi-card-wrapper">
+            <img
+              src=""
+              alt="Oshi of the day"
+              class="oshi-card-img"
+              loading="lazy"
+              id="oshi-card-img"
+            />
+            <div class="oshi-badge" id="oshi-badge">Oshi of the Refresh</div>
+          </div>
+
+        <div class="oshi-details" id="oshi-details">
+          <h3 class="oshi-name" id="oshi-name">Loading…</h3>
+
+          <!-- One container per skill (Oshi Skill / SP Oshi Skill / Oshi Stage Skill) -->
+          <div class="oshi-day-effects" id="oshi-effects">
+            <div class="card-effect-box"><p class="effect-body">Loading effect…</p></div>
+          </div>
+        </div>
+        </div>
+      </section>
+
+      <!-- ── FEATURES / EVERYTHING YOU NEED ── -->
+      <section class="features-section" id="features-section">
+        <div class="features-header">
+          <h2 class="section-title section-title" id="features-heading">
+            <i class="ti ti-cards"></i> Everything You Need
+          </h2>
+          <p class="section-subtitle section-subtitle" id="features-subtitle">
+            Built by fans, for fans — with the tools competitive players demand.
+          </p>
+        </div>
+
+        <div class="feature-grid" id="feature-grid">
+          <!-- Feature cards injected by landing.js / index.js -->
+        </div>
+      </section>
+
+      <!-- ── LATEST SETS CAROUSEL ── -->
+      <section class="sets-preview-section" id="sets-preview-section">
+        <div class="section-header-bar">
+          <h2 class="section-title section-title">Latest Sets</h2>
+          <a
+            href="Modern-Library.html"
+            class="section-link"
+            aria-label="View all sets"
+            >
+            View All Sets
+            <i class="ti ti-chevron-right"></i>
+          </a>
+        </div>
+
+        <div class="sets-carousel" id="sets-carousel">
+          <!-- Set cards injected by index.js populateSetOptions() -->
+        </div>
+      </section>
+
+      <!-- ── COMMUNITY GALLERY ── -->
+      <section class="community-gallery" id="community-gallery">
+        <div class="section-header-bar">
+          <h2 class="section-title">Community Gallery</h2>
+          <p class="section-subtitle" style="margin: 6px 0 0; color: var(--text-dim);">Tournament moments from the community.</p>
+        </div>
+        <div class="gallery-grid" id="gallery-grid">
+          <!-- Gallery items injected by initCommunityGallery() -->
+        </div>
+      </section>
+
+      <!-- ── STATS SHOWCASE / BY THE NUMBERS ── -->
+      <section class="stats-showcase" id="stats-showcase">
+        <div class="section-header">
+          <h2 class="section-title section-title">By the Numbers</h2>
+        </div>
+
+        <div class="stats-grid" id="stats-grid">
+          <!-- Stat cards injected by landing.js -->
+        </div>
+      </section>
+    </main>
+
+    <!-- ── SITE FOOTER ── -->
+    <footer class="site-footer" id="site-footer">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="index.html" class="footer-logo">
+            <i class="ti ti-credit-card"></i> HoloDeck
+          </a>
+          <p class="footer-tagline">
+            The unofficial Hololive OCG database & deck builder.
+          </p>
+        </div>
+
+        <nav class="footer-nav">
+          <h4>Navigate</h4>
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="Modern-Library.html">Card Library</a></li>
+            <li><a href="deckbuilder.html">Deck Builder</a></li>
+            <li><a href="tournaments.html">Winning Decks</a></li>
+            <li><a href="quiz.html">Quiz</a></li>
+          </ul>
+        </nav>
+
+        <nav class="footer-nav">
+          <h4>Resources</h4>
+          <ul>
+            <li>
+              <a
+                href="https://hololive-official-cardgame.com/"
+                target="_blank"
+                rel="noopener"
+              >
+                Official Website
+              </a>
+            </li>
+            <li>
+              <a
+                href="https://docs.google.com/spreadsheets/d/1IdaueY-Jw8JXjYLOhA9hUd2w0VRBao9Z1URJwmCWJ64/edit?pli=1&gid=975361685#gid=975361685"
+                target="_blank"
+                rel="noopener"
+              >
+                Translation Sheet
+              </a>
+            </li>
+            <li><a href="#">About & Credits</a></li>
+          </ul>
+        </nav>
+
+        <div class="footer-social">
+          <a
+            href="https://www.youtube.com/@HoloDeck-Channel"
+            target="_blank"
+            rel="noopener"
+            aria-label="YouTube"
+          >
+            <i class="ti ti-brand-youtube"></i>
+          </a>
+          <a
+            href="mailto:Holodecktcg@gmail.com"
+            aria-label="Email"
+          >
+            <i class="ti ti-mail"></i>
+          </a>
+          <a
+            href="https://x.com/holodeckID"
+            target="_blank"
+            rel="noopener"
+            aria-label="x"
+          >
+            <i class="ti ti-brand-x"></i>
+          </a>
+        </div>
+      </div>
+
+      <div class="footer-legal">
+        <p class="footer-disclaimer">
+          This is an unofficial fan-made application. Not affiliated with or endorsed
+          by COVER Corp. or Hololive Production. All intellectual property belongs to
+          their respective owners.
+        </p>
+        <p class="footer-copyright">
+          © 2026 HoloDeck. Built with ♥ by
+          <a href="https://discord.com/users/Siuspras" target="_blank">Siuspras</a>.
+        </p>
+      </div>
+    </footer>
+
+    <!-- Gallery lightbox (injected by landing.js) -->
+    <!-- About modal (shared component.css styles) -->
+    <div id="about-overlay" class="about-overlay" onclick="closeAboutModal()"></div>
     <div id="about-modal" class="about-modal">
       <div class="about-header">
-        <h3>About hOCG DB</h3>
+        <h3>About HoloDeck</h3>
         <button class="btn-close-modal" onclick="closeAboutModal()" aria-label="Close About">
           <i class="ti ti-x"></i>
         </button>
@@ -301,129 +270,38 @@
           <p style="margin: 0"><strong>Developed by:</strong> Siuspras</p>
           <span class="app-version" style="background: var(--navy-4); color: var(--brand-main); padding: 4px 8px; border-radius: 6px; font-size: 12px; font-weight: 800; border: 1px solid var(--border-mid); letter-spacing: 0.05em;"></span>
         </div>
-
         <p style="margin-bottom: 16px; line-height: 1.8">
-          <strong>Contact & Feedback:</strong><br />
+          <strong>Contact &amp; Feedback:</strong><br />
           <i class="ti ti-brand-discord" style="color: #5865f2; font-size: 16px"></i>
           Discord: <span style="color: var(--text-bright); font-weight: 600">Siuspras</span><br />
           <i class="ti ti-mail" style="color: var(--danger); font-size: 16px"></i>
           Email: <a href="mailto:Holodecktcg@gmail.com" style="display: inline; border: none; margin: 0; font-weight: 600; color: var(--brand-main);">Holodecktcg@gmail.com</a>
         </p>
-
-        <p>
-          <strong>Translations provided by:</strong> ogbajoj<br />
-          <a href="https://docs.google.com/spreadsheets/d/1IdaueY-Jw8JXjYLOhA9hUd2w0VRBao9Z1URJwmCWJ64/edit?pli=1&gid=975361685#gid=975361685" target="_blank"><i class="ti ti-external-link"></i> View Translation Sheet</a>
-        </p>
-        <p>
-          <strong>Card Images sourced from:</strong> hololive-official-cardgame<br />
-          <a href="https://hololive-official-cardgame.com/" target="_blank"><i class="ti ti-external-link"></i> Visit holocard hololive-official-cardgame</a>
-        </p>
-
-        <hr style="border-color: var(--border-dim); margin: 20px 0" />
-
-        <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 20px; background: rgba(0, 0, 0, 0.2); padding: 10px 14px; border-radius: 8px; border: 1px solid var(--border-dim);">
-          <span style="font-weight: 700; color: var(--text-mid); font-size: 14px">Total Visitors</span>
-          <span id="visitor-count" style="font-weight: 800; color: var(--brand-main); font-size: 16px; background: var(--navy-4); padding: 2px 8px; border-radius: 4px; border: 0.5px solid var(--border-mid);">...</span>
-        </div>
-
-        <hr style="border-color: var(--border-dim); margin: 20px 0" />
         <p style="font-size: 12px; color: var(--text-dim); margin: 0; line-height: 1.4;">
           This is an unofficial fan-made application. Not affiliated with or endorsed by COVER Corp. or Hololive Production. All intellectual property belongs to their respective owners.
         </p>
       </div>
     </div>
-    <div
-      id="sheet-overlay"
-      class="sheet-overlay"
-      onclick="closeBottomSheet()"
-    ></div>
-    <div id="mobile-bottom-sheet" class="bottom-sheet">
-      <div class="sheet-drag-area" id="sheet-drag-area">
-        <div class="sheet-handle"></div>
-      </div>
-      <div class="sheet-content" id="sheet-content"></div>
-    </div>
-    <!-- Scroll to top button -->
-    <button
-      id="scroll-to-top"
-      class="scroll-to-top"
-      aria-label="Scroll to top"
-      title="Back to top"
-    >
-      <i class="ti ti-arrow-up"></i>
-    </button>
-    <script type="module" src="js/index.js?v=1.10.0"></script>
-    <script src="js/version.js?v=1.10.0"></script>
-    <script src="js/main.js?v=1.10.0"></script>
+
+    <!-- Shared bootstrap: navbar injection, theme persistence, mobile drawer -->
+    <script src="js/version.js?v=1.10.2"></script>
+    <script src="js/main.js?v=1.10.2"></script>
+    <!-- Sakuga VFX primary button (self-contained web component) -->
+    <script src="js/sakuga-button.js"></script>
     <script>
-      // Keyboard-aware bottom sheet
-      (function() {
-        const sheet = document.getElementById('mobile-bottom-sheet');
-        if (!sheet) return;
-        
-        let focusedInput = null;
-        
-        document.addEventListener('focusin', (e) => {
-          const target = e.target;
-          if (target.matches('input, textarea, select')) {
-            focusedInput = target;
-            // Small delay to let viewport adjust
-            setTimeout(() => {
-              sheet.classList.add('keyboard-open');
-            }, 50);
+      // Let <sakuga-button data-href="..."> act as a link
+      // Small delay lets the sakuga VFX button animation play before navigation
+      document.addEventListener('click', (e) => {
+        const btn = e.target.closest && e.target.closest('sakuga-button[data-href]');
+        if (btn) {
+          const href = btn.getAttribute('data-href');
+          if (href) {
+            setTimeout(() => window.location.href = href, 400);
           }
-        });
-        
-        document.addEventListener('focusout', (e) => {
-          if (focusedInput === e.target) {
-            focusedInput = null;
-            sheet.classList.remove('keyboard-open');
-          }
-        });
-        
-        // Also handle virtual keyboard API if available
-        if ('virtualKeyboard' in navigator) {
-          navigator.virtualKeyboard.addEventListener('geometrychange', () => {
-            if (focusedInput) {
-              sheet.classList.add('keyboard-open');
-            }
-          });
         }
-      })();
+      });
     </script>
-    <script>
-      // Scroll to top button logic (card grids are the scroll containers)
-      (function() {
-        const btn = document.getElementById('scroll-to-top');
-        if (!btn) return;
-        const showAfter = 200;
-        const grids = () => Array.from(document.querySelectorAll('.card-grid'));
-        function maxScroll() {
-          let m = 0;
-          grids().forEach(g => { if (g.scrollTop > m) m = g.scrollTop; });
-          return m;
-        }
-        function onScroll() {
-          if (maxScroll() > showAfter) {
-            btn.classList.add('visible');
-          } else {
-            btn.classList.remove('visible');
-          }
-        }
-        grids().forEach(g => g.addEventListener('scroll', onScroll, { passive: true }));
-        // Re-bind after dynamic renders
-        const obs = new MutationObserver(() => {
-          grids().forEach(g => {
-            if (!g._sttBound) { g.addEventListener('scroll', onScroll, { passive: true }); g._sttBound = true; }
-          });
-        });
-        obs.observe(document.body, { childList: true, subtree: true });
-        onScroll();
-        btn.addEventListener('click', function() {
-          grids().forEach(g => g.scrollTo({ top: 0, behavior: 'smooth' }));
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-      })();
-    </script>
+    <script type="module" src="js/about-modal.js?v=1.10.2"></script>
+    <script type="module" src="js/landing.js?v=1.10.2" defer></script>
   </body>
 </html>

@@ -12,11 +12,11 @@
     <link rel="icon" type="image/png" sizes="32x32" href="images/holo-ocg-logo.png" />
     <link rel="icon" type="image/svg+xml" href="images/Holodeck-logo.svg.svg" />
     <link rel="apple-touch-icon" href="images/holo-ocg-logo.png" />
-    <link rel="stylesheet" href="css/theme.css?v=1.10.0" />
-    <link rel="stylesheet" href="css/component.css?v=1.10.0" />
-    <link rel="stylesheet" href="css/daily.css?v=1.10.0">
-    <link rel="stylesheet" href="css/polish.css?v=1.10.0" />
-    <script src="js/polish.js?v=1.10.0" defer></script>
+    <link rel="stylesheet" href="css/theme.css?v=1.10.2" />
+    <link rel="stylesheet" href="css/component.css?v=1.10.2" />
+    <link rel="stylesheet" href="css/daily.css?v=1.10.2">
+    <link rel="stylesheet" href="css/polish.css?v=1.10.2" />
+    <script src="js/polish.js?v=1.10.2" defer></script>
 </head>
 <body>
 
@@ -745,7 +745,14 @@ window.submitGauntletScore = async function(score, timeNum, btnElement) {
 <script>
   const WORKER_BASE = "https://holodeck-api.swifterstar2.workers.dev";
 </script>
-    <script src="js/version.js?v=1.10.0"></script>
-    <script src="js/main.js?v=1.10.0"></script>
+    <script src="js/version.js?v=1.10.2"></script>
+    <script src="js/main.js?v=1.10.2"></script>
+    <script>
+      fetch('navbar.html')
+        .then(response => response.text())
+        .then(data => {
+          document.getElementById('navbar-placeholder').innerHTML = data;
+        });
+    </script>
 </body>
 </html>

@@ -5,12 +5,80 @@
    - staggered card entrance
    - magnetic tilt (vars set by js/polish.js)
    - chip pop, panel rise, logo glow
+   - HERO: Circuit-board ribbons, scanline sweep, fanned cards
    Only transform/opacity are animated; everything stops for
    prefers-reduced-motion.
    ========================================================= */
 
 :root {
   --polish-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+/* ── HERO: Circuit Board Background ── */
+.hero-circuit-bg {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+  overflow: hidden;
+  background: var(--navy);
+}
+
+/* Grid lines */
+.hero-circuit-bg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    linear-gradient(rgba(0, 212, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(0, 212, 255, 0.03) 1px, transparent 1px);
+  background-size: 60px 60px;
+  mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 40%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 80% 60% at 50% 40%, black 40%, transparent 100%);
+}
+
+/* Glowing Cyan Ribbons */
+.hero-ribbon {
+  position: absolute;
+  width: 200%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--brand-main), transparent);
+  filter: blur(1px);
+  opacity: 0.6;
+  animation: ribbon-drift 20s linear infinite;
+}
+.hero-ribbon:nth-child(2) { top: 20%; animation-delay: -5s; animation-duration: 25s; }
+.hero-ribbon:nth-child(3) { top: 50%; animation-delay: -12s; animation-duration: 18s; }
+.hero-ribbon:nth-child(4) { top: 80%; animation-delay: -8s; animation-duration: 22s; }
+
+@keyframes ribbon-drift {
+  0% { transform: translateX(-50%) rotate(-3deg); opacity: 0.3; }
+  50% { opacity: 0.7; }
+  100% { transform: translateX(50%) rotate(3deg); opacity: 0.3; }
+}
+
+/* Vertical Scanline Sweep */
+.hero-scanline {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(
+    90deg,
+    transparent 45%,
+    rgba(0, 212, 255, 0.15) 48%,
+    rgba(0, 212, 255, 0.4) 50%,
+    rgba(0, 212, 255, 0.15) 52%,
+    transparent 55%
+  );
+  animation: scanline-sweep 4s ease-in-out infinite;
+}
+
+@keyframes scanline-sweep {
+  0% { transform: translateX(-100%); opacity: 0; }
+  10% { opacity: 1; }
+  90% { opacity: 1; }
+  100% { transform: translateX(200%); opacity: 0; }
 }
 
 /* ── Page curl between tabs (cross-document View Transitions) ──
@@ -70,27 +138,13 @@
 .card-item.fade-in {
   animation: card-in 0.36s var(--polish-ease) backwards;
 }
-.card-item.fade-in:nth-child(2) {
-  animation-delay: 25ms;
-}
-.card-item.fade-in:nth-child(3) {
-  animation-delay: 50ms;
-}
-.card-item.fade-in:nth-child(4) {
-  animation-delay: 75ms;
-}
-.card-item.fade-in:nth-child(5) {
-  animation-delay: 100ms;
-}
-.card-item.fade-in:nth-child(6) {
-  animation-delay: 125ms;
-}
-.card-item.fade-in:nth-child(7) {
-  animation-delay: 150ms;
-}
-.card-item.fade-in:nth-child(8) {
-  animation-delay: 175ms;
-}
+.card-item.fade-in:nth-child(2) { animation-delay: 25ms; }
+.card-item.fade-in:nth-child(3) { animation-delay: 50ms; }
+.card-item.fade-in:nth-child(4) { animation-delay: 75ms; }
+.card-item.fade-in:nth-child(5) { animation-delay: 100ms; }
+.card-item.fade-in:nth-child(6) { animation-delay: 125ms; }
+.card-item.fade-in:nth-child(7) { animation-delay: 150ms; }
+.card-item.fade-in:nth-child(8) { animation-delay: 175ms; }
 
 /* ── 3. Holographic sweep across the card art ── */
 .card-face::after {
@@ -132,12 +186,8 @@
 }
 
 @keyframes card-shine {
-  from {
-    transform: translateX(-120%);
-  }
-  to {
-    transform: translateX(120%);
-  }
+  from { transform: translateX(-120%); }
+  to { transform: translateX(120%); }
 }
 @media (hover: hover) and (pointer: fine) {
   .card-item:hover .card-face::after,
@@ -155,61 +205,50 @@
 
 /* ── 4. Magnetic tilt (only when the pointer is precise) ── */
 @media (hover: hover) and (pointer: fine) {
-  .card-item.fade-in {
+  .card-item.fade-in,
+  .feature-card[data-tilt],
+  .op-card-preview {
     transition: opacity 0.3s var(--polish-ease),
       transform 0.14s var(--polish-ease), border-color 0.18s var(--polish-ease),
       box-shadow 0.18s var(--polish-ease), background-color 0.18s var(--polish-ease);
   }
   .card-item.fade-in:hover,
-  .card-item.fade-in:focus-visible {
-    transform: perspective(900px) translateY(-3px) rotateX(var(--rx, 0deg))
+  .card-item.fade-in:focus-visible,
+  .feature-card[data-tilt]:hover,
+  .op-card-preview:hover {
+    transform: perspective(900px) translateY(-4px) rotateX(var(--rx, 0deg))
       rotateY(var(--ry, 0deg));
+    box-shadow: 0 0 30px rgba(0, 212, 255, 0.25);
+    border-color: var(--brand-main);
   }
 }
 
 /* ── 5. Little bits of tactile feedback ── */
 @keyframes press-pop {
-  0% {
-    transform: scale(0.94);
-  }
-  60% {
-    transform: scale(1.04);
-  }
-  100% {
-    transform: scale(1);
-  }
+  0% { transform: scale(0.94); }
+  60% { transform: scale(1.04); }
+  100% { transform: scale(1); }
 }
 .chip.active,
 .tab.active {
   animation: press-pop 0.26s var(--polish-ease);
 }
-.tab:active {
-  transform: scale(0.96);
-}
-.chip.active {
-  animation: press-pop 0.26s var(--polish-ease);
-}
+.tab:active { transform: scale(0.96); }
+.chip.active { animation: press-pop 0.26s var(--polish-ease); }
 
 .search-bar {
   transition: border-color 0.18s var(--polish-ease),
     box-shadow 0.18s var(--polish-ease);
 }
 .search-bar:focus-within {
-  box-shadow: 0 0 0 3px rgba(0, 229, 255, 0.16);
+  box-shadow: 0 0 0 3px rgba(0, 212, 255, 0.16);
 }
 
 @keyframes logo-glow {
-  0%,
-  100% {
-    filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3));
-  }
-  50% {
-    filter: drop-shadow(0 0 11px var(--brand-main));
-  }
+  0%, 100% { filter: drop-shadow(0 4px 6px rgba(0, 0, 0, 0.3)); }
+  50% { filter: drop-shadow(0 0 11px var(--brand-main)); }
 }
-.logo-icon {
-  animation: logo-glow 7s ease-in-out infinite;
-}
+.logo-icon { animation: logo-glow 7s ease-in-out infinite; }
 
 /* ── 6. Respect reduced motion ── */
 @media (prefers-reduced-motion: reduce) {
@@ -221,24 +260,18 @@
   .card-item .card-face::after,
   .card-item:hover .card-face::after,
   .card-item:focus-visible .card-face::after,
-  .card-item:active .card-face::after {
+  .card-item:active .card-face::after,
+  .hero-ribbon,
+  .hero-scanline {
     animation: none !important;
   }
-  .card-item.fade-in {
-    opacity: 1;
-    transform: none;
+  .card-item.fade-in { opacity: 1; transform: none; }
+  .card-item:hover, .card-item:focus-visible, .card-item:active,
+  .card-item.fade-in:hover, .card-item.fade-in:focus-visible,
+  .feature-card[data-tilt]:hover, .op-card-preview:hover {
+    transform: none; box-shadow: none; border-color: var(--border-dim);
   }
-  .card-item:hover,
-  .card-item:focus-visible,
-  .card-item:active,
-  .card-item.fade-in:hover,
-  .card-item.fade-in:focus-visible {
-    transform: none;
-  }
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation: none !important;
-  }
+  ::view-transition-old(root), ::view-transition-new(root) { animation: none !important; }
 }
 
 /* ── 7. Premium alt-art snake ring ──
@@ -250,6 +283,7 @@
 .premium-alt-art::after {
   animation: spinSnake 3s linear infinite !important;
 }
+
 #navbar-placeholder {
   position: relative;
   z-index: 100;
@@ -261,9 +295,7 @@
   padding: 0 clamp(12px, 2vw, 24px);
 }
 @media (max-width: 1024px) {
-  #navbar-placeholder {
-    min-height: 64px; /* Matches your mobile/tablet navbar height */
-  }
+  #navbar-placeholder { min-height: 64px; }
 }
 
 ::view-transition-old(main-navbar),
@@ -271,79 +303,38 @@
   animation: none;
   mix-blend-mode: normal;
 }
-#navbar-placeholder {
-  view-transition-name: main-navbar;
-}
-
-::view-transition-group(main-navbar) {
-  animation: none;
-}
-
-::view-transition-old(main-navbar) {
-  display: none;
-}
-
-::view-transition-new(main-navbar) {
-  animation: none;
-  opacity: 1;
-}
+#navbar-placeholder { view-transition-name: main-navbar; }
+::view-transition-group(main-navbar) { animation: none; }
+::view-transition-old(main-navbar) { display: none; }
+::view-transition-new(main-navbar) { animation: none; opacity: 1; }
 
 /* Prevents an open dropdown from ghosting in the pinned navbar snapshot */
 html:active-view-transition #navbar-placeholder .dropdown-menu {
   display: none !important;
 }
+
 /* ── Directional Tab Swap (Left/Right Slide + Fade) ── */
-.body-wrapper,
-main {
-  transition:
-    opacity 180ms cubic-bezier(0.4, 0, 0.2, 1),
+.body-wrapper, main {
+  transition: opacity 180ms cubic-bezier(0.4, 0, 0.2, 1),
     transform 180ms cubic-bezier(0.4, 0, 0.2, 1);
 }
-
-/* Outgoing: slide left when moving to a right-hand tab, or slide right when moving back */
-body.tab-leave-next .body-wrapper,
-body.tab-leave-next main {
-  opacity: 0;
-  transform: translateX(-18px);
-  pointer-events: none;
+body.tab-leave-next .body-wrapper, body.tab-leave-next main {
+  opacity: 0; transform: translateX(-18px); pointer-events: none;
 }
-
-body.tab-leave-prev .body-wrapper,
-body.tab-leave-prev main {
-  opacity: 0;
-  transform: translateX(18px);
-  pointer-events: none;
+body.tab-leave-prev .body-wrapper, body.tab-leave-prev main {
+  opacity: 0; transform: translateX(18px); pointer-events: none;
 }
-
-/* Incoming: enter from the opposite side to complete the glide */
-body.tab-enter-next .body-wrapper,
-body.tab-enter-next main {
+body.tab-enter-next .body-wrapper, body.tab-enter-next main {
   animation: slide-in-from-right 230ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
-
-body.tab-enter-prev .body-wrapper,
-body.tab-enter-prev main {
+body.tab-enter-prev .body-wrapper, body.tab-enter-prev main {
   animation: slide-in-from-left 230ms cubic-bezier(0.2, 0.8, 0.2, 1) both;
 }
-
 @keyframes slide-in-from-right {
-  from {
-    opacity: 0;
-    transform: translateX(18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+  from { opacity: 0; transform: translateX(18px); }
+  to { opacity: 1; transform: translateX(0); }
 }
-
 @keyframes slide-in-from-left {
-  from {
-    opacity: 0;
-    transform: translateX(-18px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
+  from { opacity: 0; transform: translateX(-18px); }
+  to { opacity: 1; transform: translateX(0); }
 }

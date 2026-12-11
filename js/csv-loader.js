@@ -295,3 +295,89 @@ export function getImagePath(cardId) {
   const setPrefix = cardId.split("-")[0];
   return `images/${setPrefix}/${cardId}.webp`;
 }
+
+/* ── SET REGISTRY ──
+ * Sets are derived from the loaded card pool instead of a hand-written list,
+ * so dropping in a new booster CSV is enough to make it show up in the
+ * landing carousel, the library filter and the feature tags.
+ * Card ids are messy: "hBP09-001" -> "HBP09", "hSD03-005" -> "HSD".
+ */
+const SET_FAMILY_STYLES = {
+  HBP: { color: "#7dd3fc", icon: "ti ti-flower" },
+  HEB: { color: "#fca5a5", icon: "ti ti-gift" },
+  HSD: { color: "#fdba74", icon: "ti ti-box" },
+  HY: { color: "#c4b5fd", icon: "ti ti-calendar-event" },
+  HPR: { color: "#86efac", icon: "ti ti-sparkles" },
+};
+
+// Release slots that break the "higher volume = newer" pattern.
+// hEB01 shipped after Bloom Vol.8 and before Bloom Vol.9.
+const SET_RELEASE_SLOTS = { HEB01: 85 };
+
+/** Collapse a card id into its set code ("hSD03-005_SR" -> "HSD"). */
+export function normalizeSetPrefix(cardId) {
+  if (!cardId) return null;
+  const prefix = cardId.split("-")[0].toUpperCase();
+  if (/^HSD\d+$/.test(prefix)) return "HSD";
+  if (/^HY\d+$/.test(prefix)) return "HY";
+  return prefix;
+}
+
+/** Numeric release key; higher is newer. */
+export function setSortKey(setId) {
+  const code = String(setId || "").toUpperCase();
+  if (SET_RELEASE_SLOTS[code] != null) return SET_RELEASE_SLOTS[code];
+  const match = code.match(/^([A-Z]+)(\d+)$/);
+  if (!match) return 0; // starter decks, year promos, promos
+  const num = Number(match[2]);
+  // Extra boosters default to just after the matching main volume.
+  if (match[1] === "HEB") return num * 10 + 5;
+  return num * 10;
+}
+
+/** Human label for a set code, e.g. "HBP09" -> "Bloom Vol.9". */
+export function setLabel(setId) {
+  const code = String(setId || "").toUpperCase();
+  const match = code.match(/^([A-Z]+)(\d+)$/);
+  if (!match) {
+    if (code === "HSD") return "Starter Decks";
+    if (code === "HY") return "Year Promos";
+    if (code === "HPR") return "Promo Cards";
+    return code;
+  }
+  const num = Number(match[2]);
+  if (match[1] === "HBP") return `Bloom Vol.${num}`;
+  if (match[1] === "HEB") return `Extra Booster ${num}`;
+  return code;
+}
+
+/** Accent colour + icon for a set code. */
+export function setStyle(setId) {
+  const code = String(setId || "").toUpperCase();
+  const family = code.replace(/\d+$/, "");
+  return SET_FAMILY_STYLES[family] || { color: "#0097b2", icon: "ti ti-database" };
+}
+
+/** Value used by the library's #set-select (matched with startsWith). */
+export function setLibraryValue(setId) {
+  const code = String(setId || "");
+  return code.charAt(0).toLowerCase() + code.slice(1); // "HBP09" -> "hBP09"
+}
+
+/** Unique set codes present in a card pool. */
+export function collectSetCodes(cards) {
+  const codes = new Set();
+  (cards || []).forEach((card) => {
+    const code = normalizeSetPrefix(card.card_id || "");
+    if (code) codes.add(code);
+  });
+  return Array.from(codes);
+}
+
+/** Set codes, newest release first. */
+export function sortSetsNewestFirst(codes) {
+  return [...(codes || [])].sort((a, b) => {
+    const diff = setSortKey(b) - setSortKey(a);
+    return diff !== 0 ? diff : String(b).localeCompare(String(a));
+  });
+}
