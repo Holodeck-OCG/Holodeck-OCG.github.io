@@ -75,17 +75,33 @@ export async function loadCardDatabase(options = {}) {
   let combinedDatabase = [];
   let seenIds = new Set();
 
-  for (const fileName of files) {
-    try {
-      const response = await fetch(fileName);
-      if (!response.ok) continue;
-      const text = await response.text();
-      if (
-        text.trim().toLowerCase().startsWith("<!doctype html") ||
-        text.trim().toLowerCase().startsWith("<html")
-      )
-        continue;
+  // Fetch all files at once instead of one per round trip: the 11 sets used to
+  // serialize behind each other, which is what kept the landing-page stats at
+  // "0" for seconds on a slow connection. Parsing stays in file order so the
+  // de-dupe below behaves exactly as before.
+  const texts = await Promise.all(
+    files.map(async (fileName) => {
+      try {
+        const response = await fetch(fileName);
+        if (!response.ok) return null;
+        const text = await response.text();
+        if (
+          text.trim().toLowerCase().startsWith("<!doctype html") ||
+          text.trim().toLowerCase().startsWith("<html")
+        )
+          return null;
+        return text;
+      } catch (error) {
+        console.warn(`Skipping ${fileName}:`, error);
+        return null;
+      }
+    }),
+  );
 
+  for (let fileIndex = 0; fileIndex < files.length; fileIndex++) {
+    try {
+      const text = texts[fileIndex];
+      if (!text) continue;
       const rows = parseCSV(text);
       if (rows.length < 2) continue;
 

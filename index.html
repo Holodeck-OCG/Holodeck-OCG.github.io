@@ -5,25 +5,29 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>HoloDeck — Landing Page</title>
     <meta name="description" content="Hololive OCG database & deck builder" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Nunito:ital,wght@0,200..1000;1,200..1000&display=swap"
-      rel="stylesheet"
-    />
+    <link rel="preload" as="font" type="font/woff2" href="fonts/nunito/nunito-latin-normal.woff2" crossorigin />
     <link
       rel="stylesheet"
-      href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.31.0/dist/tabler-icons.min.css"
+      href="css/icons.css?v=1.10.4"
     />
     <link rel="icon" type="image/x-icon" href="favicon.ico" />
     <link rel="icon" type="image/png" sizes="32x32" href="images/holo-ocg-logo.png" />
     <link rel="icon" type="image/svg+xml" href="images/Holodeck-logo.svg.svg" />
     <link rel="apple-touch-icon" href="images/holo-ocg-logo.png" />
-    <link rel="stylesheet" href="css/theme.css?v=1.10.2" />
-    <link rel="stylesheet" href="css/component.css?v=1.10.2" />
-    <link rel="stylesheet" href="css/landing.css?v=1.10.2" />
-    <link rel="stylesheet" href="css/polish.css?v=1.10.2" />
-    <script src="js/polish.js?v=1.10.2" defer></script>
+    <link rel="stylesheet" href="css/theme.css?v=1.10.4" />
+    <link rel="stylesheet" href="css/component.css?v=1.10.4" />
+    <link rel="stylesheet" href="css/landing.css?v=1.10.4" />
+    <link rel="stylesheet" href="css/polish.css?v=1.10.4" />
+    <script src="js/polish.js?v=1.10.4" defer></script>
+    <script src="js/version.js?v=1.10.4"></script>
+    <script>
+      // Warm the shared navbar request during head parse. The navbar brand text is
+      // the LCP element, so its fetch must not wait for main.js at the end of <body>.
+      // main.js reuses this promise (js/main.js, "navbar prefetch").
+      window.__navbarPrefetch = fetch(
+        "navbar.html?v=" + encodeURIComponent(typeof CURRENT_VERSION !== "undefined" ? CURRENT_VERSION : "dev")
+      );
+    </script>
   </head>
   <body>
     <div id="navbar-placeholder"></div>
@@ -40,9 +44,21 @@
           <h1 class="hero-title">HoloDeck</h1>
           <p class="hero-subtitle">The tactical interface for Hololive Official Card Game</p>
 
-          <!-- Hero Stats -->
+          <!-- Hero Stats (static skeleton so the row keeps its height from
+               first paint; landing.js only swaps the numbers in) -->
           <div class="hero-stats" id="hero-stats">
-            <!-- Populated by initHeroStats() -->
+            <div class="hero-stat">
+              <div class="hero-stat-value">0</div>
+              <div class="hero-stat-label">Base Cards</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-value">0</div>
+              <div class="hero-stat-label">Rarity Tiers</div>
+            </div>
+            <div class="hero-stat">
+              <div class="hero-stat-value">0</div>
+              <div class="hero-stat-label">Sets</div>
+            </div>
           </div>
 
           <!-- Hero Actions -->
@@ -60,11 +76,11 @@
 
         <div class="wc-duo" id="wc-duo">
           <figure class="wc-frame wc-frame--oshi">
-            <img id="wc-oshi-img" src="" alt="Winning Oshi card" loading="lazy" />
+            <img id="wc-oshi-img" alt="Winning Oshi card" loading="lazy" decoding="async" />
             <figcaption id="wc-oshi-cap">Winning Oshi</figcaption>
           </figure>
           <figure class="wc-frame wc-frame--photo">
-            <img id="wc-photo-img" src="" alt="Tournament commemorative photo" loading="lazy" />
+            <img id="wc-photo-img" alt="Tournament commemorative photo" loading="lazy" decoding="async" />
             <figcaption id="wc-photo-cap">Commemorative Photo</figcaption>
           </figure>
         </div>
@@ -94,6 +110,7 @@
               alt="Oshi of the day"
               class="oshi-card-img"
               loading="lazy"
+              decoding="async"
               id="oshi-card-img"
             />
             <div class="oshi-badge" id="oshi-badge">Oshi of the Refresh</div>
@@ -181,7 +198,7 @@
         </div>
 
         <nav class="footer-nav">
-          <h4>Navigate</h4>
+          <h3>Navigate</h3>
           <ul>
             <li><a href="index.html">Home</a></li>
             <li><a href="Modern-Library.html">Card Library</a></li>
@@ -192,7 +209,7 @@
         </nav>
 
         <nav class="footer-nav">
-          <h4>Resources</h4>
+          <h3>Resources</h3>
           <ul>
             <li>
               <a
@@ -284,10 +301,28 @@
     </div>
 
     <!-- Shared bootstrap: navbar injection, theme persistence, mobile drawer -->
-    <script src="js/version.js?v=1.10.2"></script>
-    <script src="js/main.js?v=1.10.2"></script>
-    <!-- Sakuga VFX primary button (self-contained web component) -->
-    <script src="js/sakuga-button.js"></script>
+    <script src="js/main.js?v=1.10.4"></script>
+    <!-- Sakuga VFX primary button (self-contained web component).
+         The hero CTA already looks and behaves like the finished button before
+         this upgrade (see sakuga-button.hero-cta:not(:defined) in
+         css/landing.css, and the data-href handler below), so the bundle loads
+         on idle instead of competing with the first paint.
+         js/sakuga-button.min.js is built from js/sakuga-button.js - rebuild it
+         with: npx terser js/sakuga-button.js -c -m -o js/sakuga-button.min.js -->
+    <script>
+      addEventListener('load', () => {
+        const loadSakuga = () => {
+          const s = document.createElement('script');
+          s.src = 'js/sakuga-button.min.js?v=1.10.4';
+          document.head.appendChild(s);
+        };
+        if ('requestIdleCallback' in window) {
+          requestIdleCallback(loadSakuga, { timeout: 2000 });
+        } else {
+          setTimeout(loadSakuga, 200);
+        }
+      });
+    </script>
     <script>
       // Let <sakuga-button data-href="..."> act as a link
       // Small delay lets the sakuga VFX button animation play before navigation
@@ -301,7 +336,7 @@
         }
       });
     </script>
-    <script type="module" src="js/about-modal.js?v=1.10.2"></script>
-    <script type="module" src="js/landing.js?v=1.10.2" defer></script>
+    <script type="module" src="js/about-modal.js?v=1.10.4"></script>
+    <script type="module" src="js/landing.js?v=1.10.4" defer></script>
   </body>
 </html>

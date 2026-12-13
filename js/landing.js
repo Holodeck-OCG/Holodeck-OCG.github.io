@@ -14,7 +14,7 @@ import {
   setStyle,
   setLabel,
   setLibraryValue,
-} from "./csv-loader.js?v=1.10.2";
+} from "./csv-loader.js?v=1.10.4";
 
 const WORKER_BASE = "https://holodeck-api.swifterstar2.workers.dev";
 
@@ -59,38 +59,88 @@ async function initHeroStats() {
 function initHeroRain() {
   const heroRain = document.querySelector('.hero-rain');
   if (!heroRain) return;
-  
+
+  // Decorative only: skip entirely when the visitor asked for less motion.
+  // (The stylesheet hides these too, but this also avoids downloading art.)
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
   heroRain.innerHTML = '';
-  
-  // Create random rain cards with CSS variables for animation
+
+  // Everything below is re-rolled on every load, so the rain never falls in the
+  // same order twice.
+  const rand = (min, max) => min + Math.random() * (max - min);
+  const sign = () => (Math.random() < 0.5 ? -1 : 1);
+
+  // Fewer cards = less downloaded art; the full hero stays dense enough.
+  const isNarrow = window.matchMedia('(max-width: 768px)').matches;
   const shuffled = [...masterCardPool].sort(() => Math.random() - 0.5);
-  const rainCards = shuffled.slice(0, 15);
-  
+  const rainCards = shuffled.slice(0, isNarrow ? 5 : 8);
+  const artQueue = [];
+
+  // One slot per card keeps the hero evenly covered; the jitter inside each
+  // slot is what makes the columns look scattered instead of lined up.
+  const slot = 94 / rainCards.length;
+
+  // Each card gets exactly ONE kind of rotation: a flat spin (left or right) or
+  // a horizontal flip (left or right). Combining both on the same card is what
+  // made the rain feel queasy. The bag is refilled with a reshuffled set of the
+  // four kinds, so the mix stays even but the order changes every load.
+  const spinKinds = ['flat-right', 'flat-left', 'flip-right', 'flip-left'];
+  const spinBag = [];
+  while (spinBag.length < rainCards.length) {
+    spinBag.push(...[...spinKinds].sort(() => Math.random() - 0.5));
+  }
+
   rainCards.forEach((card, i) => {
     const cardEl = document.createElement('div');
     cardEl.className = 'hero-rain-card';
-    
-    // Spread across width with margin
-    const left = 4 + (i / Math.max(1, rainCards.length - 1)) * 92;
-    const delay = (i * 0.7) % 8;
-    const duration = 2 + (i * 0.5);
-    const sway = (i % 2 === 0 ? 1 : -1) * (18 + (i % 4) * 10);
-    const spin = 220 + (i % 6) * 50;
-    const rotStart = (i % 7) * 7 - 20;
-    const scale = (1 + (i * 0.05)).toFixed(2);
-    
-    cardEl.style.left = `${left}%`;
-    cardEl.style.animationDelay = `${delay}s`;
-    cardEl.style.setProperty('--rain-duration', `${duration}s`);
-    cardEl.style.setProperty('--rain-sway', `${sway}px`);
-    cardEl.style.setProperty('--rain-spin', `${spin}deg`);
-    cardEl.style.setProperty('--rain-rot-start', `${rotStart}deg`);
+
+    const kind = spinBag[i];
+    const isFlip = kind.startsWith('flip');
+    const direction = kind.endsWith('right') ? 1 : -1;
+
+    const left = Math.min(
+      96,
+      Math.max(2, 3 + slot * (i + 0.5) + rand(-slot * 0.4, slot * 0.4)),
+    );
+    // Negative delay drops each card somewhere mid-fall straight away, instead
+    // of releasing them all from the top as one wave.
+    const delay = -rand(0, 10);
+    const duration = rand(3, 7);
+    const sway = sign() * rand(14, 44);
+    const spinZ = isFlip ? 0 : direction * rand(180, 420); // flat spin only
+    const spinY = isFlip ? direction * rand(180, 360) : 0; // horizontal spin only
+    const rotStart = rand(-20, 20); // resting tilt, left or right
+    const scale = rand(0.75, 1.15).toFixed(2);
+
+    cardEl.dataset.rainSpin = kind;
+    cardEl.style.left = `${left.toFixed(2)}%`;
+    cardEl.style.animationDelay = `${delay.toFixed(2)}s`;
+    cardEl.style.setProperty('--rain-duration', `${duration.toFixed(2)}s`);
+    cardEl.style.setProperty('--rain-sway', `${sway.toFixed(0)}px`);
+    cardEl.style.setProperty('--rain-spin', `${spinZ.toFixed(0)}deg`);
+    cardEl.style.setProperty('--rain-flip', `${spinY.toFixed(0)}deg`);
+    cardEl.style.setProperty('--rain-rot-start', `${rotStart.toFixed(1)}deg`);
     cardEl.style.setProperty('--rain-scale', scale);
-    cardEl.style.backgroundImage = `url('${getImagePath(card.card_id)}')`;
     cardEl.setAttribute('aria-hidden', 'true');
+    artQueue.push({ el: cardEl, url: getImagePath(card.card_id) });
     
     heroRain.appendChild(cardEl);
   });
+
+  // Card art is decoration: fetch it once the page is idle so it never
+  // competes with the hero text, fonts and CSS for bandwidth.
+  const loadArt = () => {
+    artQueue.forEach(({ el, url }) => {
+      el.style.backgroundImage = `url('${url}')`;
+      el.classList.add('is-ready');
+    });
+  };
+  if ('requestIdleCallback' in window) {
+    requestIdleCallback(loadArt, { timeout: 1500 });
+  } else {
+    setTimeout(loadArt, 500);
+  }
 }
 
 function findOshiCardByName(deckName) {
@@ -304,25 +354,30 @@ function initFeatureTilt() {
   
   featureGrid.innerHTML = '';
   
-  // Create feature cards
+  // Create feature cards. Each one is a link to the page it describes.
   const features = [
-    { icon: 'ti-layout-grid', title: 'Card Library', desc: 'Search and filter every Hololive OCG card', tags: ['Search', 'Filters'] },
-    { icon: 'ti-cards', title: 'Deck Builder', desc: 'Build, tweak, and save decks', tags: ['Build', 'Save'] },
-    { icon: 'ti-trophy', title: 'Winning Decks', desc: 'Browse tournament-winning decklists', tags: ['Meta', 'Tournaments'] },
-    { icon: 'ti-bookmark', title: 'Bookmarks', desc: 'Save cards you care about', tags: ['Personal', 'Quick Access'] },
-    { icon: 'ti-calendar-event', title: 'Daily Gauntlet', desc: 'Test your card knowledge', tags: ['Quiz', 'Daily'] },
-    { icon: 'ti-language', title: 'Bilingual Friendly', desc: 'Global fan community friendly', tags: ['EN/JP', 'Mobile-first'] }
+    { icon: 'ti-layout-grid', title: 'Card Library', desc: 'Search and filter every Hololive OCG card', tags: ['Search', 'Filters'], href: 'Modern-Library.html' },
+    { icon: 'ti-cards', title: 'Deck Builder', desc: 'Build, tweak, and save decks', tags: ['Build', 'Save'], href: 'deckbuilder.html' },
+    { icon: 'ti-trophy', title: 'Winning Decks', desc: 'Browse tournament-winning decklists', tags: ['Meta', 'Tournaments'], href: 'tournaments.html' },
+    { icon: 'ti-bookmark', title: 'Bookmarks', desc: 'Save cards you care about', tags: ['Personal', 'Quick Access'], href: 'Modern-Library.html' },
+    { icon: 'ti-calendar-event', title: 'Daily Gauntlet', desc: 'Test your card knowledge', tags: ['Quiz', 'Daily'], href: 'daily.html' },
+    { icon: 'ti-language', title: 'Bilingual Friendly', desc: 'Global fan community friendly', tags: ['EN/JP', 'Mobile-first'], href: 'Modern-Library.html' }
   ];
-  
+
   features.forEach((feature, i) => {
-    const card = document.createElement('div');
+    // An <a> rather than a <div>: keyboard focus, middle-click and "open in new
+    // tab" all work without extra handlers.
+    const card = document.createElement('a');
     card.className = 'feature-card scroll-reveal';
+    card.href = feature.href;
+    card.setAttribute('aria-label', `${feature.title} — ${feature.desc}`);
     card.style.transitionDelay = `${i * 80}ms`;
     card.innerHTML = `
-      <div class="feature-icon"><i class="ti ${feature.icon}"></i></div>
+      <div class="feature-icon"><i class="ti ${feature.icon}" aria-hidden="true"></i></div>
       <h3 class="feature-title">${escapeHtml(feature.title)}</h3>
       <p class="feature-description">${escapeHtml(feature.desc)}</p>
       <div class="feature-tags">${feature.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}</div>
+      <span class="feature-go" aria-hidden="true"><i class="ti ti-arrow-right"></i></span>
     `;
     featureGrid.appendChild(card);
   });
@@ -355,7 +410,7 @@ async function initSetsCarousel() {
     
     a.innerHTML = `
       <div class="set-card-image">
-        <img src="${escapeHtml(getImagePath(value + '-001'))}" alt="${escapeHtml(label)}" loading="lazy">
+        <img src="${escapeHtml(getImagePath(value + '-001'))}" alt="${escapeHtml(label)}" loading="lazy" decoding="async">
         <div class="set-card-overlay"><i class="ti ti-arrow-right"></i></div>
       </div>
       <div class="set-card-content">
@@ -452,7 +507,7 @@ async function initCommunityGallery() {
     
     galleryGrid.innerHTML = topPhotos.map((item, idx) => `
       <div class="gallery-item" data-photo-index="${idx}" tabindex="0">
-        <img src="${escapeHtml(item.photo)}" alt="Tournament photo" loading="lazy">
+        <img src="${escapeHtml(item.photo)}" alt="Tournament photo" loading="lazy" decoding="async">
         <div class="gallery-caption">
           <span class="photo-date">${escapeHtml(formatDate(item.date))}</span><br>
           <span class="tournament-name">${escapeHtml(item.tournamentName)}</span>

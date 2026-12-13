@@ -1422,6 +1422,9 @@ html[data-theme="dark"] .toggle-thumb i {
   top: -150px;
   width: 72px;
   height: 100px;
+  /* Card-back placeholder: keeps cards looking intentional while their art
+     is fetched after first paint. */
+  background-color: #0e1a28;
   background-size: cover;
   background-position: center;
   background-repeat: no-repeat;
@@ -1433,7 +1436,16 @@ html[data-theme="dark"] .toggle-thumb i {
   opacity: 0;
   will-change: transform, opacity;
   animation: rainFall var(--rain-duration, 8s) linear infinite;
+  animation-play-state: paused; /* starts once the card art is ready */
   transform-origin: center center;
+  /* The card art faces the camera. Keeping the backface visible (the default)
+     means a card that spins past 90deg shows its mirrored art, which reads as
+     a tumbling card rather than one that blinks out. */
+  backface-visibility: visible;
+}
+
+.hero-rain-card.is-ready {
+  animation-play-state: running;
 }
 
 .hero-rain-card::before {
@@ -1445,28 +1457,37 @@ html[data-theme="dark"] .toggle-thumb i {
   pointer-events: none;
 }
 
+/* Each keyframe carries the same transform function list so the animation can
+   interpolate smoothly:
+     perspective  - gives the horizontal (rotateY) spin real depth
+     translate3d  - the fall + left/right sway
+     rotate       - the flat spin, driven by --rain-spin
+     rotateY      - the horizontal card-flip spin, driven by --rain-flip
+     scale        - per-card size
+   initHeroRain() gives every card exactly one rotation: it sets one of
+   --rain-spin / --rain-flip to 0deg, so no card spins on both axes at once. */
 @keyframes rainFall {
   0% {
-    transform: translate3d(0, 0, 0) rotate(var(--rain-rot-start, 0deg)) scale(var(--rain-scale, 1));
+    transform: perspective(700px) translate3d(0, 0, 0) rotate(var(--rain-rot-start, 0deg)) rotateY(0deg) scale(var(--rain-scale, 1));
     opacity: 0;
   }
   8% {
     opacity: 0.85;
   }
   25% {
-    transform: translate3d(calc(var(--rain-sway, 0px) * -0.8), 24vh, 0) rotate(calc(var(--rain-rot-start, 0deg) + var(--rain-spin, 360deg) * 0.25)) scale(var(--rain-scale, 1));
+    transform: perspective(700px) translate3d(calc(var(--rain-sway, 0px) * -0.8), 24vh, 0) rotate(calc(var(--rain-rot-start, 0deg) + var(--rain-spin, 360deg) * 0.25)) rotateY(calc(var(--rain-flip, 0deg) * 0.25)) scale(var(--rain-scale, 1));
   }
   50% {
-    transform: translate3d(var(--rain-sway, 0px), 50vh, 0) rotate(calc(var(--rain-rot-start, 0deg) + var(--rain-spin, 360deg) * 0.5)) scale(var(--rain-scale, 1));
+    transform: perspective(700px) translate3d(var(--rain-sway, 0px), 50vh, 0) rotate(calc(var(--rain-rot-start, 0deg) + var(--rain-spin, 360deg) * 0.5)) rotateY(calc(var(--rain-flip, 0deg) * 0.5)) scale(var(--rain-scale, 1));
   }
   75% {
-    transform: translate3d(calc(var(--rain-sway, 0px) * -0.6), 74vh, 0) rotate(calc(var(--rain-rot-start, 0deg) + var(--rain-spin, 360deg) * 0.75)) scale(var(--rain-scale, 1));
+    transform: perspective(700px) translate3d(calc(var(--rain-sway, 0px) * -0.6), 74vh, 0) rotate(calc(var(--rain-rot-start, 0deg) + var(--rain-spin, 360deg) * 0.75)) rotateY(calc(var(--rain-flip, 0deg) * 0.75)) scale(var(--rain-scale, 1));
   }
   92% {
     opacity: 0.85;
   }
   100% {
-    transform: translate3d(0, calc(100vh + 200px), 0) rotate(calc(var(--rain-rot-start, 0deg) + var(--rain-spin, 360deg))) scale(calc(var(--rain-scale, 1) * 0.85));
+    transform: perspective(700px) translate3d(0, calc(100vh + 200px), 0) rotate(calc(var(--rain-rot-start, 0deg) + var(--rain-spin, 360deg))) rotateY(var(--rain-flip, 0deg)) scale(calc(var(--rain-scale, 1) * 0.85));
     opacity: 0;
   }
 }

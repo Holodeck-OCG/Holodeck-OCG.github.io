@@ -175,12 +175,19 @@
 /* Sakuga primary button — keep its own look, retint via --sk-* vars */
 sakuga-button.hero-cta {
   display: inline-flex;
+  /* The upgraded pill measures 52.7-54.7px tall depending on when the webfont
+     lands in its shadow tree. Holding the host at 55px makes both the pre-
+     upgrade placeholder and the upgraded button the same height, so the
+     upgrade can never move the hero. */
+  min-height: 55px;
   padding: 0 !important;
   background: transparent !important;
   box-shadow: none !important;
   border: none !important;
   --sk-card: #0a1422;
-  --sk-ink: var(--text-bright);
+  /* Fixed light ink: the hero CTA keeps a dark button face in every theme,
+     so inheriting --text-bright (dark navy in light mode) failed contrast. */
+  --sk-ink: #eaf6ff;
   --sk-pri: var(--brand-main);
   --sk-pri-ink: #04141d;
   --sk-acc: var(--brand-pink);
@@ -203,6 +210,29 @@ sakuga-button.hero-cta::part(button) {
 sakuga-button.hero-cta::part(button):hover {
   border-color: var(--brand-main);
   box-shadow: 5px 6px 0 rgba(0, 212, 255, 0.4);
+}
+
+/* Until js/sakuga-button.js defines the element, <sakuga-button> is an unknown
+   inline element and renders as bare text. Reserving the finished pill's box
+   here keeps .hero-content the same height at first paint, so the upgrade
+   cannot push the hero up/down (that was the page's only remaining shift).
+   Values mirror ::part(button) above: 17px/1.1 type, 15px 32px padding,
+   2px border, 999px radius. */
+sakuga-button.hero-cta:not(:defined) {
+  box-sizing: border-box;
+  align-items: center;
+  justify-content: center;
+  padding: 15px 32px !important;
+  border: 2px solid var(--sk-btn-line) !important;
+  border-radius: 999px;
+  background: var(--sk-card) !important;
+  box-shadow: var(--sk-btn-sh);
+  color: var(--sk-ink);
+  font-size: 17px;
+  font-weight: 800;
+  line-height: 1.1;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 /* Slotted icon/label live in the light DOM, so style them here */
@@ -295,6 +325,48 @@ sakuga-button.hero-cta i {
 
 .feature-card:hover::before {
   opacity: 1;
+}
+
+/* The whole card is a link (built in initFeatureTilt), so strip the anchor
+   defaults and give keyboard users the same highlighted border as hover. */
+a.feature-card {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+a.feature-card:focus-visible {
+  outline: 2px solid var(--brand-main);
+  outline-offset: 3px;
+  border-color: var(--brand-main);
+}
+
+/* Small arrow badge: the "this card goes somewhere" cue. */
+.feature-go {
+  position: absolute;
+  top: var(--space-6);
+  right: var(--space-6);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  border: 1px solid var(--border-dim);
+  background: var(--surface-2);
+  color: var(--text-dim);
+  font-size: 16px;
+  transition:
+    transform var(--duration-normal) var(--ease),
+    color var(--duration-normal) var(--ease),
+    border-color var(--duration-normal) var(--ease);
+}
+
+.feature-card:hover .feature-go,
+.feature-card:focus-visible .feature-go {
+  transform: translateX(3px);
+  color: var(--brand-main);
+  border-color: var(--brand-main);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -835,7 +907,7 @@ sakuga-button.hero-cta i {
   transform: translateY(-2px);
 }
 
-.footer-nav h4 {
+.footer-nav h3 {
   font-size: var(--text-sm);
   font-weight: var(--font-weight-bold);
   color: var(--text-bright);

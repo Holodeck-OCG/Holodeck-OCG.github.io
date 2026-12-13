@@ -643,8 +643,11 @@ if (cachedNavbar) {
   initNavbar(cachedNavbar);
 }
 
-// 2. Fetch fresh copy in background and update cache
-fetch(`navbar.html?v=${encodeURIComponent(APP_VERSION)}`)
+// 2. Fetch fresh copy in background and update cache.
+// Reuse the request that index.html already started in <head> (if any) so the
+// navbar markup does not wait for this script to download and execute.
+const navbarRequest = window.__navbarPrefetch || fetch(`navbar.html?v=${encodeURIComponent(APP_VERSION)}`);
+navbarRequest
   .then((response) => response.text())
   .then((data) => {
     sessionStorage.setItem(NAVBAR_CACHE_KEY, data);
@@ -729,9 +732,13 @@ window.openMobileDrawer = openMobileDrawer;
 window.closeMobileDrawer = closeMobileDrawer;
 document.addEventListener('DOMContentLoaded', initMobileNav);
 
-// GoatCounter: only load on real http(s) sites, so local file:// previews
-// don't produce a failed script request.
-if (location.protocol === "http:" || location.protocol === "https:") {
+// GoatCounter: only load on real http(s) sites (and never on localhost), so
+// local previews don't ping analytics or log a failed script request.
+const isLocalHost = /^(localhost|127\.0\.0\.1|\[::1\])$/i.test(location.hostname);
+if (
+  (location.protocol === "http:" || location.protocol === "https:") &&
+  !isLocalHost
+) {
   const analyticsScript = document.createElement("script");
   analyticsScript.async = true;
   analyticsScript.src = "https://gc.zgo.at/count.js";

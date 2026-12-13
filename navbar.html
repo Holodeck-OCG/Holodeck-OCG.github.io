@@ -101,7 +101,7 @@
 
 <!-- Mobile Drawer (Off-canvas navigation) -->
 <div class="mobile-drawer-overlay" id="mobile-drawer-overlay" onclick="closeMobileDrawer()"></div>
-<aside class="mobile-drawer" id="mobile-drawer" role="navigation" aria-label="Main navigation">
+<nav class="mobile-drawer" id="mobile-drawer" aria-label="Main navigation">
   <div class="mobile-drawer-header">
     <a href="index.html" class="brand-logo">
       <svg
@@ -126,7 +126,7 @@
       <i class="ti ti-x"></i>
     </button>
   </div>
-  <nav class="mobile-drawer-nav">
+  <div class="mobile-drawer-nav">
     <a href="index.html" class="tab" onclick="closeMobileDrawer()">
       <i class="ti ti-layout-grid" style="margin-right: 10px;"></i>
       <span>Home</span>
@@ -142,7 +142,7 @@
     <div class="tab dropdown">
       <span class="tab-title" style="display: flex; align-items: center; gap: 4px; width: 100%; justify-content: space-between;">
         <span>
-          <i class="ti ti-controller" style="margin-right: 10px;"></i>
+          <i class="ti ti-device-gamepad-2" style="margin-right: 10px;"></i>
           Games
         </span>
         <i class="ti ti-chevron-down" style="font-size: 14px"></i>
@@ -166,6 +166,6 @@
     <button class="btn-about-header" onclick="openAboutModal(); closeMobileDrawer()">
       <i class="ti ti-info-circle"></i> About
     </button>
-  </nav>
-</aside>
+  </div>
+</nav>
 
