@@ -836,6 +836,168 @@ a.feature-card:focus-visible {
   text-align: right;
 }
 
+/* ── SUPPORT / DONATION ── */
+.support-section {
+  padding: var(--space-12) var(--space-6) var(--space-16);
+}
+
+.support-card {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-6);
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: var(--space-8);
+  /* Brand duo as a wash over the panel, so the band reads as a highlight
+     without introducing a new colour. */
+  background:
+    linear-gradient(120deg, rgba(0, 151, 178, 0.12), rgba(216, 27, 96, 0.08)),
+    var(--surface-1);
+  border: 1px solid var(--border-dim);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--elevation-2);
+}
+
+.support-copy {
+  display: flex;
+  align-items: center;
+  gap: var(--space-5);
+  /* Takes the leftover width so the copy column never gets squeezed into a
+     narrow ribbon beside the buttons. */
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.support-badge {
+  flex: none;
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  border-radius: var(--radius-lg);
+  background: linear-gradient(150deg, rgba(0, 229, 255, 0.16), rgba(255, 30, 137, 0.12));
+  border: 1px solid rgba(0, 229, 255, 0.22);
+  color: var(--brand-main);
+  font-size: 26px;
+}
+
+.support-title {
+  margin: 0 0 var(--space-1);
+  font-size: var(--text-h2);
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: -0.01em;
+  color: var(--text-bright);
+}
+
+.support-text {
+  margin: 0;
+  max-width: 52ch;
+  font-size: var(--text-body);
+  line-height: var(--line-height-relaxed);
+  color: var(--text-mid);
+}
+
+/* Stacked on every width: two pills side by side ate most of the card and
+   left the copy in a 200px ribbon at tablet sizes. */
+.support-actions {
+  flex: none;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: var(--space-3);
+}
+
+/* Same pill language as the hero CTA: fixed dark face + cyan ring + light ink,
+   so the contrast holds in both themes instead of relying on --brand-main,
+   which is dark teal on light and bright cyan on dark. */
+.support-cta {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-2);
+  min-height: 48px;
+  padding: 12px var(--space-6);
+  background: #0a1422;
+  color: #eaf6ff;
+  border: 2px solid rgba(0, 212, 255, 0.55);
+  border-radius: var(--radius-full);
+  box-shadow: 5px 6px 0 rgba(0, 212, 255, 0.22);
+  font-size: var(--text-sm);
+  font-weight: var(--font-weight-extrabold);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    border-color var(--duration-fast) var(--ease),
+    box-shadow var(--duration-fast) var(--ease),
+    transform var(--duration-fast) var(--ease);
+}
+
+.support-cta i {
+  font-size: 18px;
+  color: #ff5fa2;
+}
+
+.support-cta:hover {
+  border-color: #00d4ff;
+  box-shadow: 5px 6px 0 rgba(0, 212, 255, 0.4);
+  transform: translateY(-2px);
+}
+
+.support-cta:focus-visible {
+  outline: 2px solid var(--brand-main);
+  outline-offset: 3px;
+}
+
+/* Second channel: ghost pill on theme tokens, so it sits a step below the
+   primary without needing extra brand colours. Matches in height/padding. */
+.support-cta--alt {
+  background: var(--surface-1);
+  color: var(--text-bright);
+  border-color: var(--border-mid);
+  box-shadow: none;
+}
+
+.support-cta--alt i {
+  color: var(--brand-main);
+}
+
+.support-cta--alt:hover {
+  border-color: var(--brand-main);
+  box-shadow: 5px 6px 0 rgba(0, 212, 255, 0.18);
+}
+
+@media (max-width: 768px) {
+  .support-section {
+    padding: var(--space-8) var(--space-4) var(--space-12);
+  }
+
+  .support-card {
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-5);
+    padding: var(--space-6);
+  }
+
+  .support-copy {
+    align-items: flex-start;
+    gap: var(--space-4);
+  }
+
+  .support-badge {
+    width: 48px;
+    height: 48px;
+    font-size: 22px;
+  }
+
+  .support-cta {
+    width: 100%;
+  }
+}
+
 /* ── SITE FOOTER ── */
 .site-footer {
   position: relative;

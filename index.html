@@ -3,23 +3,23 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>HoloDeck — Landing Page</title>
-    <meta name="description" content="Hololive OCG database & deck builder" />
+    <title>HoloDeck: Hololive OCG card search and deck builder</title>
+    <meta name="description" content="Search every Hololive OCG card, build a 50-card deck, and browse recent tournament decklists. Free to use, no account needed." />
     <link rel="preload" as="font" type="font/woff2" href="fonts/nunito/nunito-latin-normal.woff2" crossorigin />
     <link
       rel="stylesheet"
-      href="css/icons.css?v=1.10.4"
+      href="css/icons.css?v=1.10.6"
     />
-    <link rel="icon" type="image/x-icon" href="favicon.ico?v=1.10.4" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico?v=1.10.6" />
     <link rel="icon" type="image/png" sizes="32x32" href="images/holodeck-icon-32.png" />
     <link rel="icon" type="image/svg+xml" href="images/Holodeck-logo.svg.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="images/holodeck-icon-180.png" />
-    <link rel="stylesheet" href="css/theme.css?v=1.10.4" />
-    <link rel="stylesheet" href="css/component.css?v=1.10.4" />
-    <link rel="stylesheet" href="css/landing.css?v=1.10.4" />
-    <link rel="stylesheet" href="css/polish.css?v=1.10.4" />
-    <script src="js/polish.js?v=1.10.4" defer></script>
-    <script src="js/version.js?v=1.10.4"></script>
+    <link rel="stylesheet" href="css/theme.css?v=1.10.6" />
+    <link rel="stylesheet" href="css/component.css?v=1.10.6" />
+    <link rel="stylesheet" href="css/landing.css?v=1.10.6" />
+    <link rel="stylesheet" href="css/polish.css?v=1.10.6" />
+    <script src="js/polish.js?v=1.10.6" defer></script>
+    <script src="js/version.js?v=1.10.6"></script>
     <script>
       // Warm the shared navbar request during head parse. The navbar brand text is
       // the LCP element, so its fetch must not wait for main.js at the end of <body>.
@@ -42,14 +42,14 @@
         </div>
         <div class="hero-content">
           <h1 class="hero-title">HoloDeck</h1>
-          <p class="hero-subtitle">The tactical interface for Hololive Official Card Game</p>
+          <p class="hero-subtitle">Search every Hololive OCG card, build a deck, and see what's winning.</p>
 
           <!-- Hero Stats (static skeleton so the row keeps its height from
                first paint; landing.js only swaps the numbers in) -->
           <div class="hero-stats" id="hero-stats">
             <div class="hero-stat">
               <div class="hero-stat-value">0</div>
-              <div class="hero-stat-label">Base Cards</div>
+              <div class="hero-stat-label">Cards</div>
             </div>
             <div class="hero-stat">
               <div class="hero-stat-value">0</div>
@@ -99,7 +99,7 @@
         <div class="section-header">
           <h2 class="section-title">Random Oshi on refresh</h2>
           <p class="section-subtitle" id="oshi-subtitle">
-            A new Oshi every time you reload
+            Full skill text, straight from the card.
           </p>
         </div>
 
@@ -131,10 +131,10 @@
       <section class="features-section" id="features-section">
         <div class="features-header">
           <h2 class="section-title section-title" id="features-heading">
-            <i class="ti ti-cards"></i> Everything You Need
+            <i class="ti ti-cards"></i> What you can do
           </h2>
           <p class="section-subtitle section-subtitle" id="features-subtitle">
-            Built by fans, for fans — with the tools competitive players demand.
+            Six tools, free to use, no sign-up.
           </p>
         </div>
 
@@ -166,7 +166,7 @@
       <section class="community-gallery" id="community-gallery">
         <div class="section-header-bar">
           <h2 class="section-title">Community Gallery</h2>
-          <p class="section-subtitle" style="margin: 6px 0 0; color: var(--text-dim);">Tournament moments from the community.</p>
+          <p class="section-subtitle" style="margin: 6px 0 0; color: var(--text-dim);">Photos from past tournaments.</p>
         </div>
         <div class="gallery-grid" id="gallery-grid">
           <!-- Gallery items injected by initCommunityGallery() -->
@@ -181,6 +181,44 @@
 
         <div class="stats-grid" id="stats-grid">
           <!-- Stat cards injected by landing.js -->
+        </div>
+      </section>
+
+      <!-- ── SUPPORT / DONATION ── -->
+      <section class="support-section" id="support-section" aria-labelledby="support-heading">
+        <div class="support-card">
+          <div class="support-copy">
+            <span class="support-badge" aria-hidden="true">
+              <i class="ti ti-heart"></i>
+            </span>
+            <div>
+              <h2 class="support-title" id="support-heading">Enjoying HoloDeck?</h2>
+              <p class="support-text">
+                There are no ads and no paid tier. Donations go toward the server
+                and API bills.
+              </p>
+            </div>
+          </div>
+          <div class="support-actions">
+            <a
+              class="support-cta"
+              href="https://trakteer.id/holo_deck"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i class="ti ti-heart" aria-hidden="true"></i>
+              Support on Trakteer
+            </a>
+            <a
+              class="support-cta support-cta--alt"
+              href="https://ko-fi.com/H4X32CFJAI"
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <i class="ti ti-cup" aria-hidden="true"></i>
+              Tip on Ko-fi
+            </a>
+          </div>
         </div>
       </section>
     </main>
@@ -301,7 +339,7 @@
     </div>
 
     <!-- Shared bootstrap: navbar injection, theme persistence, mobile drawer -->
-    <script src="js/main.js?v=1.10.4"></script>
+    <script src="js/main.js?v=1.10.6"></script>
     <!-- Sakuga VFX primary button (self-contained web component).
          The hero CTA already looks and behaves like the finished button before
          this upgrade (see sakuga-button.hero-cta:not(:defined) in
@@ -313,7 +351,7 @@
       addEventListener('load', () => {
         const loadSakuga = () => {
           const s = document.createElement('script');
-          s.src = 'js/sakuga-button.min.js?v=1.10.4';
+          s.src = 'js/sakuga-button.min.js?v=1.10.6';
           document.head.appendChild(s);
         };
         if ('requestIdleCallback' in window) {
@@ -336,7 +374,7 @@
         }
       });
     </script>
-    <script type="module" src="js/about-modal.js?v=1.10.4"></script>
-    <script type="module" src="js/landing.js?v=1.10.4" defer></script>
+    <script type="module" src="js/about-modal.js?v=1.10.6"></script>
+    <script type="module" src="js/landing.js?v=1.10.6" defer></script>
   </body>
 </html>

@@ -14,7 +14,7 @@ import {
   setStyle,
   setLabel,
   setLibraryValue,
-} from "./csv-loader.js?v=1.10.4";
+} from "./csv-loader.js?v=1.10.6";
 
 const WORKER_BASE = "https://holodeck-api.swifterstar2.workers.dev";
 
@@ -39,7 +39,7 @@ async function initHeroStats() {
   );
   
   const stats = [
-    { value: masterCardPool.length, label: 'Base Cards' },
+    { value: masterCardPool.length, label: 'Cards' },
     { value: raritySet.size, label: 'Rarity Tiers' },
     { value: setCodes.length, label: 'Sets' }
   ];
@@ -345,7 +345,7 @@ async function initOshiOfTheHour() {
   
   // Update badge
   if (oshiBadge) oshiBadge.textContent = `Oshi · ${selected.card_name}`;
-  if (oshiSubtitle) oshiSubtitle.textContent = 'A new Oshi every time you reload';
+  if (oshiSubtitle) oshiSubtitle.textContent = 'Full skill text, straight from the card.';
 }
 
 function initFeatureTilt() {
@@ -356,12 +356,12 @@ function initFeatureTilt() {
   
   // Create feature cards. Each one is a link to the page it describes.
   const features = [
-    { icon: 'ti-layout-grid', title: 'Card Library', desc: 'Search and filter every Hololive OCG card', tags: ['Search', 'Filters'], href: 'Modern-Library.html' },
-    { icon: 'ti-cards', title: 'Deck Builder', desc: 'Build, tweak, and save decks', tags: ['Build', 'Save'], href: 'deckbuilder.html' },
+    { icon: 'ti-layout-grid', title: 'Card Library', desc: 'Search by name, ID, or tag, then narrow it with filters', tags: ['Search', 'Filters'], href: 'Modern-Library.html' },
+    { icon: 'ti-cards', title: 'Deck Builder', desc: 'Build a 50-card deck and 20 cheer, then save it', tags: ['Build', 'Save'], href: 'deckbuilder.html' },
     { icon: 'ti-trophy', title: 'Winning Decks', desc: 'Browse tournament-winning decklists', tags: ['Meta', 'Tournaments'], href: 'tournaments.html' },
-    { icon: 'ti-bookmark', title: 'Bookmarks', desc: 'Save cards you care about', tags: ['Personal', 'Quick Access'], href: 'Modern-Library.html' },
+    { icon: 'ti-bookmark', title: 'Bookmarks', desc: 'Keep cards aside while you browse', tags: ['Personal', 'Quick Access'], href: 'Modern-Library.html' },
     { icon: 'ti-calendar-event', title: 'Daily Gauntlet', desc: 'Test your card knowledge', tags: ['Quiz', 'Daily'], href: 'daily.html' },
-    { icon: 'ti-language', title: 'Bilingual Friendly', desc: 'Global fan community friendly', tags: ['EN/JP', 'Mobile-first'], href: 'Modern-Library.html' }
+    { icon: 'ti-language', title: 'Bilingual Friendly', desc: 'Card text in English and Japanese, on phone or desktop', tags: ['EN/JP', 'Mobile-first'], href: 'Modern-Library.html' }
   ];
 
   features.forEach((feature, i) => {
@@ -370,7 +370,7 @@ function initFeatureTilt() {
     const card = document.createElement('a');
     card.className = 'feature-card scroll-reveal';
     card.href = feature.href;
-    card.setAttribute('aria-label', `${feature.title} — ${feature.desc}`);
+    card.setAttribute('aria-label', `${feature.title}: ${feature.desc}`);
     card.style.transitionDelay = `${i * 80}ms`;
     card.innerHTML = `
       <div class="feature-icon"><i class="ti ${feature.icon}" aria-hidden="true"></i></div>
@@ -501,7 +501,7 @@ async function initCommunityGallery() {
     const topPhotos = allPhotos.slice(0, 15);
     
     if (topPhotos.length === 0) {
-      galleryGrid.innerHTML = '<p style="text-align:center;color:var(--text-dim);">No community photos yet - check back after weekly tournaments!</p>';
+      galleryGrid.innerHTML = '<p style="text-align:center;color:var(--text-dim);">No photos yet. Check back after the next tournament.</p>';
       return;
     }
     
@@ -568,7 +568,7 @@ async function initCommunityGallery() {
     });
   } catch (err) {
     console.warn('Gallery load failed:', err);
-    galleryGrid.innerHTML = '<p style="text-align:center;color:var(--text-dim);">Gallery loading error - check back later.</p>';
+    galleryGrid.innerHTML = '<p style="text-align:center;color:var(--text-dim);">Gallery failed to load. Try again later.</p>';
   }
 }
 
