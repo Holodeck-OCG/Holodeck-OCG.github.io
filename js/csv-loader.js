@@ -13,6 +13,7 @@ export const csvFilesToLoad = [
   "data/hBP07.csv",
   "data/hBP08.csv",
   "data/hBP09.csv",
+  "data/hBP10.csv",
   "data/hEB01.csv",
   "data/hSD.csv",
 ];
