@@ -8,18 +8,18 @@
     <link rel="preload" as="font" type="font/woff2" href="fonts/nunito/nunito-latin-normal.woff2" crossorigin />
     <link
       rel="stylesheet"
-      href="css/icons.css?v=1.10.6"
+      href="css/icons.css?v=1.11.1"
     />
-    <link rel="icon" type="image/x-icon" href="favicon.ico?v=1.10.6" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico?v=1.11.1" />
     <link rel="icon" type="image/png" sizes="32x32" href="images/holodeck-icon-32.png" />
     <link rel="icon" type="image/svg+xml" href="images/Holodeck-logo.svg.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="images/holodeck-icon-180.png" />
-    <link rel="stylesheet" href="css/theme.css?v=1.10.6" />
-    <link rel="stylesheet" href="css/component.css?v=1.10.6" />
-    <link rel="stylesheet" href="css/landing.css?v=1.10.6" />
-    <link rel="stylesheet" href="css/polish.css?v=1.10.6" />
-    <script src="js/polish.js?v=1.10.6" defer></script>
-    <script src="js/version.js?v=1.10.6"></script>
+    <link rel="stylesheet" href="css/theme.css?v=1.11.1" />
+    <link rel="stylesheet" href="css/component.css?v=1.11.1" />
+    <link rel="stylesheet" href="css/landing.css?v=1.11.1" />
+    <link rel="stylesheet" href="css/polish.css?v=1.11.1" />
+    <script src="js/polish.js?v=1.11.1" defer></script>
+    <script src="js/version.js?v=1.11.1"></script>
     <script>
       // Warm the shared navbar request during head parse. The navbar brand text is
       // the LCP element, so its fetch must not wait for main.js at the end of <body>.
@@ -40,31 +40,47 @@
         <div class="hero-rain" aria-hidden="true">
           <!-- Rain cards injected by initHeroRain() -->
         </div>
-        <div class="hero-content">
-          <h1 class="hero-title">HoloDeck</h1>
-          <p class="hero-subtitle">Search every Hololive OCG card, build a deck, and see what's winning.</p>
+        <div class="hero-content hero-content--split">
+          <div class="hero-copy">
+            <span class="hero-badge">Unofficial Hololive OCG companion</span>
+            <h1 class="hero-title">
+              Build, browse, and track your
+              <span class="hero-accent">Hololive OCG</span> decks
+            </h1>
+            <p class="hero-subtitle">
+              Search every card, build a 50-card deck, and see what's winning this week.
+            </p>
 
-          <!-- Hero Stats (static skeleton so the row keeps its height from
-               first paint; landing.js only swaps the numbers in) -->
-          <div class="hero-stats" id="hero-stats">
-            <div class="hero-stat">
-              <div class="hero-stat-value">0</div>
-              <div class="hero-stat-label">Cards</div>
+            <!-- Hero Stats (static skeleton so the row keeps its height from
+                 first paint; landing.js only swaps the numbers in) -->
+            <div class="hero-stats" id="hero-stats">
+              <div class="hero-stat">
+                <div class="hero-stat-value">0</div>
+                <div class="hero-stat-label">Cards</div>
+              </div>
+              <div class="hero-stat">
+                <div class="hero-stat-value">0</div>
+                <div class="hero-stat-label">Rarity Tiers</div>
+              </div>
+              <div class="hero-stat">
+                <div class="hero-stat-value">0</div>
+                <div class="hero-stat-label">Sets</div>
+              </div>
             </div>
-            <div class="hero-stat">
-              <div class="hero-stat-value">0</div>
-              <div class="hero-stat-label">Rarity Tiers</div>
-            </div>
-            <div class="hero-stat">
-              <div class="hero-stat-value">0</div>
-              <div class="hero-stat-label">Sets</div>
+
+            <!-- Hero Actions -->
+            <div class="hero-actions" id="hero-actions">
+              <sakuga-button class="hero-cta" data-href="Modern-Library.html">Launch Database</sakuga-button>
+              <a class="hero-cta-alt" href="deckbuilder.html">
+                <i class="ti ti-plus" aria-hidden="true"></i>
+                Open Deck Builder
+              </a>
             </div>
           </div>
 
-          <!-- Hero Actions -->
-          <div class="hero-actions" id="hero-actions">
-            <sakuga-button class="hero-cta" data-href="Modern-Library.html">Launch Database</sakuga-button>
-          </div>
+          <!-- Decorative card stack, filled from the card pool by initHeroStack().
+               Desktop only (see landing.css) so phones keep the fold and payload. -->
+          <div class="hero-stack" id="hero-stack" aria-hidden="true"></div>
         </div>
       </section>
 
@@ -127,20 +143,125 @@
         </div>
       </section>
 
-      <!-- ── FEATURES / EVERYTHING YOU NEED ── -->
-      <section class="features-section" id="features-section">
-        <div class="features-header">
-          <h2 class="section-title section-title" id="features-heading">
-            <i class="ti ti-cards"></i> What you can do
-          </h2>
-          <p class="section-subtitle section-subtitle" id="features-subtitle">
-            Six tools, free to use, no sign-up.
-          </p>
+      <!-- ── BENTO / EXPLORE HOLODECK ── -->
+      <section class="features-section bento-section" id="features-section" aria-labelledby="features-heading">
+        <div class="bento-header">
+          <div>
+            <h2 class="section-title" id="features-heading">Explore HoloDeck</h2>
+            <p class="section-subtitle">The library, deck builder, tournament archive, and minigames.</p>
+          </div>
+          <a class="section-link" href="Modern-Library.html">
+            Browse the library
+            <i class="ti ti-arrow-right" aria-hidden="true"></i>
+          </a>
         </div>
 
-        <div class="feature-grid" id="feature-grid">
-          <!-- Feature cards injected by landing.js / index.js -->
+        <div class="bento-grid">
+          <!-- Card Library (wide) -->
+          <a class="bento-card bento-card--7" href="Modern-Library.html">
+            <div>
+              <div class="bento-top">
+                <span class="bento-icon"><i class="ti ti-layout-grid" aria-hidden="true"></i></span>
+                <span class="bento-kicker">Database</span>
+              </div>
+              <h3 class="bento-title">Card Library</h3>
+              <p class="bento-desc">
+                Search by name, ID, or skill, then narrow it by set and rarity. Every card
+                is translated.
+              </p>
+            </div>
+            <div class="bento-visual" aria-hidden="true">
+              <div class="bento-search">
+                <i class="ti ti-search"></i>
+                <span>Search card name, skill, or ID</span>
+              </div>
+              <div class="bento-pills">
+                <span class="bento-pill is-active">OSR</span>
+                <span class="bento-pill">OUR</span>
+                <span class="bento-pill">UR</span>
+                <span class="bento-pill">SEC</span>
+                <span class="bento-pill">SR</span>
+                <span class="bento-pill">RR</span>
+                <span class="bento-pill">hEB01</span>
+              </div>
+            </div>
+          </a>
+
+          <!-- Deck Builder (narrow) -->
+          <a class="bento-card bento-card--5" href="deckbuilder.html">
+            <div>
+              <div class="bento-top">
+                <span class="bento-icon"><i class="ti ti-cards" aria-hidden="true"></i></span>
+                <span class="bento-kicker">Tool</span>
+              </div>
+              <h3 class="bento-title">Deck Builder</h3>
+              <p class="bento-desc">
+                Build a 50-card deck and 20 cheer, and the builder keeps the ratios honest.
+              </p>
+            </div>
+            <div class="bento-visual" aria-hidden="true">
+              <div class="bento-ratios">
+                <span>Main <strong>50/50</strong></span>
+                <span>Cheer <strong>20/20</strong></span>
+                <span>Oshi <strong>1/1</strong></span>
+              </div>
+              <div class="bento-bar"><span></span><span></span><span></span></div>
+            </div>
+          </a>
+
+          <!-- Winning Decks (narrow) -->
+          <a class="bento-card bento-card--5" href="tournaments.html">
+            <div>
+              <div class="bento-top">
+                <span class="bento-icon"><i class="ti ti-trophy" aria-hidden="true"></i></span>
+                <span class="bento-kicker">Archive</span>
+              </div>
+              <h3 class="bento-title">Winning Decks</h3>
+              <p class="bento-desc">
+                Weekly shop results, winning decklists, and photos from the table.
+              </p>
+            </div>
+            <div class="bento-visual" aria-hidden="true">
+              <div class="bento-event-head">
+                <span class="bento-event-tag">Latest event</span>
+                <span class="bento-event-date" id="bento-event-date">Weekly</span>
+              </div>
+              <p class="bento-event-name" id="bento-event-name">Local shop tournament</p>
+              <p class="bento-event-meta" id="bento-event-meta">Decklists and top cuts</p>
+            </div>
+          </a>
+
+          <!-- Card Minigames (wide) -->
+          <a class="bento-card bento-card--7 bento-card--split" href="quiz.html">
+            <div class="bento-quiz-copy">
+              <div class="bento-top">
+                <span class="bento-icon"><i class="ti ti-device-gamepad-2" aria-hidden="true"></i></span>
+                <span class="bento-kicker">Quiz</span>
+              </div>
+              <h3 class="bento-title">Card Minigames</h3>
+              <p class="bento-desc">
+                Silhouette and blur challenges pulled from the card pool.
+              </p>
+            </div>
+            <div class="bento-quiz" aria-hidden="true">
+              <div class="bento-quiz-card bento-quiz-card--silhouette">
+                <span class="bento-quiz-mark">?</span>
+                <span class="bento-quiz-label">Silhouette</span>
+              </div>
+              <div class="bento-quiz-card bento-quiz-card--blur">
+                <span class="bento-quiz-blur"></span>
+                <span class="bento-quiz-label">Blur</span>
+              </div>
+            </div>
+          </a>
         </div>
+
+        <p class="bento-more">
+          Also inside:
+          <a href="Modern-Library.html">Bookmarks</a>,
+          <a href="daily.html">Daily Gauntlet</a>,
+          and <a href="Modern-Library.html">English + Japanese card text</a>.
+        </p>
       </section>
 
       <!-- ── LATEST SETS CAROUSEL ── -->
@@ -163,14 +284,29 @@
       </section>
 
       <!-- ── COMMUNITY GALLERY ── -->
-      <section class="community-gallery" id="community-gallery">
+      <section class="community-gallery" id="community-gallery" aria-labelledby="gallery-heading">
         <div class="section-header-bar">
-          <h2 class="section-title">Community Gallery</h2>
-          <p class="section-subtitle" style="margin: 6px 0 0; color: var(--text-dim);">Photos from past tournaments.</p>
+          <div>
+            <h2 class="section-title" id="gallery-heading">Community Gallery</h2>
+            <p class="section-subtitle">Moments from weekly Arcanum Bintaro tournaments.</p>
+          </div>
+          <a class="gallery-archive-link" href="tournaments.html">
+            View Archive
+            <i class="ti ti-arrow-right" aria-hidden="true"></i>
+          </a>
         </div>
-        <div class="gallery-grid" id="gallery-grid">
-          <!-- Gallery items injected by initCommunityGallery() -->
+
+        <!-- Dual-row marquee: both rows are built by initCommunityGallery()
+             from real tournament photos. Row 1 drifts left, row 2 drifts right. -->
+        <div class="gallery-marquee" id="gallery-marquee" role="group" aria-label="Tournament photos">
+          <div class="marquee-track" id="marquee-row-1"></div>
+          <div class="marquee-track marquee-track--reverse" id="marquee-row-2"></div>
         </div>
+
+        <p class="gallery-hint">
+          <span class="gallery-hint-dot" aria-hidden="true"></span>
+          <span>Auto-scrolling · hover to pause, click any photo to enlarge</span>
+        </p>
       </section>
 
       <!-- ── STATS SHOWCASE / BY THE NUMBERS ── -->
@@ -339,7 +475,7 @@
     </div>
 
     <!-- Shared bootstrap: navbar injection, theme persistence, mobile drawer -->
-    <script src="js/main.js?v=1.10.6"></script>
+    <script src="js/main.js?v=1.11.1"></script>
     <!-- Sakuga VFX primary button (self-contained web component).
          The hero CTA already looks and behaves like the finished button before
          this upgrade (see sakuga-button.hero-cta:not(:defined) in
@@ -351,7 +487,7 @@
       addEventListener('load', () => {
         const loadSakuga = () => {
           const s = document.createElement('script');
-          s.src = 'js/sakuga-button.min.js?v=1.10.6';
+          s.src = 'js/sakuga-button.min.js?v=1.11.1';
           document.head.appendChild(s);
         };
         if ('requestIdleCallback' in window) {
@@ -374,7 +510,7 @@
         }
       });
     </script>
-    <script type="module" src="js/about-modal.js?v=1.10.6"></script>
-    <script type="module" src="js/landing.js?v=1.10.6" defer></script>
+    <script type="module" src="js/about-modal.js?v=1.11.1"></script>
+    <script type="module" src="js/landing.js?v=1.11.1" defer></script>
   </body>
 </html>

@@ -14,7 +14,7 @@ import {
   setStyle,
   setLabel,
   setLibraryValue,
-} from "./csv-loader.js?v=1.10.6";
+} from "./csv-loader.js?v=1.11.1";
 
 const WORKER_BASE = "https://holodeck-api.swifterstar2.workers.dev";
 
@@ -215,6 +215,20 @@ async function initWeeklyChampion() {
       const parts = [eventName, winner.name ? `Winner: ${winner.name}` : "", date].filter(Boolean);
       meta.textContent = parts.join(" · ");
     }
+
+    // Bento "Winning Decks" tile: same event, compact form
+    const bentoName = document.getElementById("bento-event-name");
+    const bentoDate = document.getElementById("bento-event-date");
+    const bentoMeta = document.getElementById("bento-event-meta");
+    const shortDate = formatDate(latestTournament.date || latestTournament.createdAt);
+    if (bentoName) bentoName.textContent = eventName;
+    if (bentoDate && shortDate) bentoDate.textContent = shortDate;
+    if (bentoMeta) {
+      const bentoParts = [];
+      if (winner.name) bentoParts.push(`Winner: ${winner.name}`);
+      if (winner.deckName) bentoParts.push(winner.deckName);
+      bentoMeta.textContent = bentoParts.length ? bentoParts.join(" · ") : "Decklists and top cuts";
+    }
   } catch (err) {
     console.warn("Weekly champion failed:", err);
   }
@@ -348,39 +362,50 @@ async function initOshiOfTheHour() {
   if (oshiSubtitle) oshiSubtitle.textContent = 'Full skill text, straight from the card.';
 }
 
-function initFeatureTilt() {
-  const featureGrid = document.getElementById('feature-grid');
-  if (!featureGrid) return;
-  
-  featureGrid.innerHTML = '';
-  
-  // Create feature cards. Each one is a link to the page it describes.
-  const features = [
-    { icon: 'ti-layout-grid', title: 'Card Library', desc: 'Search by name, ID, or tag, then narrow it with filters', tags: ['Search', 'Filters'], href: 'Modern-Library.html' },
-    { icon: 'ti-cards', title: 'Deck Builder', desc: 'Build a 50-card deck and 20 cheer, then save it', tags: ['Build', 'Save'], href: 'deckbuilder.html' },
-    { icon: 'ti-trophy', title: 'Winning Decks', desc: 'Browse tournament-winning decklists', tags: ['Meta', 'Tournaments'], href: 'tournaments.html' },
-    { icon: 'ti-bookmark', title: 'Bookmarks', desc: 'Keep cards aside while you browse', tags: ['Personal', 'Quick Access'], href: 'Modern-Library.html' },
-    { icon: 'ti-calendar-event', title: 'Daily Gauntlet', desc: 'Test your card knowledge', tags: ['Quiz', 'Daily'], href: 'daily.html' },
-    { icon: 'ti-language', title: 'Bilingual Friendly', desc: 'Card text in English and Japanese, on phone or desktop', tags: ['EN/JP', 'Mobile-first'], href: 'Modern-Library.html' }
-  ];
+/**
+ * Fill the decorative hero stack with three real cards from the pool:
+ * one Oshi in the middle, a Holomem and a Cheer card fanned behind it.
+ * Purely visual (the container is aria-hidden), so images carry empty alt.
+ */
+function initHeroStack() {
+  const stack = document.getElementById('hero-stack');
+  if (!stack || masterCardPool.length === 0) return;
 
-  features.forEach((feature, i) => {
-    // An <a> rather than a <div>: keyboard focus, middle-click and "open in new
-    // tab" all work without extra handlers.
-    const card = document.createElement('a');
-    card.className = 'feature-card scroll-reveal';
-    card.href = feature.href;
-    card.setAttribute('aria-label', `${feature.title}: ${feature.desc}`);
-    card.style.transitionDelay = `${i * 80}ms`;
-    card.innerHTML = `
-      <div class="feature-icon"><i class="ti ${feature.icon}" aria-hidden="true"></i></div>
-      <h3 class="feature-title">${escapeHtml(feature.title)}</h3>
-      <p class="feature-description">${escapeHtml(feature.desc)}</p>
-      <div class="feature-tags">${feature.tags.map(t => `<span class="tag">${escapeHtml(t)}</span>`).join('')}</div>
-      <span class="feature-go" aria-hidden="true"><i class="ti ti-arrow-right"></i></span>
-    `;
-    featureGrid.appendChild(card);
-  });
+  // Skip "_RARITY" variant ids so the stack always shows base card art that exists.
+  const pickRandom = (type) => {
+    const pool = masterCardPool.filter(
+      (c) => c.card_type === type && !c.card_id.includes('_')
+    );
+    return pool.length ? pool[Math.floor(Math.random() * pool.length)] : null;
+  };
+
+  const slots = [
+    { card: pickRandom('Holomem'), className: 'stack-card--left', label: 'Main' },
+    { card: pickRandom('Oshi'), className: 'stack-card--center', label: 'Oshi' },
+    { card: pickRandom('Cheer'), className: 'stack-card--right', label: 'Cheer' },
+  ].filter((slot) => slot.card);
+
+  if (slots.length === 0) return;
+
+  stack.innerHTML = slots.map(({ card, className, label }) => `
+    <figure class="stack-card ${className}">
+      <img
+        src="${escapeHtml(getImagePath(card.card_id))}"
+        alt=""
+        width="320"
+        height="447"
+        loading="lazy"
+        decoding="async"
+      >
+      <figcaption>
+        <span class="stack-card-type">${escapeHtml(label)}</span>${
+          className === 'stack-card--center'
+            ? `<span class="stack-card-id">${escapeHtml(card.card_id)}</span>`
+            : ''
+        }
+      </figcaption>
+    </figure>
+  `).join('');
 }
 
 async function initSetsCarousel() {
@@ -474,16 +499,33 @@ async function initStatsGrid() {
   });
 }
 
+/**
+ * Community gallery: dual-row cinematic marquee built from real tournament
+ * photos (newest first). Row 1 drifts left, row 2 drifts right. Each row's
+ * set is repeated until it covers the viewport, then cloned once, so
+ * translate3d(-50%) loops without a seam. Hovering or tabbing in pauses the
+ * rows; clicking any copy of a photo opens the shared lightbox.
+ */
 async function initCommunityGallery() {
-  const galleryGrid = document.getElementById('gallery-grid');
-  if (!galleryGrid) return;
-  
+  const marquee = document.getElementById('gallery-marquee');
+  if (!marquee) return;
+
+  const hint = document.querySelector('.community-gallery .gallery-hint');
+  const showMessage = (msg) => {
+    const p = document.createElement('p');
+    p.className = 'gallery-empty';
+    p.textContent = msg;
+    marquee.replaceChildren(p);
+    if (hint) hint.hidden = true;
+  };
+
+  let topPhotos = [];
   try {
     const resp = await fetch(`${WORKER_BASE}/api/tournaments`);
     if (!resp.ok) throw new Error('API error');
     const data = await resp.json();
     const tournaments = data.tournaments || data.items || [];
-    
+
     const allPhotos = [];
     tournaments.forEach(t => {
       if (Array.isArray(t.commemorativePhotos)) {
@@ -496,79 +538,164 @@ async function initCommunityGallery() {
         });
       }
     });
-    
+
     allPhotos.sort((a, b) => new Date(b.date) - new Date(a.date));
-    const topPhotos = allPhotos.slice(0, 15);
-    
-    if (topPhotos.length === 0) {
-      galleryGrid.innerHTML = '<p style="text-align:center;color:var(--text-dim);">No photos yet. Check back after the next tournament.</p>';
-      return;
-    }
-    
-    galleryGrid.innerHTML = topPhotos.map((item, idx) => `
-      <div class="gallery-item" data-photo-index="${idx}" tabindex="0">
-        <img src="${escapeHtml(item.photo)}" alt="Tournament photo" loading="lazy" decoding="async">
-        <div class="gallery-caption">
-          <span class="photo-date">${escapeHtml(formatDate(item.date))}</span><br>
-          <span class="tournament-name">${escapeHtml(item.tournamentName)}</span>
-        </div>
-      </div>
-    `).join('');
-    
-    // Lightbox functionality
-    let lightbox = document.querySelector('.gallery-lightbox');
-    if (!lightbox) {
-      lightbox = document.createElement('div');
-      lightbox.className = 'gallery-lightbox';
-      lightbox.setAttribute('hidden', '');
-      lightbox.innerHTML = `
-        <div>
-          <button class="gallery-lightbox-close" aria-label="Close gallery">&times;</button>
-          <figure>
-            <img id="gallery-lightbox-img" src="" alt="">
-            <figcaption class="gallery-lightbox-caption" id="gallery-lightbox-caption"></figcaption>
-          </figure>
-        </div>
-      `;
-      document.body.appendChild(lightbox);
-      
-      lightbox.querySelector('.gallery-lightbox-close').addEventListener('click', () => {
-        lightbox.classList.remove('open');
-        lightbox.setAttribute('hidden', '');
-      });
-      
-      lightbox.addEventListener('click', (e) => {
-        if (e.target === lightbox) {
-          lightbox.classList.remove('open');
-          lightbox.setAttribute('hidden', '');
-        }
-      });
-      
-      document.addEventListener('keydown', e => {
-        if (e.key === 'Escape' && lightbox.classList.contains('open')) {
-          lightbox.classList.remove('open');
-          lightbox.setAttribute('hidden', '');
-        }
-      });
-    }
-    
-    galleryGrid.querySelectorAll('.gallery-item').forEach(item => {
-      const idx = Number(item.dataset.photoIndex);
-      item.addEventListener('click', () => {
-        const photo = topPhotos[idx];
-        if (photo) {
-          document.getElementById('gallery-lightbox-img').src = escapeHtml(photo.photo);
-          document.getElementById('gallery-lightbox-img').alt = `Tournament photo ${idx + 1}`;
-          document.getElementById('gallery-lightbox-caption').textContent = 
-            `${photo.tournamentName} • ${formatDate(photo.date)}`;
-          lightbox.classList.add('open');
-          lightbox.removeAttribute('hidden');
-        }
-      });
-    });
+    topPhotos = allPhotos.slice(0, 15);
   } catch (err) {
     console.warn('Gallery load failed:', err);
-    galleryGrid.innerHTML = '<p style="text-align:center;color:var(--text-dim);">Gallery failed to load. Try again later.</p>';
+    showMessage('Gallery failed to load. Try again later.');
+    return;
+  }
+
+  if (topPhotos.length === 0) {
+    showMessage('No photos yet. Check back after the next tournament.');
+    return;
+  }
+
+  // Lightbox: created once, shared by every photo copy (originals + clones).
+  let lightbox = document.querySelector('.gallery-lightbox');
+  let lastTrigger = null;
+
+  const closeLightbox = () => {
+    if (!lightbox || !lightbox.classList.contains('open')) return;
+    lightbox.classList.remove('open');
+    lightbox.setAttribute('hidden', '');
+    document.body.style.overflow = '';
+    if (lastTrigger && typeof lastTrigger.focus === 'function') lastTrigger.focus();
+    lastTrigger = null;
+  };
+
+  if (!lightbox) {
+    lightbox = document.createElement('div');
+    lightbox.className = 'gallery-lightbox';
+    lightbox.setAttribute('role', 'dialog');
+    lightbox.setAttribute('aria-modal', 'true');
+    lightbox.setAttribute('aria-label', 'Tournament photo');
+    lightbox.setAttribute('hidden', '');
+    lightbox.innerHTML = `
+      <div>
+        <button type="button" class="gallery-lightbox-close" aria-label="Close gallery">&times;</button>
+        <figure>
+          <img id="gallery-lightbox-img" src="" alt="">
+          <figcaption class="gallery-lightbox-caption" id="gallery-lightbox-caption"></figcaption>
+        </figure>
+      </div>
+    `;
+    document.body.appendChild(lightbox);
+
+    lightbox.querySelector('.gallery-lightbox-close').addEventListener('click', closeLightbox);
+    lightbox.addEventListener('click', (e) => {
+      if (e.target === lightbox) closeLightbox();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (!lightbox.classList.contains('open')) return;
+      if (e.key === 'Escape') {
+        closeLightbox();
+      } else if (e.key === 'Tab') {
+        // Only one control in the dialog: keep keyboard focus on it.
+        e.preventDefault();
+        lightbox.querySelector('.gallery-lightbox-close').focus();
+      }
+    });
+  }
+
+  const lbClose = lightbox.querySelector('.gallery-lightbox-close');
+  const lbImg = lightbox.querySelector('#gallery-lightbox-img');
+  const lbCaption = lightbox.querySelector('#gallery-lightbox-caption');
+
+  const openLightbox = (photo, trigger) => {
+    lbImg.src = photo.photo;
+    lbImg.alt = `Tournament photo: ${photo.tournamentName}`;
+    lbCaption.textContent = [photo.tournamentName, formatDate(photo.date)]
+      .filter(Boolean)
+      .join(' \u00b7 ');
+    lastTrigger = trigger || document.activeElement;
+    lightbox.removeAttribute('hidden');
+    document.body.style.overflow = 'hidden';
+    lbClose.focus();
+    requestAnimationFrame(() => lightbox.classList.add('open'));
+  };
+
+  // One delegated listener covers the originals and every cloned copy.
+  marquee.addEventListener('click', (e) => {
+    const item = e.target.closest('.gallery-item');
+    if (!item || !marquee.contains(item)) return;
+    const photo = topPhotos[Number(item.dataset.photoIndex)];
+    if (photo) openLightbox(photo, item);
+  });
+
+  // Wide cards land every third photo so row 1 opens wide (#1) and row 2
+  // opens normal then wide (#2, #4), matching the fan pattern.
+  const renderPhoto = ({ item, idx }) => {
+    const date = formatDate(item.date);
+    const wide = idx % 3 === 0 ? ' gallery-item--wide' : '';
+    const latest = idx === 0;
+    // The accessible name starts with the visible text in DOM order (date
+    // pill, then caption) so it passes label-in-name, then says what the
+    // button does.
+    const label = [date, latest ? 'Latest Tournament' : '', item.tournamentName]
+      .filter(Boolean)
+      .join(' ');
+    return `
+      <button type="button" class="gallery-item${wide}" data-photo-index="${idx}"
+        aria-label="${escapeHtml(label)}, open photo">
+        <img src="${escapeHtml(item.photo)}" alt="" width="640" height="400" loading="lazy" decoding="async">
+        ${date ? `<span class="photo-date">${escapeHtml(date)}</span>` : ''}
+        <span class="gallery-expand" aria-hidden="true"><i class="ti ti-arrows-maximize"></i></span>
+        <span class="gallery-caption">
+          ${latest ? '<span class="gallery-latest-label">Latest Tournament</span>' : ''}
+          <span class="tournament-name">${escapeHtml(item.tournamentName)}</span>
+        </span>
+      </button>`;
+  };
+
+  const buildRow = (track, entries, pace) => {
+    if (!track || entries.length === 0) return;
+
+    const group = document.createElement('div');
+    group.className = 'marquee-group';
+    group.innerHTML = entries.map(renderPhoto).join('');
+    track.appendChild(group);
+
+    // Repeat the set until it fills the widest the marquee can get. The
+    // repeats are visual only: hidden from assistive tech and out of tab order.
+    const originals = Array.from(group.children);
+    const minWidth = Math.max(marquee.clientWidth, 640);
+    let guard = 0;
+    while (group.scrollWidth < minWidth && guard < 6) {
+      originals.forEach(node => {
+        const fill = node.cloneNode(true);
+        fill.setAttribute('aria-hidden', 'true');
+        fill.setAttribute('tabindex', '-1');
+        group.appendChild(fill);
+      });
+      guard++;
+    }
+
+    // Clone the whole group once so translating -50% wraps invisibly.
+    const cloneGroup = group.cloneNode(true);
+    cloneGroup.setAttribute('aria-hidden', 'true');
+    cloneGroup.querySelectorAll('.gallery-item').forEach(el => {
+      el.setAttribute('tabindex', '-1');
+    });
+    track.appendChild(cloneGroup);
+
+    // Keep a steady visual pace (~50px/s) whatever the photo count; row 2
+    // drifts a touch slower in reverse.
+    const seconds = Math.max(26, Math.min(70, Math.round((group.scrollWidth / 50) * pace)));
+    track.style.setProperty('--marquee-duration', `${seconds}s`);
+  };
+
+  // Alternate photos between the rows so both mix old and recent events.
+  const rows = [[], []];
+  topPhotos.forEach((item, idx) => rows[idx % 2].push({ item, idx }));
+
+  const row2 = document.getElementById('marquee-row-2');
+  buildRow(document.getElementById('marquee-row-1'), rows[0], 1);
+  if (rows[1].length) {
+    buildRow(row2, rows[1], 1.12);
+  } else if (row2) {
+    row2.remove();
   }
 }
 
@@ -657,7 +784,7 @@ async function initAll() {
   initHeroRain();
   await initWeeklyChampion();
   await initOshiOfTheHour();
-  initFeatureTilt();
+  initHeroStack();
   await initSetsCarousel();
   await initStatsGrid();
   await initCommunityGallery();

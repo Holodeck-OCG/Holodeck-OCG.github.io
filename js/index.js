@@ -14,7 +14,7 @@ import {
   setLabel,
   setLibraryValue,
   sortSetsNewestFirst,
-} from "./csv-loader.js?v=1.10.6";
+} from "./csv-loader.js?v=1.11.1";
 import { formatSkillText, buildCardHtml } from "./skill-formatter.js";
 
 let masterCardPool = [];
