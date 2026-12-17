@@ -864,3 +864,519 @@ hY05-013,"紫エール
 (Purple Cheer)",,Cheer,SY,Purple,,,,[the base version cheer is unlikely to be available in BP10 packs],,,,
 hY06-013,"黄エール
 (Yellow Cheer)",,Cheer,SY,Yellow,,,,[the base version cheer is unlikely to be available in BP10 packs],,,,
+hBP10-001_OUR,"獅白ぼたん
+(Shishiro Botan)",,Oshi holomem,OSR,White,5,,,"Oshi Stage Skill: Meter Buildup
+When your third Arts in 1 turn is used by <Shishiro Botan>, draw 1 card. When your fourth Arts in 1 turn is used by <Shishiro Botan>, that Arts gets +30.
+
+Oshi Skill holo Power -3: Down Bonus
+[1/Turn] Usable when your fourth Arts in 1 turn is used by <Shishiro Botan> and downs your opponent's holomem: If your life is 2 or more, draw 3 cards. If your life is 1, your opponent gets life-1.",,OUR,,
+hBP10-002_OUR,"アユンダ・リス
+(Ayunda Risu)",,Oshi holomem,OSR,Green,5,,,"Oshi Stage Skill: Cool Ayunda
+[1/Turn] After your cheer phase, if your center holomem is <Ayunda Risu>, begin another cheer phase.
+
+Oshi Skill holo Power -5: Carefree Risu
+[1/Turn] Send all [green, blue, and yellow] cheers from your archive to your center holomem. If you have 10 or more cheers on your stage, during this turn, all of your <Ayunda Risu> get Arts+50.",,OUR,,SEC
+hBP10-003_OUR,"アキ・ローゼンタール
+(Aki Rosenthal)",,Oshi holomem,OSR,Red,5,,,"Oshi Skill holo Power -2: The Strongest Tamer
+[1/Turn] Reveal 2 tools with #Dinosaur with different card names from your deck, and add them to your hand. Shuffle your deck.
+
+SP Oshi Skill holo Power -3: Primitive Baptism
+[1/Game] If your center is a 2nd holomem <Aki Rosenthal>, deal 100 special damage to both players' [center holomem and collab holomem] which do not have a tool with #Dinosaur attached. However, a player's life does not reduce even if downed.
+
+[OUR is the same as SEC but without the signature]",,SEC,,
+hBP10-004_OUR,"儒烏風亭らでん
+(Juufuutei Raden)",,Oshi holomem,OSR,Blue,5,,,"Oshi Stage Skill: Cultured Person Full of Knowledge
+At the start of the game, put the top 10 cards of your deck to holo Power (place the cards 1 at a time).
+
+Oshi Skill holo Power -3: Please Remember This When You Go Home Today
+[1/Turn] If you have a collab holomem with #ReGLOSS, add 1 card archived from holo Power for this ability to your hand.",,OUR,,SEC
+hBP10-005_OUR,"一条莉々華
+(Ichijou Ririka)",,Oshi holomem,OSR,Purple,10,,,"Oshi Stage Skill: CEO's Move
+At the end of your turn, put the top card of your Life on the bottom of your cheer deck. If your Life is 3 or less, and your collab is <Ichijou Ririka>, do not do this.
+
+Oshi Skill holo Power -2: Ririka's Special
+[1/Turn] Draw 3 cards. If you have not used <Struggle Meal> this turn, archive 2 cards from your hand.
+
+[OUR is the same as SEC but without the signature]",,SEC,,
+hBP10-006_OUR,"鈴鳴つづり
+(Suzuna Tsuzuri)",,Oshi holomem,OSR,Yellow,5,,,"Oshi Skill holo Power -2: A Courier's Job
+[1/Turn] Send the top 2 cards of your opponent's cheer deck to 1 of their holomem. Draw 1 card for each cheer sent this way.
+
+SP Oshi Skill holo Power -2: Delivery Fee
+[1/Game] Choose 1 holomem on your opponent's stage. Deal 30 special damage to the chosen holomem for each cheer attached to it.",,OUR,,
+hBP10-011_SR,"獅白ぼたん
+(Shishiro Botan)",,1st holomem,R,White,170,#JP #Gen 5 #Kemomimi #Shooter,1,"Collab Effect: Fight...
+Search 1 <Shishiro Botan's Arcade Controller> from your deck, and attach it to your <Shishiro Botan>. Shuffle your deck.
+
+Arts: Mash!
+Cost: 1 white
+Power: 10
+[1/Turn] After using this Arts, you may use this Arts once more.",,,,
+hBP10-013_SR,"獅白ぼたん
+(Shishiro Botan)",,2nd holomem,RR,White,210,#JP #Gen 5 #Kemomimi #Shooter,2,"Arts: I'll Do This, Into That
+Cost: 1 white
+Power: 20, +50 vs red
+After using this Arts, this holomem may use Arts once more using a differently named Arts.
+
+Arts: It's Always My Bo-Turn!
+Cost: 1 white, 1 any color
+Power: 100+, +50 vs red
+If this is the third Arts you have used this turn, this Arts gets +50. If this is the fourth Arts you have used this turn, this Arts gets +70 instead, and put the top card of your deck as holo Power.",,UR,,
+hBP10-016_SR,"兎田ぺこら
+(Usada Pekora)",,1st Buzz holomem,R,White,240,#JP #Gen 3 #Kemomimi,2,"Gift: Ping!
+[Center Position Only] All of your <Usada Pekora> other than this holomem take -20 Arts damage.
+
+Arts: If You Have That, I'll Take It
+Cost: 1 white, 1 any color
+Power: 50
+Look at the top 4 cards of your deck. Reveal 1 <Usada Pekora> from among them, and add it to your hand. Return the remaining cards to the bottom of your deck in any order.
+
+Extra: If this holomem is downed, you get life-2",,,,
+hBP10-017_SR,"兎田ぺこら
+(Usada Pekora)",,2nd holomem,RR,White,200,#JP #Gen 3 #Kemomimi,2,"Collab Effect: I'll Win No Matter How Dirty I Gotta Be!
+During this turn, change [holo Power: -3] to [holo Power: -1] for your SP Oshi Skill ""Lucky Rabbit"".
+
+Arts: Peko-chan Will Break The System
+Cost: 1 white, 2 any color
+Power: 160, +50 vs purple
+Roll a die 3 times. If the total number rolled is 15 or more, draw cards until your hand has 7 cards.",,UR,,
+hBP10-018_SR,IRyS,,2nd holomem,R,White,210,#EN #Promise #Singing,2,"Collab Effect: The Triumphant Song Resounds
+If your Oshi holomem is <IRyS>, put the top 2 cards of your deck to holo Power. Look at your holo Power. Put 2 of them into your hand. Shuffle your holo Power.
+
+Arts: Angelic Protection, Devilish Whims
+Cost: 1 any color
+Power: 60, +50 vs purple
+You may choose 2 [mascot and/or fan] cards in your archive, and attach them divided as you choose to your <IRyS>.",,,,
+hBP10-019_SR,"轟はじめ
+(Todoroki Hajime)",,2nd holomem,R,White,210,#DEV_IS #ReGLOSS #Baby,2,"Gift: Run, Lightning of Youth!
+During your turn, your center holomem requires -2 colorless for its baton pass.
+
+Arts: Overflowing Youthful Power
+Cost: 2 white, 1 any color
+Power: 130, +50 vs red
+If your opponent's holomem is downed by this Arts, and the dealt damage was 300 or more, put the top 4 cards of your deck as holo Power.",,,,
+hBP10-024_SR,"アユンダ・リス
+(Ayunda Risu)",,1st holomem,R,Green,150,#ID #ID Gen 1 #Kemomimi #Singing,1,"Bloom Effect: Pretty Traveler
+You may archive 1 cheer from this holomem: Look at the top 4 cards of your deck. Reveal 1 <Ayunda Risu> from among them, and add it to your hand. Return the remaining cards to the bottom of your deck in any order.
+
+Arts: Shall We Go to the Magical Forest Together?
+Cost: 1 green, 1 any color
+Power: 50",,,,
+hBP10-026_SR,"アユンダ・リス
+(Ayunda Risu)",,2nd holomem,RR,Green,200,#ID #ID Gen 1 #Kemomimi #Singing,2,"Gift: The Rise of the NUT Warrior
+If your cheer deck has no cards, the damage from this holomem's Arts cannot be reduced.
+
+Arts: Guidance of Cheers
+Cost: 2 green, 2 blue, 2 yellow
+Power: 240, +50 vs blue
+[Center Position Only] Archive all of this holomem's cheers. Draw 2 cards, and put the top 2 cards of your deck as holo Power. Send 2 cheers from your archive to 1 of your holomem with #ID Gen 1.",,UR,,
+hBP10-029_SR,"姫森ルーナ
+(Himemori Luna)",,1st holomem,R,Green,160,#JP #Gen 4 #Baby,1,"Bloom Effect: Knights Protecting the Princess
+You may archive 1 <Lu-knights> from your stage: Reveal 1 item with ""PC"" in its card name from your deck, and add it to your hand. Shuffle the deck.
+
+Arts: Mhm, Not a Problem!
+Cost: 1 green, 1 any color
+Power: 40
+If you have a holomem with fans attached, send the top card of your cheer deck to your holomem.",,,,
+hBP10-030_SR,"姫森ルーナ
+(Himemori Luna)",,2nd holomem,RR,Green,190,#JP #Gen 4 #Baby,2,"Collab Effect: A Performance Dedicated to the Lu-Knights
+If your Oshi holomem is <Himemori Luna>, you may attach 1~2 <Lu-knights> from your archive divided as you choose to your <Himemori Luna>.
+
+Arts: Your Princess Desires a Powerful PC
+Cost: 1 green, 1 any color
+Power: 100+, +50 vs yellow
+You may archive 1~2 cards with ""PC"" in the card name from your hand: This Arts gets +50 for each card archived this way.",,UR,,
+hBP10-031_SR,"セシリア・イマーグリーン
+(Cecilia Immergreen)",,1st holomem,R,Green,150,#EN #Justice #Language,1,"Bloom Effect: Slumbering Traum
+If your Oshi holomem is <Cecilia Immergreen>, rest this holomem and look at the top 2 cards of your deck. Add 1 card from among them to your hand. Return the remaining cards to the bottom of your deck in any order.
+
+Arts: Awakened Since Ancient Times
+Cost: 1 green, 2 any color
+Power: 90",,,,
+hBP10-032_SR,"輪堂千速
+(Rindo Chihaya)",,1st Buzz holomem,R,Green,240,#DEV_IS #FLOW GLOW,2,"Bloom Effect: FLOW GLOW's True Purpose
+Choose 1 Debut holomem with #FLOW GLOW that entered your stage this turn. If your holomem with #FLOW GLOW was downed during your opponent's previous turn, you may bloom the chosen holomem using a holomem from your hand.
+
+Arts: Everyone, Let's Go Fast!
+Cost: 2 green
+Power: 60
+Send the top card of your cheer deck to your holomem with #FLOW GLOW that bloomed this turn.
+
+Extra: If this holomem is downed, you get life-2",,,,
+hBP10-037_SR,"アキ・ローゼンタール
+(Aki Rosenthal)",,1st Buzz holomem,R,Red,230,#JP #Gen 1 #Half-Elf #Alcohol,2,"Gift: Always Be Prepared
+[Back Position Only] While you have 3 or more <Aki Rosenthal> on your stage, during your opponent's performance phase, your life cannot be reduced by your opponent's abilities.
+
+Arts: Avoid All Losses
+Cost: 2 red
+Power: 50
+Return 1 <Aki Rosenthal> from your archive to your hand.
+
+Extra: If this holomem is downed, you get life-2",,,,
+hBP10-039_SR,"アキ・ローゼンタール
+(Aki Rosenthal)",,2nd holomem,RR,Red,200,#JP #Gen 1 #Half-Elf #Alcohol,3,"Gift: Master of Taming
+This holomem does not take Arts damage from Buzz holomem.
+
+Arts: Go Get 'Em, Dinos!
+Cost: 2 red, 1 any color
+Power: 170, +50 vs green
+[Center Position Only] If <T-Rex> is attached to this holomem, deal 50 special damage to your opponent's center holomem and collab holomem.",,UR,,
+hBP10-040_SR,"さくらみこ
+(Sakura Miko)",,1st holomem,R,Red,180,#JP #Gen 0 #Baby,1,"Arts: This is the Bond Between Miko and Everyone!
+Cost: 1 red, 1 any color
+Power: 40
+Reveal any 2 [<Kintoki>, <Maguchi>, <Mikodanye>, or <35P>] from your deck, and add them to your hand. Shuffle your deck.",,,,
+hBP10-042_SR,"モココ・アビスガード
+(Mococo Abyssgard)",,2nd holomem,R,Red,190,#EN #Advent #Kemomimi,2,"Bloom Effect: Mococo Will Always Be Together with Everyone!
+Return 1~2 holomem with the same card name as your Oshi holomem and with #Advent from your archive to your hand.
+
+Arts: Synchro Draw
+Cost: 2 any color
+Power: 120, +50 vs green
+If your center has the same card name as your Oshi holomem, draw 1 card.",,,,
+hBP10-044_SR,"百灯キョーコ
+(Hyakuto Kyoko)",,1st holomem,R,Red,180,#ASOBI★MAWARI-TAI!,1,"Gift: Break Time's Nearly Over
+[Center Position Only] [1/Turn] When this holomem takes Arts damage, you may send the top card of your cheer deck to your back holomem with #ASOBI★MAWARI-TAI!.
+
+Arts: Energy Charge Complete
+Cost: 1 red, 1 any color
+Power: 50",,,,
+hBP10-045_SR,"百灯キョーコ
+(Hyakuto Kyoko)",,2nd holomem,RR,Red,190,#ASOBI★MAWARI-TAI!,2,"Bloom Effect: The Only Way to Solve Your Problems Is Head-On!
+If your Oshi holomem is <Hyakuto Kyoko>, you may send 1~2 cheers from your archive to this holomem.
+
+Arts: Overflowing Passion
+Cost: 2 red, 2 any color
+Power: 150, +50 vs purple
+Draw cards until your hand has the same number of cards as the number of cheers on your stage.",,UR,,
+hBP10-050_SR,"儒烏風亭らでん
+(Juufuutei Raden)",,1st holomem,R,Blue,130,#DEV_IS #ReGLOSS #Alcohol,1,"Bloom Effect: Knowledge Springing Forth
+If you have 5 or more holo Power, draw 2 cards from your deck and put 1 card from your hand as holo Power. You may only use Bloom Effect ""Knowledge Springing Forth"" once per turn.
+
+Arts: I Still Can't Say Enough
+Cost: 1 blue
+Power: 30",,,,
+hBP10-052_SR,"儒烏風亭らでん
+(Juufuutei Raden)",,2nd holomem,RR,Blue,220,#DEV_IS #ReGLOSS #Alcohol,2,"Gift: Drawn in By Your Charm
+During your turn, when this holomem is placed in your archive from your holo Power, add this holomem to your hand.
+
+Arts: So Elegant!
+Cost: 2 blue, 2 any color
+Power: 120, +50 vs red
+If your Oshi holomem is <Juufuutei Raden>, you may archive 3 of your holo Power: If you have 5 or more support cards with #Culture in your archive, deal 100 special damage to 2 of your opponent's holomem other than Debut.",,UR,,
+hBP10-054_SR,"シオリ・ノヴェラ
+(Shiori Novella)",,1st holomem,R,Blue,170,#EN #Advent,1,"Bloom Effect: Fascinating Collectibles
+You may archive 2 support cards from your hand: Reveal 1 <Shiori Novella> from your deck, and add it to your hand. Shuffle your deck.
+
+Arts: Collection's Price
+Cost: 2 blue
+Power: 40+
+If you have 4 or more support cards in your archive, this Arts gets +40.",,,,
+hBP10-055_SR,"フワワ・アビスガード
+(Fuwawa Abyssgard)",,2nd holomem,R,Blue,200,#EN #Advent #Kemomimi,2,"Bloom Effect: Fuwawa Will Always Be Friends with Everyone!
+You may send 1~2 cheers from your archive to 1 of your holomem with the same card name as your Oshi holomem and with #Advent.
+
+Arts: Synchro Attack
+Cost: 2 any color
+Power: 100, +50 vs red
+If your center has the same card name as your Oshi holomem, deal 30 special damage to 1 of your opponent's holomem.",,,,
+hBP10-057_SR,"水宮枢
+(Mizumiya Su)",,1st Buzz holomem,R,Blue,240,#DEV_IS #FLOW GLOW,2,"Gift: Carry the Weight of Love!
+[Center Position Only] While your opponent's center holomem requires 3 or more colorless for its baton pass, your opponent's center holomem requires +1 colorless for its Arts.
+
+Arts: Let's Get Together, I'll Post It on Socials!
+Cost: 2 blue
+Power: 40
+Look at the top 3 cards of your deck. Reveal 1 holomem with #FLOW GLOW from among them, and add it to your hand. Return the remaining cards to the bottom of your deck in any order.
+
+Extra: If this holomem is downed, you get life-2",,,,
+hBP10-058_SR,"水宮枢
+(Mizumiya Su)",,2nd holomem,RR,Blue,200,#DEV_IS #FLOW GLOW,2,"Collab Effect: Mochi is Delicious
+Choose 1 of your opponent's back holomem whose HP is reduced by 100 or more. Swap the chosen holomem with your opponent's center holomem.
+
+Arts: Pyaaaaaa
+Cost: 1 blue
+Power: 50, +50 vs red
+Attach 1 <Aura> from your archive to this holomem. If your opponent's center holomem requires 5 or more colorless for its baton pass, draw 1 card.",,,,
+hBP10-063_SR,"一条莉々華
+(Ichijou Ririka)",,1st holomem,R,Purple,170,#DEV_IS #ReGLOSS #Cooking #Language,1,"Collab Effect: CEO's Assembly
+Look at the top 3 cards of your deck. Reveal 1 holomem with #ReGLOSS from among them, and add it to your hand. Return the remaining cards to the bottom of your deck in any order.
+
+Arts: I Came Up with Something Good!!
+Cost: 1 purple
+Power: 30",,,,
+hBP10-065_SR,"一条莉々華
+(Ichijou Ririka)",,2nd holomem,RR,Purple,210,#DEV_IS #ReGLOSS #Cooking #Language,2,"Bloom Effect: Drunken Wakame
+[Center Position Only] If your life has been reduced from your initial life by 4 or more, return 1 cheer from your opponent's center holomem to the bottom of the cheer deck. If returned, send the top card of your cheer deck to this holomem.
+
+Arts: I'm Weally Shorry.
+Cost: 2 purple, 1 any color
+Power: 120+, +50 vs yellow
+If your life has been reduced from your initial life by 4 or more, this Arts gets +60. If your life has been reduced from your initial life by 6 or more, this Arts gets +100 instead.",,UR,,
+hBP10-066_SR,"鷹嶺ルイ
+(Takane Lui)",,2nd holomem,R,Purple,200,#JP #holoX #Bird #Alcohol,2,"Gift: Negotiations Concluded
+If your Oshi holomem is <Takane Lui>, and your holomem was downed during your opponent's previous turn, during your main phase, you may ignore bloom level and bloom your Debut holomem using this holomem from your hand.
+
+Arts: haHA
+Cost: 1 purple
+Power: 70+, +50 vs yellow
+[Center Position Only] If this holomem bloomed this turn, this Arts gets +70.",,,,
+hBP10-067_SR,"一伊那尓栖
+(Ninomae Ina'nis)",,2nd holomem,R,Purple,210,#EN #Myth #Painting #Sea,2,"Gift: Strange Book's Protection
+While all holomem on your opponent's stage have a different color to their Oshi holomem, you may also target your opponent's back 2nd holomem with this holomem's Arts.
+
+Arts: Tentacles that Move Freely
+Cost: 2 purple, 2 any color
+Power: 150, +50 vs green
+If all holomem on your opponent's stage have a different color to their Oshi holomem, deal 50 special damage to 1 of your opponent's holomem.",,,,
+hBP10-070_SR,"熱千めら
+(Achichi Mela)",,1st holomem,R,Purple,160,#ASOBI★MAWARI-TAI!,1,"Bloom Effect: Spirit of a Firefighter
+You may search 1~3 holomem with Gift from your deck, and archive them. Shuffle your deck.
+
+Arts: Patrol Time
+Cost: 1 purple
+Power: 30
+If you have 4 or more holomem with Gift in your archive, draw 1 card.",,,,
+hBP10-071_SR,"熱千めら
+(Achichi Mela)",,2nd holomem,RR,Purple,210,#ASOBI★MAWARI-TAI!,2,"Gift: I Won't Fall for Nothin'!
+If this holomem is downed, you may return 1 <Achichi Mela> from your archive to your hand.
+
+Arts: I Won't Lose, Ya Hear!
+Cost: 1 purple, 2 any color
+Power: 150, +50 vs green
+You may return 20 holomem with Gift from your archive to your deck and shuffle your deck: Your opponent gets life -1.",,UR,,
+hBP10-076_SR,"鈴鳴つづり
+(Suzuna Tsuzuri)",,1st Buzz holomem,R,Yellow,250,#ASOBI★MAWARI-TAI!,2,"Gift: The Goat Mailwoman
+At the end of your opponent's performance phase, if the number of cheers on your stage is less than your opponent's, send 1 cheer from your archive to this holomem.
+
+Arts: Delivering Your Items Carefully...!?
+Cost: 1 yellow, 1 any color
+Power: 50
+Look at the top 4 cards of your deck. Reveal 1 <Suzuna Tsuzuri> from among them, and add it to your hand. Return the remaining cards to the bottom of your deck in any order.
+
+Extra: If this holomem is downed, you get life-2",,,,
+hBP10-078_SR,"鈴鳴つづり
+(Suzuna Tsuzuri)",,2nd holomem,RR,Yellow,200,#ASOBI★MAWARI-TAI!,2,"Gift: Secretly Working as a Courier
+[Center Position Only] During your opponent's turn, if the number of cheers on your stage is less than your opponent's, this holomem takes -20 Arts damage.
+
+Arts: Resident Comfort-Type Member
+Cost: 2 yellow
+Power: 110+, +50 vs blue
+If there are 5 or more cheers on your opponent's stage, this Arts gets +50. If there are 7 or more cheers on your opponent's stage, this Arts gets +80 instead.",,UR,,
+hBP10-080_SR,"ジジ・ムリン
+(Gigi Murin)",,2nd holomem,R,Yellow,190,#EN #Justice,1,"Gift: Puzzle God
+[1/Turn] You may archive 1 holomem stacked to your <Gigi Murin>: Set 1 of your <Gigi Murin> to active.
+
+Arts: Gremlin Illusion
+Cost: 1 yellow
+Power: 50, +50 vs blue
+If there are no holomem stacked to this holomem, deal 30 special damage to your opponent's collab holomem or 1 of your opponent's back holomem.",,,,
+hBP10-081_SR,"音乃瀬奏
+(Otonose Kanade)",,2nd holomem,R,Yellow,190,#DEV_IS #ReGLOSS #Singing,2,"Gift: Hoho
+[Collab Position Only] If this holomem downs your opponent's holomem and your Oshi holomem is <Otonose Kanade>, move this holomem to the back position.
+
+Arts: Omaera, Check It Out!
+Cost: 3 yellow
+Power: 100+, +50 vs blue
+If the number of cheers on your stage is more than your opponent's, this Arts gets +50.",,,,
+hBP10-083_SR,"虎金妃笑虎
+(Koganei Niko)",,1st Buzz holomem,R,Yellow,250,#DEV_IS #FLOW GLOW,2,"Bloom Effect: Smile for Your Friends
+You may choose 1~2 cheers on your stage, and reattach them divided as you choose to your other holomem with #FLOW GLOW.
+
+Arts: A Life Dedicated to Laughter
+Cost: 2 yellow
+Power: 50
+You may archive 2 cheers from this holomem: Draw 2 cards.
+
+Extra: If this holomem is downed, you get life-2",,,,
+hBP10-084_SR,"虎金妃笑虎
+(Koganei Niko)",,2nd holomem,RR,Yellow,190,#DEV_IS #FLOW GLOW,2,"Gift: Woman Who Thinks of Herself As a Tiger
+During your performance phase, each of your center <Koganei Niko>'s yellow cheers is regarded as 2 cheers.
+
+Arts: A Refined Sense
+Cost: 3 yellow
+Power: 140, +50 vs blue",,UR,,
+hBP10-002_SEC,"アユンダ・リス
+(Ayunda Risu)",,Oshi holomem,OSR,Green,5,,,"Oshi Stage Skill: Cool Ayunda
+[1/Turn] After your cheer phase, if your center holomem is <Ayunda Risu>, begin another cheer phase.
+
+Oshi Skill holo Power -5: Carefree Risu
+[1/Turn] Send all [green, blue, and yellow] cheers from your archive to your center holomem. If you have 10 or more cheers on your stage, during this turn, all of your <Ayunda Risu> get Arts+50.",,OUR,,SEC
+hBP10-003_SEC,"アキ・ローゼンタール
+(Aki Rosenthal)",,Oshi holomem,OSR,Red,5,,,"Oshi Skill holo Power -2: The Strongest Tamer
+[1/Turn] Reveal 2 tools with #Dinosaur with different card names from your deck, and add them to your hand. Shuffle your deck.
+
+SP Oshi Skill holo Power -3: Primitive Baptism
+[1/Game] If your center is a 2nd holomem <Aki Rosenthal>, deal 100 special damage to both players' [center holomem and collab holomem] which do not have a tool with #Dinosaur attached. However, a player's life does not reduce even if downed.
+
+[OUR is the same as SEC but without the signature]",,SEC,,
+hBP10-004_SEC,"儒烏風亭らでん
+(Juufuutei Raden)",,Oshi holomem,OSR,Blue,5,,,"Oshi Stage Skill: Cultured Person Full of Knowledge
+At the start of the game, put the top 10 cards of your deck to holo Power (place the cards 1 at a time).
+
+Oshi Skill holo Power -3: Please Remember This When You Go Home Today
+[1/Turn] If you have a collab holomem with #ReGLOSS, add 1 card archived from holo Power for this ability to your hand.",,OUR,,SEC
+hBP10-005_SEC,"一条莉々華
+(Ichijou Ririka)",,Oshi holomem,OSR,Purple,10,,,"Oshi Stage Skill: CEO's Move
+At the end of your turn, put the top card of your Life on the bottom of your cheer deck. If your Life is 3 or less, and your collab is <Ichijou Ririka>, do not do this.
+
+Oshi Skill holo Power -2: Ririka's Special
+[1/Turn] Draw 3 cards. If you have not used <Struggle Meal> this turn, archive 2 cards from your hand.
+
+[OUR is the same as SEC but without the signature]",,SEC,,
+hBP10-013_UR,"獅白ぼたん
+(Shishiro Botan)",,2nd holomem,RR,White,210,#JP #Gen 5 #Kemomimi #Shooter,2,"Arts: I'll Do This, Into That
+Cost: 1 white
+Power: 20, +50 vs red
+After using this Arts, this holomem may use Arts once more using a differently named Arts.
+
+Arts: It's Always My Bo-Turn!
+Cost: 1 white, 1 any color
+Power: 100+, +50 vs red
+If this is the third Arts you have used this turn, this Arts gets +50. If this is the fourth Arts you have used this turn, this Arts gets +70 instead, and put the top card of your deck as holo Power.",,UR,,
+hBP10-017_UR,"兎田ぺこら
+(Usada Pekora)",,2nd holomem,RR,White,200,#JP #Gen 3 #Kemomimi,2,"Collab Effect: I'll Win No Matter How Dirty I Gotta Be!
+During this turn, change [holo Power: -3] to [holo Power: -1] for your SP Oshi Skill ""Lucky Rabbit"".
+
+Arts: Peko-chan Will Break The System
+Cost: 1 white, 2 any color
+Power: 160, +50 vs purple
+Roll a die 3 times. If the total number rolled is 15 or more, draw cards until your hand has 7 cards.",,UR,,
+hBP10-026_UR,"アユンダ・リス
+(Ayunda Risu)",,2nd holomem,RR,Green,200,#ID #ID Gen 1 #Kemomimi #Singing,2,"Gift: The Rise of the NUT Warrior
+If your cheer deck has no cards, the damage from this holomem's Arts cannot be reduced.
+
+Arts: Guidance of Cheers
+Cost: 2 green, 2 blue, 2 yellow
+Power: 240, +50 vs blue
+[Center Position Only] Archive all of this holomem's cheers. Draw 2 cards, and put the top 2 cards of your deck as holo Power. Send 2 cheers from your archive to 1 of your holomem with #ID Gen 1.",,UR,,
+hBP10-030_UR,"姫森ルーナ
+(Himemori Luna)",,2nd holomem,RR,Green,190,#JP #Gen 4 #Baby,2,"Collab Effect: A Performance Dedicated to the Lu-Knights
+If your Oshi holomem is <Himemori Luna>, you may attach 1~2 <Lu-knights> from your archive divided as you choose to your <Himemori Luna>.
+
+Arts: Your Princess Desires a Powerful PC
+Cost: 1 green, 1 any color
+Power: 100+, +50 vs yellow
+You may archive 1~2 cards with ""PC"" in the card name from your hand: This Arts gets +50 for each card archived this way.",,UR,,
+hBP10-039_UR,"アキ・ローゼンタール
+(Aki Rosenthal)",,2nd holomem,RR,Red,200,#JP #Gen 1 #Half-Elf #Alcohol,3,"Gift: Master of Taming
+This holomem does not take Arts damage from Buzz holomem.
+
+Arts: Go Get 'Em, Dinos!
+Cost: 2 red, 1 any color
+Power: 170, +50 vs green
+[Center Position Only] If <T-Rex> is attached to this holomem, deal 50 special damage to your opponent's center holomem and collab holomem.",,UR,,
+hBP10-045_UR,"百灯キョーコ
+(Hyakuto Kyoko)",,2nd holomem,RR,Red,190,#ASOBI★MAWARI-TAI!,2,"Bloom Effect: The Only Way to Solve Your Problems Is Head-On!
+If your Oshi holomem is <Hyakuto Kyoko>, you may send 1~2 cheers from your archive to this holomem.
+
+Arts: Overflowing Passion
+Cost: 2 red, 2 any color
+Power: 150, +50 vs purple
+Draw cards until your hand has the same number of cards as the number of cheers on your stage.",,UR,,
+hBP10-052_UR,"儒烏風亭らでん
+(Juufuutei Raden)",,2nd holomem,RR,Blue,220,#DEV_IS #ReGLOSS #Alcohol,2,"Gift: Drawn in By Your Charm
+During your turn, when this holomem is placed in your archive from your holo Power, add this holomem to your hand.
+
+Arts: So Elegant!
+Cost: 2 blue, 2 any color
+Power: 120, +50 vs red
+If your Oshi holomem is <Juufuutei Raden>, you may archive 3 of your holo Power: If you have 5 or more support cards with #Culture in your archive, deal 100 special damage to 2 of your opponent's holomem other than Debut.",,UR,,
+hBP10-058_UR,"水宮枢
+(Mizumiya Su)",,2nd holomem,RR,Blue,200,#DEV_IS #FLOW GLOW,2,"Collab Effect: Mochi is Delicious
+Choose 1 of your opponent's back holomem whose HP is reduced by 100 or more. Swap the chosen holomem with your opponent's center holomem.
+
+Arts: Pyaaaaaa
+Cost: 1 blue
+Power: 50, +50 vs red
+Attach 1 <Aura> from your archive to this holomem. If your opponent's center holomem requires 5 or more colorless for its baton pass, draw 1 card.",,,,
+hBP10-065_UR,"一条莉々華
+(Ichijou Ririka)",,2nd holomem,RR,Purple,210,#DEV_IS #ReGLOSS #Cooking #Language,2,"Bloom Effect: Drunken Wakame
+[Center Position Only] If your life has been reduced from your initial life by 4 or more, return 1 cheer from your opponent's center holomem to the bottom of the cheer deck. If returned, send the top card of your cheer deck to this holomem.
+
+Arts: I'm Weally Shorry.
+Cost: 2 purple, 1 any color
+Power: 120+, +50 vs yellow
+If your life has been reduced from your initial life by 4 or more, this Arts gets +60. If your life has been reduced from your initial life by 6 or more, this Arts gets +100 instead.",,UR,,
+hBP10-071_UR,"熱千めら
+(Achichi Mela)",,2nd holomem,RR,Purple,210,#ASOBI★MAWARI-TAI!,2,"Gift: I Won't Fall for Nothin'!
+If this holomem is downed, you may return 1 <Achichi Mela> from your archive to your hand.
+
+Arts: I Won't Lose, Ya Hear!
+Cost: 1 purple, 2 any color
+Power: 150, +50 vs green
+You may return 20 holomem with Gift from your archive to your deck and shuffle your deck: Your opponent gets life -1.",,UR,,
+hBP10-078_UR,"鈴鳴つづり
+(Suzuna Tsuzuri)",,2nd holomem,RR,Yellow,200,#ASOBI★MAWARI-TAI!,2,"Gift: Secretly Working as a Courier
+[Center Position Only] During your opponent's turn, if the number of cheers on your stage is less than your opponent's, this holomem takes -20 Arts damage.
+
+Arts: Resident Comfort-Type Member
+Cost: 2 yellow
+Power: 110+, +50 vs blue
+If there are 5 or more cheers on your opponent's stage, this Arts gets +50. If there are 7 or more cheers on your opponent's stage, this Arts gets +80 instead.",,UR,,
+hBP10-084_UR,"虎金妃笑虎
+(Koganei Niko)",,2nd holomem,RR,Yellow,190,#DEV_IS #FLOW GLOW,2,"Gift: Woman Who Thinks of Herself As a Tiger
+During your performance phase, each of your center <Koganei Niko>'s yellow cheers is regarded as 2 cheers.
+
+Arts: A Refined Sense
+Cost: 3 yellow
+Power: 140, +50 vs blue",,UR,,
+hSD10-007_HR,"綺々羅々ヴィヴィ
+(Kikirara Vivi)",,Debut holomem,HR,Purple,120,"#DEV_IS
+#FLOW GLOW",1,"Arts: Mm...... Vivi!
+Cost: 1 any color
+Power: 20
+
+Extra: You may include any number of this holomem in the deck
+
+[only available as HR, no new C rarity printed in this set]",,,,
+hSD13-008_HR,"ジジ・ムリン
+(Gigi Murin)",,Debut holomem,HR,Yellow,100,#EN #Justice,1,"Collab Effect: For Justice! -GG-
+Send 1 cheer from your archive to your holomem with #Justice.
+
+Arts: GI MURIN!!!!
+Cost: 1 any color
+Power: 20
+
+Extra: You may include any number of this holomem in the deck
+
+[only available as HR, no new C rarity printed in this set]",,,,
+hBP03-016_HR,"獅白ぼたん
+(Shishiro Botan)",,Debut holomem,C,Green,100,#JP #Gen 5 #Kemomimi #Shooter,1,"Arts: La-lion♪
+Cost: 1 any color
+Power: 30
+
+Extra: You may include any number of this holomem in the deck",,HR,,
+hBP04-020_HR,"儒烏風亭らでん
+(Juufuutei Raden)",,Debut holomem,C,Green,110,#DEV_IS #ReGLOSS #Alcohol,1,"Arts: The Juufuutei Group's curtain raiser and apprentice!
+Cost: 1 any color
+Power: 20
+
+Arts: I am Juufuutei Raden!
+Cost: 1 Green, 1 any color
+Power: 40
+
+Extra: You may include any number of this holomem in the deck",,HR,,
+hBP04-032_HR,"一条莉々華
+(Ichijou Ririka)",,Debut holomem,C,Red,100,#DEV_IS #ReGLOSS #Cooking #Language,1,"Arts: Kon-Riri
+Cost: 1 any color
+Power: 30
+
+Extra: You may include any number of this holomem in the deck",,HR,,
+hBP04-050_HR,"シオリ・ノヴェラ
+(Shiori Novella)",,Debut holomem,HR,Blue,110,#EN #Advent,1,"Arts: Shiori~n!
+Cost: 1 any color
+Power: 30
+
+Extra: You may include any number of this holomem in the deck
+
+[only available as HR, no new C rarity printed in this set]",,,,
+hBP04-091_S_02,"限界飯
+(Struggle Meal)",,Support (Event),U,,,#Food,,"Choose 1 of your <Ichijou Ririka>. During this turn, the chosen holomem requires -1 colorless for its Arts. You may only use <Struggle Meal> once a turn.",,S,,
+hBP08-101_SR,We are ReGLOSS,,Support (Event),SR,,,,,"LIMITED: Only one can be used per turn
+
+This card can only be used if all holomem on your stage have #ReGLOSS.
+
+Reveal 2 holomem with #ReGLOSS from your deck, and add them to hand. Then, shuffle the deck. If you have fewer holomem on stage than your opponent, draw 1 card, and archive 1 card from your hand.
+
+[only available as SR, no new base rarity printed in this set]",,,,

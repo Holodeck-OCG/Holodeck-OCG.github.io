@@ -26,6 +26,7 @@ export const synergyDictionary = {
 
   "regloss": ["ao", "kanade", "ririka", "raden", "hajime", "regloss"],
   "flow glow": ["riona", "niko", "su", "mizumiya", "chihaya", "vivi", "flow glow"],
+  "Asobi Mawaritai:": ["kyoko", "mela", "sopia", "tsuzuri", "Asobi Mawaritai:"],
 
   "holotori": ["kiara", "mumei", "lui", "subaru", "reine", "holotori"],
   "micomet": ["miko", "suisei", "micomet"],
@@ -122,7 +123,13 @@ export const synergyDictionary = {
   "niko": ["koganei niko", "niko"],
   "su": ["mizumiya su", "su", "mizumiya"],
   "chihaya": ["rindo chihaya", "chihaya"],
-  "vivi": ["kikirara vivi", "vivi"]
+  "vivi": ["kikirara vivi", "vivi"],
+
+  "kyoko": ["Hyakuto", "kyoko"],
+  "mela": ["mela", "Achichi"],
+  "sopia": ["Sopia", "Sorashima"],
+  "tsuzuri": ["Suzuna", "tsuzuri"],
+
 };
 
 /**

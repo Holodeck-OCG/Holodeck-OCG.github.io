@@ -74,7 +74,7 @@ export async function loadCardDatabase(options = {}) {
   const files = options.files || csvFilesToLoad;
   const includeColor = options.includeColor || false;
   let combinedDatabase = [];
-  let seenIds = new Set();
+  const cardById = new Map();
 
   // Fetch all files at once instead of one per round trip: the 11 sets used to
   // serialize behind each other, which is what kept the landing-page stats at
@@ -106,6 +106,11 @@ export async function loadCardDatabase(options = {}) {
       const rows = parseCSV(text);
       if (rows.length < 2) continue;
 
+      const sourceSet = String(files[fileIndex] || "")
+        .split(/[\\/]/)
+        .pop()
+        .replace(/\.csv$/i, "");
+
       const headers = rows[0].map((h) =>
         h.replace(/"/g, "").trim().toLowerCase(),
       );
@@ -132,8 +137,13 @@ export async function loadCardDatabase(options = {}) {
           continue;
 
         const finalCardId = setCode.trim();
-        if (seenIds.has(finalCardId)) continue;
-        seenIds.add(finalCardId);
+        const existingCard = cardById.get(finalCardId);
+        if (existingCard) {
+          if (sourceSet && !existingCard.source_sets.includes(sourceSet)) {
+            existingCard.source_sets.push(sourceSet);
+          }
+          continue;
+        }
 
         let cardName = nameRaw;
         const match = nameRaw.match(/\((.*?)\)/);
@@ -173,6 +183,7 @@ export async function loadCardDatabase(options = {}) {
           skills_text: finalSkillsText,
           thumbnail: null,
           raw_type: typeRaw.toLowerCase(),
+          source_sets: sourceSet ? [sourceSet] : [],
         };
 
         if (includeColor && colorIdx !== -1) {
@@ -180,6 +191,7 @@ export async function loadCardDatabase(options = {}) {
         }
 
         combinedDatabase.push(card);
+        cardById.set(finalCardId, card);
       }
     } catch (error) {
       console.warn(`[CSV Loader] Failed to load or parse ${fileName}:`, error);

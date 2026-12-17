@@ -2356,3 +2356,246 @@ Look at the top 5 cards of your deck. Reveal 1 Debut holomem with #Summer from a
 Arts: Shall Your Captain Main the Helm?
 Cost: 1 any color
 Power: 20",,,,,,,,,
+,,,,,,,,,,,,,,,,,,
+,hSD20: Hyakuto Kyoko,,,,,,,,,,,,,,,,,
+hSD20-001,"百灯キョーコ
+(Hyakuto Kyoko)",,1,Oshi holomem,OSR,Red,5,,"Oshi Stage Skill: Fiery Passion
+When your holomem collabs, if your center holomem is <Hyakuto Kyoko>, send the top card of your cheer deck to your collab holomem.
+
+Oshi Skill holo Power -3: Hero Cop On the Move!
+[1/Turn] Deal 10 special damage to your opponent's [center holomem and collab holomem] other than Debut for each cheer on your stage.",,,,,,,,,
+hSD20-002,"百灯キョーコ
+(Hyakuto Kyoko)",,5,Debut holomem,C,Red,130,#ASOBI★MAWARI-TAI!,"Arts: Can I turn that frown upside down?!
+Cost: 1 red
+Power: 20+
+[Center Position Only] If you have 2 or more cheers on your stage, this Arts gets +20.
+
+Extra: You may include any number of this holomem in the deck",,,,,,,,,
+hSD20-003,"百灯キョーコ
+(Hyakuto Kyoko)",,4,Debut holomem,U,Red,130,#ASOBI★MAWARI-TAI!,"Collab Effect: Gather Round!
+If you went second and it is your first turn, reveal 1 Debut holomem with #ASOBI★MAWARI-TAI! and 1 1st holomem <Hyakuto Kyoko> from your deck, and add them to your hand. Shuffle your deck.
+
+Arts: The Wild Party Begins
+Cost: 1 any color
+Power: 20",,,,,,,,,
+hSD20-004,"百灯キョーコ
+(Hyakuto Kyoko)",,4,1st holomem,C,Red,180,#ASOBI★MAWARI-TAI!,"Arts: Ready to Get to Work!
+Cost: 1 red, 1 any color
+Power: 60
+
+Arts: Loud Enough, No Megaphone Needed
+Cost: 1 red, 3 any color
+Power: 140",,,,,,,,,
+hSD20-005,"百灯キョーコ
+(Hyakuto Kyoko)",,2,1st holomem,U,Red,150,#ASOBI★MAWARI-TAI!,"Bloom Effect: An Outstretched Hand
+Choose 1 holomem on your stage with #ASOBI★MAWARI-TAI!. During this turn, the chosen holomem gets Arts+20.
+
+Arts: Acting Before Thinking
+Cost: 1 any color
+Power: 30",,,,,,,,,
+hSD20-006,"百灯キョーコ
+(Hyakuto Kyoko)",,2,1st holomem,R,Red,160,#ASOBI★MAWARI-TAI!,"Collab Effect: Reaching Out to Everyone!
+You may archive 1 cheer from your stage: Return 1 holomem with #ASOBI★MAWARI-TAI! from your archive to your hand.
+
+Arts: Swirling High Tension
+Cost: 1 red, 1 any color
+Power: 50+
+If your stage has 6 or more cheers, this Arts gets +20.",,,,,,,,,
+hSD20-007,"百灯キョーコ
+(Hyakuto Kyoko)",,4,2nd holomem,RR,Red,190,#ASOBI★MAWARI-TAI!,"Gift: Fiery Hero Cop
+[Center Position Only] Your collab holomem gets Arts+20.
+
+Arts: Resident Strong-Type Member
+Cost: 2 red, 1 any color
+Power: 150+, +50 vs green
+If your stage has 6 or more cheers, this Arts gets +50.",,,,,,,,,
+hSD20-008,"宙科そぴあ
+(Sorashina Sopia)",,5,Debut holomem,C,Blue,120,#ASOBI★MAWARI-TAI!,"Gift: My dreams are like the Big Bang!
+During your opponent's turn, if this holomem is downed, draw 1 card.
+
+Arts: I'm going to witness it all with my own eyes!
+Cost: 1 any color
+Power: 10
+
+Extra: You may include any number of this holomem in the deck",,,,,,,,,
+hSD20-009,"宙科そぴあ
+(Sorashina Sopia)",,2,1st holomem,U,Blue,160,#ASOBI★MAWARI-TAI!,"Bloom Effect: Exploration of Fun
+If your stage has 3 or more holomem with #ASOBI★MAWARI-TAI!, you may archive 1 cheer from this holomem: Draw 2 cards.
+
+Arts: Boundless Intellectual Curiosity
+Cost: 1 any color
+Power: 30",,,,,,,,,
+hSD20-010,"宙科そぴあ
+(Sorashina Sopia)",,2,1st holomem,R,Blue,130,#ASOBI★MAWARI-TAI!,"Bloom Effect: Recruiting Friends!
+Look at the top 3 cards of your deck, reveal 1 holomem with #ASOBI★MAWARI-TAI! from among them, and add it to hand. Return the remaining cards to the bottom of your deck in any order.
+
+Arts: Found Something Interesting!
+Cost: 1 blue, 1 any color
+Power: 50
+You may reattach 1 cheer from this holomem to your other holomem with #ASOBI★MAWARI-TAI!.",,,,,,,,,
+hSD20-011,"宙科そぴあ
+(Sorashina Sopia)",,2,2nd holomem,RR,Blue,200,#ASOBI★MAWARI-TAI!,"Collab Effect: Self-Proclaimed Genius Astronaut
+You may send 2 cheers from your archive to 1 of your holomem with #ASOBI★MAWARI-TAI!.
+
+Arts: Resident Inspiration-Type Member
+Cost: 1 blue, 1 any color
+Power: 80+, +50 vs white
+You may archive 1~3 cheers from this holomem: This Arts gets +20 for each cheer archived this way.",,,,,,,,,
+hSD20-012,"アソビ★まわり隊！
+(ASOBI★MAWARI-TAI!)",,4,Support (Event),U,,,,"LIMITED: Only one can be used per turn.
+
+This card can only be used if you have 6 or less cards in hand excluding this card.
+
+Look at the top 4 cards of your deck. Reveal any number of holomem with #ASOBI★MAWARI-TAI! from among them, and add the revealed holomem to hand. Return the remaining cards to the bottom of the deck in any order.",,,,,,,,,
+hSD20-013,"ぐるぐるTIME!
+(Guruguru TIME!)",,2,Support (Event),U,,,,"LIMITED: Only one can be used per turn.
+
+This card can only be used if all holomem on your stage are holomem with #ASOBI★MAWARI-TAI!.
+
+Swap your opponent's center holomem with 1 of their back holomem. Play rock-paper-scissors with your opponent until there's a winner. If you won, draw 3 cards.",,,,,,,,,
+hSD20-014,"百灯キョーコの拡声器
+(Hyakuto Kyoko's Megaphone)",,2,Support (Tool),U,,,,"The <Hyakuto Kyoko> this tool is attached to gets Arts+20.
+
+◆Additional ability if attached to a 1st or greater <Hyakuto Kyoko>
+If this holomem downs your opponent's holomem, you may send 1 cheer from your archive to your back holomem with #ASOBI★MAWARI-TAI!.
+
+Only 1 tool can be attached to each of your holomem.",,,,,,,,,
+hBP01-104,"ふつうのパソコン
+(Normal PC)",,2,Support (Item),C,,,,"Search 1 Debut holomem from your deck, and place it on your stage. Shuffle your deck.",,,,,,,,,
+hBP05-074,"フレンドリーパソコン
+(Friendly PC)",,2,Support (Item),C,,,,"Search 1~2 Debut holomem with Extra ""You may include any number of this holomem in the deck"" from your deck, and place them on your stage. Shuffle your deck. If 2 Debut holomem were placed this way, return 1 card from your hand to the bottom of your deck.",,,,,,,,,
+hSD01-017,"マネちゃん
+(Manager-chan)",,2,Support (Staff),C,,,,"LIMITED: Only one can be used per turn.
+
+This card can only be used if you have 1 or more cards in hand excluding this card.
+
+Return all of the cards in your hand to the deck and shuffle it. Then, draw 5 cards from your deck.",,,,,,,,,
+hSD14-010,holoAN,,4,Support (Staff),C,,,,"LIMITED: Only one can be used per turn.
+
+Draw 3 cards.",,,,,,,,,
+hY03-001,"赤エール
+(Red Cheer)",,15,Cheer,C,Red,,,,,,,,,,,,
+hY04-001,"青エール
+(Blue Cheer)",,5,Cheer,C,Blue,,,,,,,,,,,,
+,,,,,,,,,,,,,,,,,,
+,hSD21: Achichi Mela,,,,,,,,,,,,,,,,,
+hSD21-001,"熱千めら
+(Achichi Mela)",,1,Oshi holomem,OSR,Purple,5,,"Oshi Stage Skill: Salamander's Repayment
+When your holomem collabs, if your center holomem is <Achichi Mela>, draw 1 card and archive 1 card from your hand.
+
+Oshi Skill holo Power -2: A Blessing, Ya Hear!
+[1/Turn] Choose 1 holomem on your stage. During this turn, the chosen holomem gets Arts+10 for each holomem with Gift in your archive. Additionally, if the chosen holomem is <Achichi Mela>, it requires -1 colorless for its Arts.",,,,,,,,,
+hSD21-002,"熱千めら
+(Achichi Mela)",,5,Debut holomem,C,Purple,120,#ASOBI★MAWARI-TAI!,"Gift: Basics of Fire Safety!
+This holomem takes -10 Arts damage.
+
+Arts: Fire safety first, ya hear!
+Cost: 1 any color
+Power: 20
+
+Extra: You may include any number of this holomem in the deck",,,,,,,,,
+hSD21-003,"熱千めら
+(Achichi Mela)",,4,Debut holomem,U,Purple,130,#ASOBI★MAWARI-TAI!,"Collab Effect: A Mysterious Ability to Quell Flames
+If you went second and it is your first turn, reveal 2 <Achichi Mela> with Gift from your deck. Add 1 of them to your hand, and archive the remaining card. Shuffle your deck.
+
+Arts: Resounding Clappers
+Cost: 1 any color
+Power: 20",,,,,,,,,
+hSD21-004,"熱千めら
+(Achichi Mela)",,4,1st holomem,C,Purple,160,#ASOBI★MAWARI-TAI!,"Gift: Fire Safety in Place!
+This holomem takes -20 Arts damage.
+
+Arts: Energetic Hard Worker
+Cost: 1 purple
+Power: 30
+Draw 1 card, and archive 1 card from your hand.",,,,,,,,,
+hSD21-005,"熱千めら
+(Achichi Mela)",,2,1st holomem,U,Purple,170,#ASOBI★MAWARI-TAI!,"Collab Effect: A Whirlwind of Explosive Fun
+If you have 3 or more holomem with Gift in your archive, deal 20 special damage to your opponent's center holomem or collab holomem.
+
+Arts: To the Most Extraordinary Life
+Cost: 1 purple
+Power: 40",,,,,,,,,
+hSD21-006,"熱千めら
+(Achichi Mela)",,2,1st holomem,R,Purple,160,#ASOBI★MAWARI-TAI!,"Gift: Blessing Power
+If this holomem is downed, you may choose 1~2 cheers attached to this holomem, and reattach them divided as you choose to your other holomem.
+
+Arts: Now Is the Time to Show My Firefighting Skills!
+Cost: 1 purple, 1 any color
+Power: 60",,,,,,,,,
+hSD21-007,"熱千めら
+(Achichi Mela)",,4,2nd holomem,RR,Purple,210,#ASOBI★MAWARI-TAI!,"Gift: Salamander Firefighter
+If this holomem is downed, draw 2 cards.
+
+Arts: Resident Blessing-Type Member
+Cost: 1 purple, 1 any color
+Power: 100+, +50 vs yellow
+If you have 3 or more holomem with Gift in your archive, this Arts gets +50.",,,,,,,,,
+hSD21-008,"熱千めらの拍子木
+(Achichi Mela's Wooden Clappers)",,2,Support (Tool),U,,,,"The <Achichi Mela> this tool is attached to gets Arts+20.
+
+◆Additional ability if attached to a 1st or greater <Achichi Mela>
+If this holomem downs your opponent's holomem, draw 1 card and archive 1 card from your hand.
+
+Only 1 tool can be attached to each of your holomem.",,,,,,,,,
+hSD20-008,"宙科そぴあ
+(Sorashina Sopia)",,5,Debut holomem,C,Blue,120,#ASOBI★MAWARI-TAI!,"Gift: My dreams are like the Big Bang!
+During your opponent's turn, if this holomem is downed, draw 1 card.
+
+Arts: I'm going to witness it all with my own eyes!
+Cost: 1 any color
+Power: 10
+
+Extra: You may include any number of this holomem in the deck",,,,,,,,,
+hSD20-009,"宙科そぴあ
+(Sorashina Sopia)",,2,1st holomem,U,Blue,160,#ASOBI★MAWARI-TAI!,"Bloom Effect: Exploration of Fun
+If your stage has 3 or more holomem with #ASOBI★MAWARI-TAI!, you may archive 1 cheer from this holomem: Draw 2 cards.
+
+Arts: Boundless Intellectual Curiosity
+Cost: 1 any color
+Power: 30",,,,,,,,,
+hSD20-010,"宙科そぴあ
+(Sorashina Sopia)",,2,1st holomem,R,Blue,130,#ASOBI★MAWARI-TAI!,"Bloom Effect: Recruiting Friends!
+Look at the top 3 cards of your deck, reveal 1 holomem with #ASOBI★MAWARI-TAI! from among them, and add it to hand. Return the remaining cards to the bottom of your deck in any order.
+
+Arts: Found Something Interesting!
+Cost: 1 blue, 1 any color
+Power: 50
+You may reattach 1 cheer from this holomem to your other holomem with #ASOBI★MAWARI-TAI!.",,,,,,,,,
+hSD20-011,"宙科そぴあ
+(Sorashina Sopia)",,2,2nd holomem,RR,Blue,200,#ASOBI★MAWARI-TAI!,"Collab Effect: Self-Proclaimed Genius Astronaut
+You may send 2 cheers from your archive to 1 of your holomem with #ASOBI★MAWARI-TAI!.
+
+Arts: Resident Inspiration-Type Member
+Cost: 1 blue, 1 any color
+Power: 80+, +50 vs white
+You may archive 1~3 cheers from this holomem: This Arts gets +20 for each cheer archived this way.",,,,,,,,,
+hSD20-012,"アソビ★まわり隊！
+(ASOBI★MAWARI-TAI!)",,4,Support (Event),U,,,,"LIMITED: Only one can be used per turn.
+
+This card can only be used if you have 6 or less cards in hand excluding this card.
+
+Look at the top 4 cards of your deck. Reveal any number of holomem with #ASOBI★MAWARI-TAI! from among them, and add the revealed holomem to hand. Return the remaining cards to the bottom of the deck in any order.",,,,,,,,,
+hSD20-013,"ぐるぐるTIME!
+(Guruguru TIME!)",,2,Support (Event),U,,,,"LIMITED: Only one can be used per turn.
+
+This card can only be used if all holomem on your stage are holomem with #ASOBI★MAWARI-TAI!.
+
+Swap your opponent's center holomem with 1 of their back holomem. Play rock-paper-scissors with your opponent until there's a winner. If you won, draw 3 cards.",,,,,,,,,
+hBP01-104,"ふつうのパソコン
+(Normal PC)",,2,Support (Item),C,,,,"Search 1 Debut holomem from your deck, and place it on your stage. Shuffle your deck.",,,,,,,,,
+hBP05-074,"フレンドリーパソコン
+(Friendly PC)",,2,Support (Item),C,,,,"Search 1~2 Debut holomem with Extra ""You may include any number of this holomem in the deck"" from your deck, and place them on your stage. Shuffle your deck. If 2 Debut holomem were placed this way, return 1 card from your hand to the bottom of your deck.",,,,,,,,,
+hSD01-017,"マネちゃん
+(Manager-chan)",,2,Support (Staff),C,,,,"LIMITED: Only one can be used per turn.
+
+This card can only be used if you have 1 or more cards in hand excluding this card.
+
+Return all of the cards in your hand to the deck and shuffle it. Then, draw 5 cards from your deck.",,,,,,,,,
+hSD14-010,holoAN,,4,Support (Staff),C,,,,"LIMITED: Only one can be used per turn.
+
+Draw 3 cards.",,,,,,,,,
+hY05-001,"紫エール
+(Purple Cheer)",,15,Cheer,C,Purple,,,,,,,,,,,,
+hY04-001,"青エール
+(Blue Cheer)",,5,Cheer,C,Blue,,,,,,,,,,,,

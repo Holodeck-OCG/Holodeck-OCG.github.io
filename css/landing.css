@@ -1439,7 +1439,7 @@ a.feature-card:focus-visible {
 .oshi-badge {
   position: absolute;
   left: var(--space-3);
-  bottom: var(--space-3);
+  top: var(--space-3);
   padding: 6px 12px;
   border-radius: var(--radius-full);
   background: rgba(0, 0, 0, 0.68);

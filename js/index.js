@@ -271,8 +271,10 @@ function populateSetOptions(pool) {
   const options = sortSetsNewestFirst(collectSetCodes(pool))
     .map((code) => {
       const value = setLibraryValue(code);
-      const hasCards = pool.some((card) =>
-        (card.card_id || "").startsWith(value),
+      const hasCards = pool.some(
+        (card) =>
+          (card.card_id || "").startsWith(value) ||
+          (card.source_sets || []).includes(value),
       );
       if (!hasCards) return "";
       const label = setLabel(code);
@@ -446,11 +448,11 @@ function renderCardPool(searchQuery = "") {
   }
 
   currentFilteredPool = masterCardPool.filter((card) => {
-    if (
-      currentSetFilter !== "all" &&
-      !card.card_id.startsWith(currentSetFilter)
-    )
-      return false;
+    const matchesSetFilter =
+      currentSetFilter === "all" ||
+      (card.card_id ? card.card_id.startsWith(currentSetFilter) : false) ||
+      (card.source_sets || []).includes(currentSetFilter);
+    if (!matchesSetFilter) return false;
     const nameSafe = card.card_name ? card.card_name.toLowerCase() : "";
     const idSafe = card.card_id ? card.card_id.toLowerCase() : "";
     const typeSafe = card.raw_type
