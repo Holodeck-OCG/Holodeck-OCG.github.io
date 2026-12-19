@@ -21,6 +21,160 @@ import {
 
       let currentSort = "id-asc";
 
+      // Toast notification system
+      let toastTimeout;
+      window.showToast = function(message) {
+        const toast = document.getElementById("toast");
+        if (!toast) return;
+        toast.textContent = message;
+        toast.classList.remove("hidden");
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.classList.add("hidden");
+        }, 2600);
+      }
+
+      /* ── DECK COMPLETE CELEBRATION (canvas-confetti + logo shape) ── */
+      // Holodeck logo silhouette: rounded card rotated 12° with the play
+      // triangle cut out (opposite winding for a hole under nonzero fill).
+      const LOGO_CONFETTI_PATH =
+        "M23.30 5.61 L50.68 11.44 A4 4 12 0 1 53.76 16.18 L45.45 55.31 A4 4 12 0 1 40.70 58.39 L13.32 52.56 A4 4 12 0 1 10.24 47.82 L18.55 8.69 A4 4 12 0 1 23.30 5.61 Z " +
+        "M28.21 20.97 L24.05 40.53 L41.78 34.08 Z";
+      let logoConfettiShape;
+
+      function getLogoConfettiShape() {
+        if (logoConfettiShape !== undefined) return logoConfettiShape;
+        if (
+          typeof window.confetti !== "function" ||
+          typeof window.confetti.shapeFromPath !== "function"
+        ) {
+          logoConfettiShape = null;
+          return null;
+        }
+        try {
+          logoConfettiShape = window.confetti.shapeFromPath(
+            LOGO_CONFETTI_PATH,
+          );
+        } catch (error) {
+          console.warn("Logo confetti shape unavailable:", error);
+          logoConfettiShape = null;
+        }
+        return logoConfettiShape;
+      }
+
+      function fireDeckCompleteConfetti() {
+        const fire = window.confetti;
+        if (typeof fire !== "function") return;
+
+        const logo = getLogoConfettiShape();
+        // Weighted toward the Holodeck logo, with subtle circle/star accents.
+        const shapes = logo
+          ? [logo, logo, logo, logo, "circle", "star"]
+          : ["square", "circle", "star"];
+        const colors = [
+          "#00d4ff",
+          "#41c3e3",
+          "#00a8cc",
+          "#ffffff",
+          "#fbbf24",
+          "#fb7185",
+        ];
+
+        // Central explosion
+        fire({
+          particleCount: 130,
+          spread: 360,
+          startVelocity: 44,
+          decay: 0.9,
+          gravity: 0.85,
+          ticks: 190,
+          origin: { x: 0.5, y: 0.5 },
+          shapes,
+          colors,
+          scalar: 2.4,
+          zIndex: 100,
+          disableForReducedMotion: true,
+        });
+
+        // Side cannons for a fuller celebration
+        setTimeout(() => {
+          fire({
+            particleCount: 50,
+            angle: 60,
+            spread: 60,
+            startVelocity: 55,
+            origin: { x: 0, y: 0.65 },
+            shapes,
+            colors,
+            scalar: 2.0,
+            ticks: 190,
+            zIndex: 100,
+            disableForReducedMotion: true,
+          });
+          fire({
+            particleCount: 50,
+            angle: 120,
+            spread: 60,
+            startVelocity: 55,
+            origin: { x: 1, y: 0.65 },
+            shapes,
+            colors,
+            scalar: 2.0,
+            ticks: 190,
+            zIndex: 100,
+            disableForReducedMotion: true,
+          });
+        }, 180);
+
+        // Second gentle center burst
+        setTimeout(() => {
+          fire({
+            particleCount: 60,
+            spread: 360,
+            startVelocity: 26,
+            gravity: 0.75,
+            decay: 0.91,
+            ticks: 230,
+            origin: { x: 0.5, y: 0.5 },
+            shapes,
+            colors,
+            scalar: 1.8,
+            zIndex: 100,
+            disableForReducedMotion: true,
+          });
+        }, 420);
+      }
+
+      window.openDeckCompleteModal = function () {
+        const modal = document.getElementById("deck-complete-modal");
+        if (!modal) return;
+        const subtitle = document.getElementById("deck-complete-subtitle");
+        const deckName = document
+          .getElementById("deck-name")
+          ?.value.trim();
+        if (subtitle) {
+          subtitle.textContent = deckName
+            ? `${deckName} — Oshi + 50 Main + 20 Cheer. Ready to duel!`
+            : "Oshi + 50 Main + 20 Cheer — your deck is ready to duel.";
+        }
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
+        fireDeckCompleteConfetti();
+      };
+
+      window.closeDeckCompleteModal = function () {
+        const modal = document.getElementById("deck-complete-modal");
+        if (!modal) return;
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+        if (
+          typeof window.confetti === "function" &&
+          typeof window.confetti.reset === "function"
+        ) {
+          window.confetti.reset();
+        }
+      };
+
       const synergyDictionary = {
         holox: ["la+", "lui", "koyori", "chloe", "iroha", "holox"],
         myth: ["calliope", "kiara", "ina'nis", "gura", "amelia", "myth"],
@@ -101,13 +255,37 @@ import {
       }
 
       async function initializeDatabase() {
-        window.masterCardPool = await loadCardDatabase();
-        sortPool();
-        document.getElementById("search-db-input").value = "";
-        renderCardPool("");
+        try {
+          window.masterCardPool = await loadCardDatabase();
+          sortPool();
+          document.getElementById("search-db-input").value = "";
 
-        loadSavedDeck();
-        renderDecklist();
+          // Load any saved deck first so the initial view focuses the right stage
+          loadSavedDeck();
+          const startStage = getDeckStage();
+          activeTypeFilter =
+            startStage === 1 ? "Oshi" : startStage === 3 ? "Cheer" : "all";
+
+          renderTypeFilterPills();
+          renderCardPool("");
+          renderDecklist();
+
+          showToast(
+            startStage === 1
+              ? "Stage 1: Pick your Oshi to begin."
+              : "Deck builder loaded successfully",
+          );
+        } catch (error) {
+          console.error("Initialize failed:", error);
+          showToast("Error loading deck builder");
+        }
+      }
+
+      function focusStageFilter(stage) {
+        const filter = stage === 1 ? "Oshi" : stage === 3 ? "Cheer" : "all";
+        const searchInput = document.getElementById("search-db-input");
+        if (searchInput) searchInput.value = "";
+        window.setTypeFilter(filter);
       }
 
       function sortPool() {
@@ -123,6 +301,46 @@ import {
           return 0;
         });
       }
+
+      /* ΓöÇΓöÇ TYPE FILTER PILL SYSTEM ΓöÇΓöÇ */
+      let activeTypeFilter = "Oshi";
+
+      function matchesTypeFilter(card) {
+        if (activeTypeFilter === "all") return true;
+        if (["Debut", "1st", "2nd"].includes(activeTypeFilter)) {
+          return (card.bloom_level || "").toLowerCase() === activeTypeFilter.toLowerCase();
+        }
+        return card.card_type === activeTypeFilter;
+      }
+
+      function renderTypeFilterPills() {
+        const container = document.getElementById("type-filters");
+        if (!container) return;
+        const types = [
+          { label: "All", value: "all" },
+          { label: "Oshi", value: "Oshi" },
+          { label: "Debut", value: "Debut" },
+          { label: "1st", value: "1st" },
+          { label: "2nd", value: "2nd" },
+          { label: "Support", value: "Support" },
+          { label: "Cheer", value: "Cheer" },
+        ];
+        container.innerHTML = types
+          .map(
+            (t) =>
+              `<button type="button" class="type-pill${t.value === activeTypeFilter ? " active" : ""}" data-type="${t.value}" onclick="window.setTypeFilter('${t.value}')">${t.label}</button>`
+          )
+          .join("");
+      }
+
+      window.setTypeFilter = function (type) {
+        activeTypeFilter = type;
+        document
+          .querySelectorAll("#type-filters .type-pill")
+          .forEach((p) => p.classList.toggle("active", p.dataset.type === type));
+        const searchInput = document.getElementById("search-db-input");
+        renderCardPool(searchInput ? searchInput.value : "");
+      };
 
       document.getElementById("sort-select").addEventListener("change", (e) => {
         currentSort = e.target.value;
@@ -147,19 +365,28 @@ import {
         const dbGrid = document.getElementById("scanned-pool");
         const gridBtn = document.getElementById("btn-grid-view");
         const listBtn = document.getElementById("btn-list-view");
+        if (!dbGrid || !gridBtn || !listBtn) return;
+
+        const active = [
+          "bg-cyanBrand",
+          "dark:bg-cyanGlow",
+          "text-white",
+          "dark:text-navyBase",
+        ];
+        const inactive = ["text-slate-500", "hover:text-cyanBrand"];
 
         if (mode === "list") {
           dbGrid.classList.add("list-view");
-          listBtn.style.background = "var(--brand-main)";
-          listBtn.style.color = "white";
-          gridBtn.style.background = "transparent";
-          gridBtn.style.color = "var(--text-dim)";
+          listBtn.classList.add(...active);
+          listBtn.classList.remove(...inactive);
+          gridBtn.classList.remove(...active);
+          gridBtn.classList.add(...inactive);
         } else {
           dbGrid.classList.remove("list-view");
-          gridBtn.style.background = "var(--brand-main)";
-          gridBtn.style.color = "white";
-          listBtn.style.background = "transparent";
-          listBtn.style.color = "var(--text-dim)";
+          gridBtn.classList.add(...active);
+          gridBtn.classList.remove(...inactive);
+          listBtn.classList.remove(...active);
+          listBtn.classList.add(...inactive);
         }
       };
 
@@ -201,16 +428,23 @@ import {
       // NOTE: addCardToDeck is defined in the second script block below
       // (the improved version that handles both ID strings and card objects)
 
+      function isCardInDeck(cardId) {
+        const deck = window.currentDeck;
+        if (!deck) return false;
+        if (deck.oshi && deck.oshi.card_id === cardId) return true;
+        return !!(deck.main[cardId] || deck.cheer[cardId]);
+      }
+
       function updateBookmarkButtons() {
-        const savedCardIds = new Set(getDeck().map((c) => c.card_id));
         document.querySelectorAll(".bookmark-btn").forEach((btn) => {
           const cardId = btn.getAttribute("data-card-id");
-          if (savedCardIds.has(cardId)) {
+          if (!cardId) return;
+          if (isCardInDeck(cardId)) {
             btn.className = "bookmark-btn saved";
             btn.innerHTML = "<i class='ti ti-star-filled'></i>";
             btn.onclick = (e) => {
               e.stopPropagation();
-              removeCardFromDeckByCardId(cardId);
+              window.removeCardFromDeckByCardId(cardId);
             };
           } else {
             btn.className = "bookmark-btn unsaved";
@@ -381,13 +615,15 @@ import {
 
       function renderCardPool(searchQuery = "") {
         const poolContainer = document.getElementById("scanned-pool");
-        const countDisplay = document.getElementById("cardCount");
+        const countDisplay = document.getElementById("resultCount");
         if (window.masterCardPool.length === 0) return;
 
         // ≡ƒæë NEW: Split the search query into individual words
         const queryWords = searchQuery.toLowerCase().trim().split(/\s+/);
 
         currentFilteredPool = window.masterCardPool.filter((card) => {
+          if (!matchesTypeFilter(card)) return false;
+
           const nameSafe = card.card_name ? card.card_name.toLowerCase() : "";
           const idSafe = card.card_id ? card.card_id.toLowerCase() : "";
           const typeSafe = card.raw_type
@@ -576,8 +812,6 @@ import {
 
       function loadNextChunk() {
         const poolContainer = document.getElementById("scanned-pool");
-        const currentBookmarks = getDeck();
-        const savedCardIds = new Set(currentBookmarks.map((c) => c.card_id));
 
         const endIndex = Math.min(
           renderedCount + CHUNK_SIZE,
@@ -587,7 +821,7 @@ import {
 
         for (let i = renderedCount; i < endIndex; i++) {
           const card = currentFilteredPool[i];
-          const isSaved = savedCardIds.has(card.card_id);
+          const isSaved = isCardInDeck(card.card_id);
           const type = card.card_type || "Type";
           const level = card.bloom_level ? `[${card.bloom_level}] ` : "";
 
@@ -682,27 +916,30 @@ import {
         });
       }
 
-      // Desktop Scroll
-      document
-        .getElementById("scanned-pool")
-        .addEventListener("scroll", function () {
+      // Desktop Scroll (inside the grid if it scrolls)
+      const scannedPoolEl = document.getElementById("scanned-pool");
+      if (scannedPoolEl) {
+        scannedPoolEl.addEventListener("scroll", function () {
           if (window.innerWidth > 768) {
             if (this.scrollTop + this.clientHeight >= this.scrollHeight - 600) {
               if (renderedCount < currentFilteredPool.length) loadNextChunk();
             }
           }
         });
+      }
 
-      // Mobile Scroll
-      document
-        .querySelector(".main-panel")
-        .addEventListener("scroll", function () {
-          if (window.innerWidth <= 768) {
-            if (this.scrollTop + this.clientHeight >= this.scrollHeight - 800) {
-              if (renderedCount < currentFilteredPool.length) loadNextChunk();
-            }
-          }
-        });
+      // Page scroll (the new split-pane layout scrolls the whole document)
+      window.addEventListener(
+        "scroll",
+        function () {
+          if (renderedCount >= currentFilteredPool.length) return;
+          const doc = document.documentElement;
+          const nearBottom =
+            window.innerHeight + window.scrollY >= doc.scrollHeight - 800;
+          if (nearBottom) loadNextChunk();
+        },
+        { passive: true },
+      );
 
       /* ΓöÇΓöÇ NATIVE APP BOTTOM SHEET SWIPE-TO-CLOSE LOGIC ΓöÇΓöÇ */
       const dragArea = document.getElementById("sheet-drag-area");
@@ -711,45 +948,48 @@ import {
       let currentY = 0;
       let isDragging = false;
 
-      dragArea.addEventListener(
-        "touchstart",
-        (e) => {
-          startY = e.touches[0].clientY;
-          currentY = startY;
-          isDragging = true;
-          bottomSheet.style.transition = "none";
-        },
-        { passive: true },
-      );
+      // Only wire bottom-sheet touch handlers if elements exist (new split-pane UI doesn't use them)
+      if (dragArea && bottomSheet) {
+        dragArea.addEventListener(
+          "touchstart",
+          (e) => {
+            startY = e.touches[0].clientY;
+            currentY = startY;
+            isDragging = true;
+            bottomSheet.style.transition = "none";
+          },
+          { passive: true },
+        );
 
-      dragArea.addEventListener(
-        "touchmove",
-        (e) => {
+        dragArea.addEventListener(
+          "touchmove",
+          (e) => {
+            if (!isDragging) return;
+            currentY = e.touches[0].clientY;
+            let deltaY = currentY - startY;
+
+            if (deltaY > 0) {
+              bottomSheet.style.transform = `translateY(${deltaY}px)`;
+            }
+          },
+          { passive: true },
+        );
+
+        dragArea.addEventListener("touchend", () => {
           if (!isDragging) return;
-          currentY = e.touches[0].clientY;
+          isDragging = false;
           let deltaY = currentY - startY;
 
-          if (deltaY > 0) {
-            bottomSheet.style.transform = `translateY(${deltaY}px)`;
+          bottomSheet.style.transition =
+            "transform 0.3s ease, bottom 0.35s cubic-bezier(0.2, 0.8, 0.2, 1)";
+
+          if (deltaY > 60) {
+            closeBottomSheet();
+          } else {
+            bottomSheet.style.transform = "translateY(0)";
           }
-        },
-        { passive: true },
-      );
-
-      dragArea.addEventListener("touchend", () => {
-        if (!isDragging) return;
-        isDragging = false;
-        let deltaY = currentY - startY;
-
-        bottomSheet.style.transition =
-          "transform 0.3s ease, bottom 0.35s cubic-bezier(0.2, 0.8, 0.2, 1)";
-
-        if (deltaY > 60) {
-          closeBottomSheet();
-        } else {
-          bottomSheet.style.transform = "translateY(0)";
-        }
-      });
+        });
+      }
 
       function tapToggle(el) {
         if (window.innerWidth > 768) return;
@@ -761,6 +1001,10 @@ import {
       function openBottomSheet(cardId) {
         const card = window.masterCardPool.find((c) => c.card_id === cardId);
         if (!card) return;
+        const sheetContent = document.getElementById("sheet-content");
+        const sheetEl = document.getElementById("mobile-bottom-sheet");
+        const overlayEl = document.getElementById("sheet-overlay");
+        if (!sheetContent || !sheetEl || !overlayEl) return;
 
         const isSaved = getDeck().some((c) => c.card_id === cardId);
         const { formattedTagsHtml, formattedSkillHtml, formattedArtsHtml } =
@@ -780,7 +1024,7 @@ import {
           ? card.thumbnail
           : `images/${setPrefix}/${card.card_id}.webp`;
 
-        document.getElementById("sheet-content").innerHTML = `
+        sheetContent.innerHTML = `
           <div style="display: flex; gap: 16px; margin-bottom: 20px;">
               <img src="${imagePath}" style="width: 110px; border-radius: 8px; border: 1px solid var(--border-dim); object-fit: cover;" onerror="this.onerror=null; this.src='${fallbackImage}'"/>
               <div style="flex: 1;">
@@ -797,16 +1041,18 @@ import {
           ${hpHtml}
       `;
 
-        document.getElementById("mobile-bottom-sheet").classList.add("open");
-        document.getElementById("sheet-overlay").classList.add("open");
+        sheetEl.classList.add("open");
+        overlayEl.classList.add("open");
       }
 
       function closeBottomSheet() {
-        document.getElementById("mobile-bottom-sheet").classList.remove("open");
-        document.getElementById("sheet-overlay").classList.remove("open");
+        const sheetEl = document.getElementById("mobile-bottom-sheet");
+        const overlayEl = document.getElementById("sheet-overlay");
+        if (!sheetEl || !overlayEl) return;
+        sheetEl.classList.remove("open");
+        overlayEl.classList.remove("open");
         setTimeout(() => {
-          document.getElementById("mobile-bottom-sheet").style.transform =
-            "translateY(0)";
+          sheetEl.style.transform = "translateY(0)";
         }, 350);
       }
 
@@ -828,6 +1074,7 @@ import {
       function renderDeck() {
         const deckContainer = document.getElementById("current-deck");
         const countDisplay = document.getElementById("deck-count");
+        if (!deckContainer) return;
         const deck = getDeck();
         if (countDisplay) countDisplay.innerText = deck.length;
 
@@ -977,12 +1224,12 @@ import {
         if (cardToCopy) addCardToDeck(cardToCopy);
       };
       window.removeCardFromDeckByCardId = function (cardId) {
-        const deck = getDeck();
-        const idx = deck.findIndex((c) => c.card_id === cardId);
-        if (idx > -1) {
-          deck.splice(idx, 1);
-          saveDeck(deck);
-        }
+        const deck = window.currentDeck;
+        if (!deck) return;
+        if (deck.oshi && deck.oshi.card_id === cardId) deck.oshi = null;
+        if (deck.main[cardId]) delete deck.main[cardId];
+        if (deck.cheer[cardId]) delete deck.cheer[cardId];
+        renderDecklist();
       };
 
       /* ΓöÇΓöÇ VISITOR COUNTER ΓöÇΓöÇ */
@@ -1002,6 +1249,16 @@ import {
         cheer: {}, // Stores { card_id: quantity }
       };
 
+      function getDeckStage() {
+        const deck = window.currentDeck;
+        if (!deck || !deck.oshi) return 1;
+        const mainCount = Object.values(deck.main || {}).reduce(
+          (a, b) => a + b,
+          0,
+        );
+        return mainCount >= 50 ? 3 : 2;
+      }
+
       window.addCardToDeck = function (cardInput) {
         // Failsafe: Support both ID strings and full card objects
         const targetId =
@@ -1011,34 +1268,66 @@ import {
         if (!card) return;
 
         const type = card.card_type; // e.g., "Oshi", "Cheer", "Holomem", "Support"
-
-        // 1. Handle Oshi Zone
-        if (type === "Oshi") {
-          currentDeck.oshi = card;
-          renderDecklist();
-          return;
-        }
-
-        // 2. Handle Cheer Deck (Max 20 total)
-        if (type === "Cheer") {
-          let currentCheerCount = Object.values(currentDeck.cheer).reduce(
-            (a, b) => a + b,
-            0,
-          );
-          if (currentCheerCount >= 20)
-            return alert("Cheer deck is full (20/20)!");
-
-          currentDeck.cheer[targetId] = (currentDeck.cheer[targetId] || 0) + 1;
-          renderDecklist();
-          return;
-        }
-
-        // 3. Handle Main Deck (Max 50 total, Max 4 per card)
-        let currentMainCount = Object.values(currentDeck.main).reduce(
+        const stage = getDeckStage();
+        const currentMainCount = Object.values(currentDeck.main).reduce(
           (a, b) => a + b,
           0,
         );
-        if (currentMainCount >= 50) return alert("Main deck is full (50/50)!");
+        const currentCheerCount = Object.values(currentDeck.cheer).reduce(
+          (a, b) => a + b,
+          0,
+        );
+
+        // STAGE 1 — Oshi must be chosen first
+        if (type === "Oshi") {
+          if (stage !== 1) {
+            showToast(
+              "Oshi is locked once the Main Deck has cards. Clear the deck to change it.",
+            );
+            return;
+          }
+          currentDeck.oshi = card;
+          renderDecklist();
+          focusStageFilter(2);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+          showToast(
+            `Oshi selected: ${card.card_name}. Now build your 50-card Main Deck.`,
+          );
+          return;
+        }
+        if (stage === 1) {
+          showToast("Stage 1: Choose your Oshi first.");
+          return;
+        }
+
+        // STAGE 3 — Cheer Deck unlocked only after Main Deck reaches 50
+        if (type === "Cheer") {
+          if (stage < 3) {
+            showToast(
+              `Stage 2: Fill your Main Deck first (${currentMainCount}/50).`,
+            );
+            return;
+          }
+          if (currentCheerCount >= 20) {
+            showToast("Cheer deck is full (20/20)!");
+            return;
+          }
+          currentDeck.cheer[targetId] = (currentDeck.cheer[targetId] || 0) + 1;
+          renderDecklist();
+          if (currentCheerCount + 1 === 20) {
+            showToast("Deck complete! Oshi + 50 Main + 20 Cheer.");
+            window.openDeckCompleteModal();
+          }
+          return;
+        }
+
+        // STAGE 2 — Main Deck (Max 50 total, Max 4 per card)
+        if (currentMainCount >= 50) {
+          showToast(
+            "Main Deck is full (50/50)! Add your Cheer cards to finish.",
+          );
+          return;
+        }
 
         let cardCopies = currentDeck.main[targetId] || 0;
 
@@ -1051,14 +1340,25 @@ import {
 
         // Apply the standard 4-copy limit, but BYPASS it if it is unlimited
         if (cardCopies >= 4 && !isUnlimited) {
-          return alert("You can only have 4 copies of a specific card!");
+          showToast("You can only have 4 copies of a specific card!");
+          return;
         }
 
         currentDeck.main[targetId] = cardCopies + 1;
+        const newMainCount = currentMainCount + 1;
         renderDecklist();
+
+        // Auto-advance to Stage 3 when the Main Deck hits 50
+        if (newMainCount === 50) {
+          focusStageFilter(3);
+          showToast(
+            "Main Deck complete (50/50)! Cheer deck unlocked — add your Cheer cards.",
+          );
+        }
       }
 
       window.removeCardFromDeck = function (cardId, zone) {
+        const prevStage = getDeckStage();
         if (zone === "oshi") {
           currentDeck.oshi = null;
         } else {
@@ -1068,11 +1368,18 @@ import {
             delete currentDeck[zone][cardId];
           }
         }
+        const newStage = getDeckStage();
         renderDecklist();
+        // If a removal stepped the deck back a stage, refocus that stage's cards
+        if (newStage !== prevStage) {
+          focusStageFilter(newStage);
+        }
       }
       function renderDecklist() {
+        const stage = getDeckStage();
+
         // 1. Oshi Zone
-        const oshiContainer = document.getElementById("deck-zone-oshi");
+        const oshiContainer = document.getElementById("deck-oshi-list");
         oshiContainer.innerHTML = "";
         if (currentDeck.oshi) {
           oshiContainer.innerHTML = createDeckRowHtml(
@@ -1081,11 +1388,11 @@ import {
             "oshi",
           );
         } else {
-          oshiContainer.innerHTML = `<div style="color: var(--text-dim); font-size: 13px; font-style: italic; padding: 4px 0;">No Oshi selected.</div>`;
+          oshiContainer.innerHTML = `<div style="color: var(--text-dim); font-size: 13px; font-style: italic; padding: 4px 0;">Choose your Oshi to begin (Stage 1).</div>`;
         }
 
         // 2. Main Deck Zone
-        const mainContainer = document.getElementById("deck-zone-main");
+        const mainContainer = document.getElementById("deck-main-list");
         mainContainer.innerHTML = "";
         let mainCount = 0;
         let mainHtml = "";
@@ -1097,11 +1404,15 @@ import {
         }
         mainContainer.innerHTML =
           mainHtml ||
-          `<div style="color: var(--text-dim); font-size: 13px; font-style: italic; padding: 4px 0;">Main deck is empty.</div>`;
+          `<div style="color: var(--text-dim); font-size: 13px; font-style: italic; padding: 4px 0;">${
+            stage === 1
+              ? "Choose your Oshi first to unlock the Main Deck (Stage 1)."
+              : "Main deck is empty — add 50 cards (Stage 2)."
+          }</div>`;
         document.getElementById("count-main").innerText = mainCount;
 
         // 3. Cheer Deck Zone
-        const cheerContainer = document.getElementById("deck-zone-cheer");
+        const cheerContainer = document.getElementById("deck-cheer-list");
         cheerContainer.innerHTML = "";
         let cheerCount = 0;
         let cheerHtml = "";
@@ -1113,8 +1424,55 @@ import {
         }
         cheerContainer.innerHTML =
           cheerHtml ||
-          `<div style="color: var(--text-dim); font-size: 13px; font-style: italic; padding: 4px 0;">Cheer deck is empty.</div>`;
+          `<div style="color: var(--text-dim); font-size: 13px; font-style: italic; padding: 4px 0;">${
+            stage < 3
+              ? "Locked — finish your 50-card Main Deck to unlock Cheer cards (Stage 2)."
+              : "Main Deck complete — add up to 20 Cheer cards (Stage 3)."
+          }</div>`;
         document.getElementById("count-cheer").innerText = cheerCount;
+
+        // 4. Oshi counter + badge + progress bars
+        const oshiCount = currentDeck.oshi ? 1 : 0;
+        const countOshiEl = document.getElementById("count-oshi");
+        const oshiBadgeEl = document.getElementById("oshiBadge");
+        if (countOshiEl) countOshiEl.innerText = oshiCount;
+        if (oshiBadgeEl) oshiBadgeEl.innerText = `${oshiCount}/1`;
+        const barOshi = document.getElementById("barOshi");
+        const barMain = document.getElementById("barMain");
+        const barCheer = document.getElementById("barCheer");
+        if (barOshi) barOshi.style.width = `${Math.min(100, oshiCount * 100)}%`;
+        if (barMain) barMain.style.width = `${Math.min(100, (mainCount / 50) * 100)}%`;
+        if (barCheer) barCheer.style.width = `${Math.min(100, (cheerCount / 20) * 100)}%`;
+
+        // 5. Live breakdown footer
+        let debutCount = 0, firstCount = 0, secondCount = 0, supportCount = 0;
+        for (let cardId in currentDeck.main) {
+          const qty = currentDeck.main[cardId];
+          const card = window.masterCardPool.find((c) => c.card_id === cardId);
+          if (!card) continue;
+          const bloom = (card.bloom_level || "").toLowerCase();
+          if (bloom === "debut") debutCount += qty;
+          else if (bloom === "1st") firstCount += qty;
+          else if (bloom === "2nd") secondCount += qty;
+          if (card.card_type === "Support") supportCount += qty;
+        }
+        const setStat = (id, value) => {
+          const el = document.getElementById(id);
+          if (el) el.innerText = value;
+        };
+        setStat("statDebut", debutCount);
+        setStat("stat1st", firstCount);
+        setStat("stat2nd", secondCount);
+        setStat("statSupport", supportCount);
+
+        // 6. 3-stage stepper (active / done states)
+        document.querySelectorAll("#deck-stages .stage-pill").forEach((pill) => {
+          const n = Number(pill.dataset.stage);
+          pill.classList.toggle("active", n === stage);
+          pill.classList.toggle("done", n < stage);
+        });
+
+        updateBookmarkButtons();
       }
 
       function createDeckRowHtml(card, qty, zone) {
@@ -1125,50 +1483,41 @@ import {
         const isOshi = zone === "oshi";
 
         const level = card.bloom_level
-          ? `<span style="color: var(--brand-main);">[${card.bloom_level}]</span> `
+          ? `<span class="text-cyanBrand dark:text-cyanGlow">[${card.bloom_level}]</span> `
           : "";
         const typeColor =
           zone === "cheer"
-            ? "var(--holo-rose)"
+            ? "text-rose-500 dark:text-rose-400"
             : zone === "oshi"
-              ? "var(--holo-gold)"
-              : "var(--text-mid)";
+              ? "text-amber-600 dark:text-amber-400"
+              : "text-slate-500 dark:text-slate-400";
 
         // The +/- buttons are disabled for the Oshi since you can only have 1
         const controls = isOshi
-          ? `<button onclick="removeCardFromDeck('${card.card_id}', '${zone}')" style="background: transparent; border: none; color: var(--danger); cursor: pointer; padding: 2px 6px; font-weight: 800;"><i class="ti ti-trash"></i></button>`
-          : `<button onclick="removeCardFromDeck('${card.card_id}', '${zone}')" style="background: transparent; border: none; color: var(--text-bright); cursor: pointer; padding: 2px 8px; font-weight: 800; font-size: 16px;">-</button>
-             <span style="font-size: 13px; font-weight: 800; color: var(--brand-main); min-width: 14px; text-align: center;">${qty}</span>
-             <button onclick="addCardToDeck('${card.card_id}')" style="background: transparent; border: none; color: var(--text-bright); cursor: pointer; padding: 2px 8px; font-weight: 800; font-size: 14px;">+</button>`;
+          ? `<button type="button" onclick="removeCardFromDeck('${card.card_id}', '${zone}')" title="Remove Oshi" class="p-1.5 rounded-lg text-rose-500 hover:bg-rose-50 dark:hover:bg-rose-950/40 transition-colors"><i class="ti ti-trash"></i></button>`
+          : `<button type="button" onclick="removeCardFromDeck('${card.card_id}', '${zone}')" title="Remove one" class="w-7 h-7 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700 font-semibold text-sm leading-none transition-colors">-</button>
+             <span class="text-[11px] font-semibold text-cyanBrand dark:text-cyanGlow min-w-[16px] text-center">${qty}</span>
+             <button type="button" onclick="addCardToDeck('${card.card_id}')" title="Add one" class="w-7 h-7 rounded-lg text-slate-600 dark:text-slate-300 hover:bg-white dark:hover:bg-slate-700 font-semibold text-sm leading-none transition-colors">+</button>`;
 
         return `
-      <div style="display: flex; align-items: center; justify-content: space-between; background: rgba(0,0,0,0.2); border: 1px solid var(--border-dim); border-radius: 6px; padding: 4px 8px; gap: 10px;">
-          
-          <!-- ≡ƒæë UPGRADED: Taller thumbnail to look more like a card -->
-          <div style="width: 32px; height: 44px; flex-shrink: 0; border-radius: 4px; overflow: hidden; border: 1px solid var(--border-dim);">
-              <img src="${imagePath}" style="width: 100%; height: 100%; object-fit: cover; object-position: top;" onerror="this.onerror=null; this.src='${fallbackImage}'"/>
+      <div class="flex items-center justify-between gap-2.5 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/80 dark:bg-[#0a0f1a]/60 p-2 theme-transition">
+          <div class="w-9 h-12 shrink-0 rounded-md overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800">
+              <img src="${imagePath}" alt="${card.card_name}" class="w-full h-full object-cover object-top" onerror="this.onerror=null; this.src='${fallbackImage}'"/>
           </div>
-          
-
-          <div style="flex: 1; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: 2px;">
-              <div style="white-space: nowrap; text-overflow: ellipsis; overflow: hidden; font-size: 13px; font-weight: 800; color: var(--text-bright);">
-                  ${level}${card.card_name}
-              </div>
-              <div style="font-size: 10px; color: var(--text-dim); font-weight: 700; letter-spacing: 0.05em; display: flex; align-items: center; gap: 4px;">
-                  <span style="color: var(--text-mid);">${card.card_id}</span>
-                  <span style="font-size: 8px;">•</span>
-                  <span style="color: ${typeColor};">${card.card_type.toUpperCase()}</span>
+          <div class="flex-1 min-w-0">
+              <div class="truncate text-xs font-semibold text-slate-900 dark:text-white">${level}${card.card_name}</div>
+              <div class="mt-0.5 flex items-center gap-1.5 text-[10px] font-medium tracking-wide">
+                  <span class="text-slate-400 dark:text-slate-500">${card.card_id}</span>
+                  <span class="text-slate-300 dark:text-slate-600">•</span>
+                  <span class="${typeColor}">${card.card_type.toUpperCase()}</span>
               </div>
           </div>
-          
-          <div style="display: flex; align-items: center; gap: 4px; background: var(--navy-4); border-radius: 4px; padding: 2px;">
+          <div class="flex items-center gap-0.5 shrink-0 rounded-lg bg-slate-100 dark:bg-slate-800/90 p-0.5">
               ${controls}
           </div>
       </div>
       `;
       }
-      initializeDatabase();
-      renderDecklist();
       // ΓöÇΓöÇ DECK BUILDER EXPORT & SAVE LOGIC ΓöÇΓöÇ
       window.saveCustomDeck = function () {
         const deckName =
@@ -1178,7 +1527,19 @@ import {
           deck: currentDeck,
         };
         localStorage.setItem("hocg_deckbuilder_save", JSON.stringify(deckData));
-        alert("Deck saved successfully!");
+        showToast("Deck saved successfully!");
+      };
+
+      window.clearCustomDeck = function () {
+        if (!confirm("Clear the entire deck? This cannot be undone.")) return;
+        currentDeck = { oshi: null, main: {}, cheer: {} };
+        window.currentDeck = currentDeck;
+        const nameInput = document.getElementById("deck-name");
+        if (nameInput) nameInput.value = "";
+        localStorage.removeItem("hocg_deckbuilder_save");
+        renderDecklist();
+        focusStageFilter(1);
+        showToast("Deck cleared — pick your Oshi to begin");
       };
 
       // ≡ƒæë NEW: Converts the deck into a Base64 encoded string
@@ -1236,8 +1597,10 @@ import {
           }
 
           currentDeck = newDeck;
+          window.currentDeck = newDeck;
           renderDecklist();
-          alert("Deck imported successfully!");
+          focusStageFilter(getDeckStage());
+          showToast("Deck imported successfully!");
         } catch (e) {
           alert("Invalid deck code! Please check the code and try again.");
         }
@@ -1385,12 +1748,18 @@ import {
           try {
             const parsed = JSON.parse(savedData);
             document.getElementById("deck-name").value = parsed.name || "";
-            currentDeck = parsed.deck;
+            const d = parsed.deck || {};
+            window.currentDeck = {
+              oshi: d.oshi || null,
+              main: d.main || {},
+              cheer: d.cheer || {},
+            };
           } catch (e) {
             console.error("Failed to load saved deck");
           }
         }
       };
+      initializeDatabase();
       // Closes the Games dropdown if the user clicks anywhere else on the screen
       window.addEventListener("click", function (e) {
         if (!e.target.closest(".dropdown")) {
@@ -1409,21 +1778,29 @@ import {
         );
 
         if (mainCount < 7) {
-          return alert(
+          return showToast(
             "You need at least 7 cards in your Main Deck to test a starting hand!",
           );
         }
 
-        document.getElementById("test-hand-modal").classList.add("open");
-        document.getElementById("test-hand-overlay").classList.add("open");
+        const modal = document.getElementById("test-hand-modal");
+        if (!modal) return;
+        modal.classList.remove("hidden");
+        modal.classList.add("flex");
 
         // Automatically draw the first hand when opened
         drawTestHand();
       };
 
       window.closeTestHand = function () {
-        document.getElementById("test-hand-modal").classList.remove("open");
-        document.getElementById("test-hand-overlay").classList.remove("open");
+        const modal = document.getElementById("test-hand-modal");
+        if (!modal) return;
+        modal.classList.add("hidden");
+        modal.classList.remove("flex");
+      };
+
+      window.redrawTestHand = function () {
+        window.drawTestHand();
       };
 
       window.drawTestHand = function () {
@@ -1459,7 +1836,7 @@ import {
 
             // Notice we DO NOT include the 'fade-in' class here anymore!
             htmlBuilder += `
-                  <div class="card-item ${premiumClass}" style="width: 200px; min-height: 280px;">
+                  <div class="card-item ${premiumClass}">
                       <div class="card-face ${typeClass} grid-element">
                           <img src="${imagePath}" loading="lazy" decoding="async" onerror="this.onerror=null; this.style.display='none'" />
                           <i class="${iconClass}"></i>

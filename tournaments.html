@@ -1,916 +1,2590 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>HoloDeck - Tournaments</title>
-    <link rel="preload" as="font" type="font/woff2" href="fonts/nunito/nunito-latin-normal.woff2" crossorigin />
-    <link rel="stylesheet" href="css/icons.css?v=1.11.1" />
-    <link rel="icon" type="image/x-icon" href="favicon.ico?v=1.11.1" />
-    <link rel="icon" type="image/png" sizes="32x32" href="images/holodeck-icon-32.png" />
-    <link rel="icon" type="image/svg+xml" href="images/Holodeck-logo.svg.svg" />
-    <link rel="apple-touch-icon" sizes="180x180" href="images/holodeck-icon-180.png" />
-    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
-    <link rel="stylesheet" href="css/theme.css?v=1.11.1" />
-    <link rel="stylesheet" href="css/component.css?v=1.11.1" />
-    <link rel="stylesheet" href="css/tournaments.css?v=1.11.1" />
-    <link rel="stylesheet" href="css/polish.css?v=1.11.1" />
-    <script src="js/polish.js?v=1.11.1" defer></script>
-    <script type="module" src="js/tournaments.js?v=1.11.1"></script>
-  </head>
-  <body>
-    <div id="navbar-placeholder"></div>
-    
-    <!-- Mobile Filter Toggle (hidden on desktop) -->
-    <button class="filter-toggle-chip hide-on-desktop" onclick="toggleMobileFilters()" id="mobile-filter-toggle" style="
-      position: fixed;
-      top: 80px;
-      right: 16px;
-      z-index: 100;
-      background: var(--navy-3);
-      border: 1px solid var(--border-dim);
-      border-radius: 20px;
-      padding: 10px 16px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HoloDeck - Tournaments</title>
+  <script>
+    // Apply the stored theme before first paint so light mode never flashes dark.
+    try {
+      const theme = localStorage.getItem('theme') || localStorage.getItem('holodeck-theme');
+      if (theme === 'light') document.documentElement.removeAttribute('data-theme');
+      else if (theme === 'dark') document.documentElement.setAttribute('data-theme', 'dark');
+    } catch (e) {}
+  </script>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="css/icons.css?v=1.11.1" />
+  <link rel="stylesheet" href="css/theme.css?v=1.11.1" />
+  <link rel="stylesheet" href="css/component.css?v=1.11.1" />
+  <link rel="stylesheet" href="css/polish.css?v=1.11.1" />
+  <script src="js/version.js?v=1.11.1"></script>
+  <script>
+    // Warm the shared navbar request during head parse. The navbar brand text is
+    // the LCP element, so its fetch must not wait for main.js at the end of <body>.
+    // main.js reuses this promise (js/main.js, "navbar prefetch").
+    window.__navbarPrefetch = fetch(
+      "navbar.html?v=" + encodeURIComponent(typeof CURRENT_VERSION !== "undefined" ? CURRENT_VERSION : "dev")
+    );
+  </script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+  <script src="https://unpkg.com/lucide@0.460.0/dist/umd/lucide.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.3/dist/confetti.browser.min.js"></script>
+  <script defer src="js/main.js"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --brand: var(--brand-main, #0097b2);
+      --brand-glow: rgba(0, 151, 178, 0.18);
+      --border-strong: rgba(15, 23, 42, 0.2);
+      --glass: rgba(255, 255, 255, 0.78);
+      --foil-opacity: 0.22;
+      --deck-accent: var(--brand-main, #0097b2);
+      --pink: var(--brand-pink, #0f766e);
+      --gold: #92400e;
+      --gold-soft: rgba(146, 64, 14, 0.10);
+      --gold-border: rgba(146, 64, 14, 0.28);
+      --text-dim: #5f6f82;
+      --text-subtle: #64748b;
+      --accent-soft: rgba(0, 151, 178, 0.12);
+      --sec-oshi-ink: #854d0e;
+      --sec-main-ink: #475569;
+      --sec-cheer-ink: #be123c;
+    }
+
+    html[data-theme="dark"] {
+      --brand-glow: rgba(0, 229, 255, 0.18);
+      --border-strong: rgba(0, 229, 255, 0.28);
+      --glass: rgba(19, 29, 42, 0.78);
+      --foil-opacity: 0.34;
+      --deck-accent: var(--brand-main, #4fd1e5);
+      --gold: #fbbf24;
+      --gold-soft: rgba(251, 191, 36, 0.14);
+      --gold-border: rgba(251, 191, 36, 0.30);
+      --text-dim: #9aa9bd;
+      --text-subtle: #a8b6c8;
+      --accent-soft: rgba(0, 229, 255, 0.12);
+      --sec-oshi-ink: #facc15;
+      --sec-main-ink: #e2e8f0;
+      --sec-cheer-ink: #fb7185;
+    }
+
+    html:not([data-theme="dark"]) {
+      --brand: #0e7490;
+      --brand-main: #0e7490;
+      --brand-hover: #0891b2;
+    }
+
+    [data-deck="blue"] { --deck-accent: #00e5ff; --deck-ink: #0e6f8a; }
+    [data-deck="red"] { --deck-accent: #ff4d6d; --deck-ink: #b91c1c; }
+    [data-deck="green"] { --deck-accent: #22c55e; --deck-ink: #047857; }
+    [data-deck="yellow"] { --deck-accent: #facc15; --deck-ink: #854d0e; }
+    [data-deck="purple"] { --deck-accent: #c084fc; --deck-ink: #7e22ce; }
+    [data-deck="white"] { --deck-accent: #e2e8f0; --deck-ink: #475569; }
+    html[data-theme="dark"] [data-deck] { --deck-ink: var(--deck-accent); }
+
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: 'Inter', 'Nunito', system-ui, -apple-system, sans-serif;
+      overflow-x: hidden;
+    }
+
+    .font-display { font-family: 'Nunito', 'Inter', system-ui, sans-serif; }
+
+    /* Ambient Hero Grid */
+    .hero-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(0, 229, 255, 0.06) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 229, 255, 0.06) 1px, transparent 1px);
+      background-size: 46px 46px;
+      mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 30%, transparent 100%);
+      -webkit-mask-image: radial-gradient(ellipse 80% 70% at 50% 45%, #000 30%, transparent 100%);
+    }
+    html:not([data-theme="dark"]) .hero-grid-bg {
+      background-image:
+        linear-gradient(to right, rgba(0, 151, 178, 0.09) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(0, 151, 178, 0.09) 1px, transparent 1px);
+    }
+
+    /* Holographic 3D Tilt Card */
+    .holo-card {
+      position: relative;
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out, box-shadow 0.3s ease, border-color 0.3s ease;
+      background: var(--surface-1);
+      border: 1px solid var(--border);
+      box-shadow: var(--card-shadow);
+      overflow: hidden;
+      will-change: transform;
+    }
+    .holo-card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      background: radial-gradient(
+        circle at var(--mx, 50%) var(--my, 50%),
+        rgba(255, 255, 255, 0.28) 0%,
+        rgba(0, 229, 255, 0.22) 22%,
+        rgba(79, 209, 229, 0.10) 44%,
+        rgba(250, 204, 21, 0.14) 62%,
+        transparent 78%
+      );
+      mix-blend-mode: screen;
+      transition: opacity 0.28s ease;
+      z-index: 2;
+    }
+    html:not([data-theme="dark"]) .holo-card::before {
+      mix-blend-mode: multiply;
+      opacity: 0;
+      background: radial-gradient(
+        circle at var(--mx, 50%) var(--my, 50%),
+        rgba(0, 151, 178, 0.14) 0%,
+        rgba(216, 27, 96, 0.10) 35%,
+        transparent 70%
+      );
+    }
+    .holo-card:hover::before { opacity: 1; }
+    .holo-card:hover {
+      border-color: var(--brand);
+      box-shadow: 0 20px 50px var(--brand-glow), 0 4px 16px rgba(0,0,0,0.18);
+    }
+
+    /* Sweeping foil glint on hero spotlight */
+    @keyframes foilSweep {
+      0% { transform: translateX(-140%) skewX(-22deg); }
+      45%, 100% { transform: translateX(240%) skewX(-22deg); }
+    }
+    .foil-sweep::after {
+      content: '';
+      position: absolute;
+      top: 0; left: 0;
+      width: 45%;
+      height: 100%;
+      background: linear-gradient(
+        90deg,
+        transparent,
+        rgba(255, 255, 255, 0.14),
+        rgba(0, 229, 255, 0.22),
+        rgba(79, 209, 229, 0.10),
+        transparent
+      );
+      animation: foilSweep 5.5s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 3;
+    }
+
+    /* Pulsing Live Badge */
+    @keyframes pulseRing {
+      0% { transform: scale(0.95); opacity: 0.9; }
+      70% { transform: scale(1.9); opacity: 0; }
+      100% { transform: scale(1.9); opacity: 0; }
+    }
+    .live-dot::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      border-radius: 9999px;
+      background: var(--brand);
+      animation: pulseRing 2s cubic-bezier(0.215, 0.61, 0.355, 1) infinite;
+    }
+
+    /* Scroll reveal */
+    .reveal {
+      opacity: 0;
+      transform: translateY(22px) scale(0.985);
+      transition: opacity 0.55s cubic-bezier(0.16, 1, 0.3, 1), transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* Floating prism orbs */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-14px) rotate(6deg); }
+    }
+    .float-slow { animation: floatSlow 7s ease-in-out infinite; }
+    .float-delay { animation: floatSlow 9s ease-in-out 1.5s infinite; }
+
+    /* Modal animation */
+    @keyframes modalIn {
+      from { opacity: 0; transform: translateY(20px) scale(0.96); }
+      to { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .modal-panel { animation: modalIn 0.28s cubic-bezier(0.16, 1, 0.3, 1); }
+
+    /* Headline accent */
+    .grad-text {
+      color: var(--brand);
+    }
+
+    /* Animated trophy bar */
+    .trophy-bar-fill {
+      width: 0%;
+      transition: width 1s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    /* Timeline line */
+    .timeline-line {
+      background: linear-gradient(to bottom, var(--brand), rgba(79,209,229,0.15), transparent);
+    }
+
+    /* Scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb {
+      background: var(--surface-3);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover { background: var(--brand); }
+
+    /* Focus rings */
+    .input-field {
+      background: var(--surface-2);
+      border: 1px solid var(--border);
       color: var(--text-bright);
-      font-family: nunito, sans-serif;
-      font-size: 13px;
-      font-weight: 700;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .input-field:focus {
+      outline: none;
+      border-color: var(--brand);
+      box-shadow: 0 0 0 3px var(--brand-glow);
+    }
+    html[data-theme="dark"] { color-scheme: dark; }
+    html:not([data-theme="dark"]) { color-scheme: light; }
+    input[type="date"].input-field {
+      min-height: 42px;
+    }
+    input[type="date"]::-webkit-calendar-picker-indicator {
       cursor: pointer;
-      box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-    ">
-      <i class="ti ti-filter"></i>
-      <span>Filters</span>
-      <i class="ti ti-chevron-down" id="filter-chevron" style="transition: transform 0.2s;"></i>
-    </button>
+      opacity: 0.9;
+    }
+    html[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator {
+      filter: invert(1);
+    }
 
-    <div class="body-wrapper">
-      <main class="main-panel">
-        <!-- LEFT SIDEBAR: Search & Scrollable List -->
-        <div
-          class="panel-col sidebar-panel"
-          id="sidebar-panel"
-          style="
-            background: var(--navy-2);
-            border-radius: 8px;
-            border: 1px solid var(--border-dim);
-            display: flex;
-            flex-direction: column;
-          "
-        >
-          <!-- Multi-field Filters Container -->
-          <div
-            style="
-              padding: 16px;
-              border-bottom: 1px solid var(--border-dim);
-              display: flex;
-              flex-direction: column;
-              gap: 12px;
-            "
-          >
-            <div
-              style="
-                display: flex;
-                justify-content: space-between;
-                align-items: center;
-              "
-            >
-              <span
-                style="
-                  color: var(--text-mid);
-                  font-size: 14px;
-                  font-weight: 700;
-                  text-transform: uppercase;
-                  letter-spacing: 0.05em;
-                "
-                >Match Filters</span
-              >
-              <button
-                class="btn-action"
-                onclick="window.openAddModal()"
-                style="
-                  background: var(--brand-main);
-                  color: var(--navy);
-                  padding: 6px 12px;
-                  font-size: 16px; min-height: 48px;
-                "
-                title="Add Tournament"
-              >
-                <i class="ti ti-plus"></i> Add Event
-              </button>
+    /* Contrast fixes for badges/pills on light surfaces */
+    html:not([data-theme="dark"]) .text-amber-400 { color: #b45309 !important; }
+    html:not([data-theme="dark"]) .text-slate-300 { color: #475569 !important; }
+    html:not([data-theme="dark"]) .text-slate-400 { color: #475569 !important; }
+    html:not([data-theme="dark"]) .text-orange-300 { color: #c2410c !important; }
+    html:not([data-theme="dark"]) .text-orange-400 { color: #c2410c !important; }
+    html:not([data-theme="dark"]) .text-rose-400 { color: #be123c !important; }
+    html:not([data-theme="dark"]) .border-amber-400\/30 { border-color: rgba(180, 83, 9, 0.28) !important; }
+    html:not([data-theme="dark"]) .bg-amber-400\/15 { background-color: rgba(245, 158, 11, 0.14) !important; }
+    html:not([data-theme="dark"]) .bg-amber-400\/20 { background-color: rgba(245, 158, 11, 0.14) !important; }
+    html:not([data-theme="dark"]) .bg-slate-400\/20 { background-color: rgba(100, 116, 139, 0.14) !important; }
+    html:not([data-theme="dark"]) .bg-orange-400\/20 { background-color: rgba(234, 88, 12, 0.12) !important; }
+
+    /* Toast */
+    @keyframes toastIn {
+      from { opacity: 0; transform: translateY(16px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .toast-item { animation: toastIn 0.25s ease-out; }
+
+    /* Dynamic Oshi Background Layer (cards + modal) */
+    .oshi-card-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+      border-radius: inherit;
+      background:
+        radial-gradient(circle at 88% 14%, var(--card-accent-soft, rgba(0, 229, 255, 0.22)) 0%, transparent 56%),
+        radial-gradient(circle at 12% 96%, var(--card-accent-alt, rgba(129, 140, 248, 0.16)) 0%, transparent 55%),
+        linear-gradient(135deg, var(--surface-1) 18%, color-mix(in srgb, var(--card-accent, #00e5ff) 8%, var(--surface-1)) 100%);
+      transition: background 0.35s ease;
+    }
+    .oshi-card-bg::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        linear-gradient(90deg, rgba(11,17,26,0.10) 0%, rgba(11,17,26,0.40) 45%, rgba(11,17,26,0.72) 100%),
+        linear-gradient(180deg, rgba(11,17,26,0.04) 0%, rgba(11,17,26,0.38) 100%);
+      pointer-events: none;
+    }
+    html:not([data-theme="dark"]) .oshi-card-bg::after {
+      background:
+        linear-gradient(90deg, rgba(255,255,255,0.08) 0%, rgba(255,255,255,0.42) 45%, rgba(255,255,255,0.78) 100%),
+        linear-gradient(180deg, rgba(255,255,255,0.02) 0%, rgba(255,255,255,0.30) 100%);
+    }
+    .oshi-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+      opacity: 0.36;
+      filter: saturate(0.90) contrast(1.04);
+      mask-image: linear-gradient(125deg, transparent 4%, rgba(0,0,0,0.95) 100%);
+      -webkit-mask-image: linear-gradient(125deg, transparent 4%, rgba(0,0,0,0.95) 100%);
+      transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.35s ease;
+    }
+    .holo-card:hover .oshi-bg-img {
+      opacity: 0.46;
+      transform: scale(1.05);
+    }
+    /* Tame warm card tints (red/yellow) to ~60-70% intensity; keep cool tints */
+    .holo-card[data-deck="red"] .oshi-bg-img,
+    .holo-card[data-deck="yellow"] .oshi-bg-img {
+      opacity: 0.24;
+      filter: saturate(0.60) contrast(1.02);
+    }
+    .holo-card[data-deck="red"]:hover .oshi-bg-img,
+    .holo-card[data-deck="yellow"]:hover .oshi-bg-img {
+      opacity: 0.32;
+    }
+    .holo-card[data-deck="red"] .oshi-card-bg::after,
+    .holo-card[data-deck="yellow"] .oshi-card-bg::after {
+      background:
+        linear-gradient(90deg, rgba(11,17,26,0.14) 0%, rgba(11,17,26,0.48) 45%, rgba(11,17,26,0.78) 100%),
+        linear-gradient(180deg, rgba(11,17,26,0.08) 0%, rgba(11,17,26,0.46) 100%);
+    }
+    html:not([data-theme="dark"]) .holo-card[data-deck="red"] .oshi-card-bg::after,
+    html:not([data-theme="dark"]) .holo-card[data-deck="yellow"] .oshi-card-bg::after {
+      background:
+        linear-gradient(90deg, rgba(255,255,255,0.12) 0%, rgba(255,255,255,0.50) 45%, rgba(255,255,255,0.84) 100%),
+        linear-gradient(180deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.38) 100%);
+    }
+
+    /* Weekly Report Modal Dynamic Oshi Banner */
+    .oshi-modal-banner {
+      position: relative;
+      overflow: hidden;
+      border-radius: 1.25rem;
+      border: 1px solid var(--deck-accent-border, rgba(0,229,255,0.35));
+      background:
+        radial-gradient(circle at 86% 18%, var(--deck-accent-soft, rgba(0,229,255,0.24)) 0%, transparent 56%),
+        radial-gradient(circle at 8% 92%, var(--deck-accent-alt, rgba(129,140,248,0.16)) 0%, transparent 55%),
+        linear-gradient(135deg, var(--surface-2) 0%, color-mix(in srgb, var(--deck-accent, #00e5ff) 10%, var(--surface-2)) 100%);
+      transition: background 0.4s ease, border-color 0.4s ease;
+    }
+    .oshi-modal-banner .oshi-banner-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 20%;
+      opacity: 0.4;
+      mask-image: linear-gradient(95deg, transparent 8%, rgba(0,0,0,0.95) 85%);
+      -webkit-mask-image: linear-gradient(95deg, transparent 8%, rgba(0,0,0,0.95) 85%);
+      pointer-events: none;
+    }
+
+    /* Surface helpers */
+    .bg-s1 { background: var(--surface-1); }
+    .bg-s2 { background: var(--surface-2); }
+    .bg-s3 { background: var(--surface-3); }
+    .text-mid { color: var(--text-mid); }
+    .text-dim { color: var(--text-dim); }
+    .border-soft { border-color: var(--border); }
+    .brand-text { color: var(--brand); }
+    .pink-text { color: var(--pink); }
+    .brand-bg { background: var(--brand); color: #020617; }
+    html:not([data-theme="dark"]) .brand-bg { color: #ffffff !important; }
+    .pink-bg { background: var(--pink); }
+    .hero-feature-glow { background: radial-gradient(circle, rgba(0,229,255,0.16) 0%, rgba(0,229,255,0.06) 35%, transparent 72%); }
+    html:not([data-theme="dark"]) .hero-feature-glow { background: radial-gradient(circle, rgba(14,116,144,0.10) 0%, rgba(14,116,144,0.04) 35%, transparent 72%); }
+
+    /* Keep card secondary text readable (override global deck-tinted --text-mid from component.css) */
+    .holo-card[data-deck] { --text-mid: #465a6f; }
+    html[data-theme="dark"] .holo-card[data-deck] { --text-mid: #a8b7c9; }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+
+  <!-- Topbar and Navbar placeholder -->
+  <div id="navbar-placeholder"></div>
+
+  <main id="top">
+    <!-- Hero Arena / Spotlight -->
+    <section id="spotlight" class="relative overflow-hidden border-b border-soft">
+      <canvas id="particle-canvas" class="absolute inset-0 w-full h-full pointer-events-none opacity-80"></canvas>
+      <div class="hero-grid-bg absolute inset-0 pointer-events-none"></div>
+
+      <!-- Ambient Orbs -->
+      <div class="float-slow absolute -top-20 -left-20 w-72 h-72 rounded-full blur-3xl opacity-15 pointer-events-none" style="background: var(--brand);"></div>
+      <div class="float-delay absolute -bottom-24 right-0 w-80 h-80 rounded-full blur-3xl opacity-10 pointer-events-none" style="background: var(--brand);"></div>
+
+      <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 py-12 sm:py-16 lg:py-20">
+        <div class="grid lg:grid-cols-12 gap-8 lg:gap-12 items-center">
+          <!-- Left Copy -->
+          <div class="lg:col-span-7 space-y-6">
+            <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-s1 border border-soft backdrop-blur text-xs font-bold tracking-wider uppercase">
+              <span class="relative w-2.5 h-2.5 rounded-full brand-bg live-dot"></span>
+              <span>Arcanum Bintaro · Weekly Archive</span>
             </div>
 
-            <!-- Filter Inputs Grid -->
-            <div style="display: flex; flex-wrap: wrap; gap: 8px">
-              <input
-                type="text"
-                id="filter-event"
-                onkeyup="window.filterTournaments()"
-                placeholder="Event Name..."
-                style="
-                  padding: 12px 16px;
-                  background: var(--navy-2);
-                  color: var(--text-bright);
-                  border: 1px solid var(--border-dim);
-                  border-radius: 6px;
-                  outline: none;
-                  font-family: &quot;nunito&quot;, sans-serif;
-                  font-size: 16px; min-height: 48px;
-                  width: 30%;
-                "
-              />
+            <h1 class="font-display font-black text-4xl sm:text-5xl lg:text-6xl leading-[1.06] tracking-tight">
+              Every Top Table.<br />
+              <span class="grad-text">Saved in One Place.</span>
+            </h1>
 
-              <input
-                type="text"
-                id="filter-location"
-                onkeyup="window.filterTournaments()"
-                placeholder="Location..."
-                style="
-                  padding: 12px 16px;
-                  background: var(--navy-2);
-                  color: var(--text-bright);
-                  border: 1px solid var(--border-dim);
-                  border-radius: 6px;
-                  outline: none;
-                  font-family: &quot;nunito&quot;, sans-serif;
-                  font-size: 16px; min-height: 48px;
-                  width: 30%;
-                "
-              />
+            <p class="text-base sm:text-lg text-mid max-w-xl leading-relaxed">
+              Winning Oshis, meta breakdowns, and match VODs from the HoloDeck community circuit. Tilt a card for the foil effect, filter by champion, or scroll through the season timeline.
+            </p>
 
-              <input
-                type="text"
-                id="filter-winner"
-                onkeyup="window.filterTournaments()"
-                placeholder="Winner Name..."
-                style="
-                  padding: 12px 16px;
-                  background: var(--navy-2);
-                  color: var(--text-bright);
-                  border: 1px solid var(--border-dim);
-                  border-radius: 6px;
-                  outline: none;
-                  font-family: &quot;nunito&quot;, sans-serif;
-                  font-size: 16px; min-height: 48px;
-                  width: 30%;
-                "
-              />
-
-              <input
-                type="text"
-                id="filter-deck"
-                onkeyup="window.filterTournaments()"
-                placeholder="Deck / Oshi..."
-                style="
-                  padding: 12px 16px;
-                  background: var(--navy-2);
-                  color: var(--text-bright);
-                  border: 1px solid var(--border-dim);
-                  border-radius: 6px;
-                  outline: none;
-                  font-family: &quot;nunito&quot;, sans-serif;
-                  font-size: 16px; min-height: 48px;
-                  width: 30%;
-                "
-              />
-
-              <div style="grid-column: span 2; display: flex; gap: 8px">
-                <input
-                  type="date"
-                  id="filter-date"
-                  onchange="window.filterTournaments()"
-                  style="
-                    flex: 1;
-                    padding: 12px 16px;
-                    background: var(--navy-2);
-                    color: var(--text-bright);
-                    border: 1px solid var(--border-dim);
-                    border-radius: 6px;
-                    outline: none;
-                    font-family: &quot;nunito&quot;, sans-serif;
-                    font-size: 16px; min-height: 48px;
-                    width: 30%;
-                  "
-                />
+            <!-- Stat Chips -->
+            <div class="grid grid-cols-3 gap-3 max-w-md pt-1">
+              <div class="rounded-2xl bg-s1 backdrop-blur border border-soft p-3.5">
+                <div id="stat-events" class="font-display font-black text-2xl sm:text-3xl brand-text tabular-nums">0</div>
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-dim">Events</div>
               </div>
-              <!-- Clear Filters Button -->
-              <button
-                onclick="window.clearFilters()"
-                style="
-                  background: rgba(255, 82, 82, 0.1);
-                  border: 1px solid var(--danger);
-                  color: var(--danger);
-                  padding: 12px 16px; min-height: 48px;
-                  border-radius: 6px;
-                  cursor: pointer;
-                  transition: 0.2s;
-                  font-family: &quot;nunito&quot;, sans-serif;
-                  font-weight: 700;
-                  font-size: 16px; min-height: 48px;
-                "
-                onmouseover="this.style.background = 'rgba(255,82,82,0.2)'"
-                onmouseout="this.style.background = 'rgba(255,82,82,0.1)'"
-                title="Clear Filters"
-              >
-                <i class="ti ti-filter-off"></i>
+              <div class="rounded-2xl bg-s1 backdrop-blur border border-soft p-3.5">
+                <div id="stat-champs" class="font-display font-black text-2xl sm:text-3xl brand-text tabular-nums">0</div>
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-dim">Champions</div>
+              </div>
+              <div class="rounded-2xl bg-s1 backdrop-blur border border-soft p-3.5">
+                <div id="stat-oshis" class="font-display font-black text-2xl sm:text-3xl tabular-nums">0</div>
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-dim">Meta Oshis</div>
+              </div>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button type="button" id="inspect-featured-btn" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-sm text-slate-950 brand-bg hover:brightness-110 active:scale-95 transition shadow-lg">
+                <i data-lucide="sparkles" class="w-4 h-4"></i>
+                Inspect Latest Win
               </button>
+              <a id="watch-latest-vod" href="https://youtu.be/eynjk9bwvMc" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 px-5 py-3 rounded-xl font-bold text-sm bg-s1 border border-soft hover:border-[var(--brand)] active:scale-95 transition">
+                <i data-lucide="play-circle" class="w-4 h-4 brand-text"></i>
+                Watch Latest VOD
+              </a>
             </div>
           </div>
-          <div
-            id="tournament-list"
-            style="
-              flex: 1;
-              overflow-y: auto;
-              display: flex;
-              flex-direction: column;
-              -webkit-overflow-scrolling: touch;
-              padding-bottom: 24px;
-            "
-          >
-            <!-- Javascript will inject list items here -->
-          </div>
-        </div>
 
-        <!-- RIGHT PANEL: Tournament Details -->
-        <div
-          class="panel-col"
-          style="
-            background: var(--navy-2);
-            border-radius: 8px;
-            border: 1px solid var(--border-dim);
-            display: flex;
-            flex-direction: column;
-            overflow-y: auto;
-            -webkit-overflow-scrolling: touch;
-          "
-        >
-          <!-- Modern Esports-Style Hero Banner -->
-          <div
-            id="tournament-hero"
-            style="
-              background: linear-gradient(
-                135deg,
-                var(--navy-3) 0%,
-                var(--navy) 100%
-              );
-              padding: 24px;
-              border-bottom: 1px solid var(--border-mid);
-              position: relative;
-              overflow: hidden;
-              flex-shrink: 0;
-            "
-          >
-            <!-- Decorative Background Trophy -->
-            <div
-              style="
-                position: absolute;
-                right: -20px;
-                top: -10px;
-                opacity: 0.05;
-                transform: rotate(-15deg);
-                pointer-events: none;
-              "
-            >
-              <i
-                class="ti ti-trophy"
-                style="font-size: 160px; color: var(--brand-main)"
-              ></i>
-            </div>
-
-            <div
-              style="
-                position: relative;
-                z-index: 2;
-                display: flex;
-                flex-wrap: wrap;
-                gap: 16px;
-                justify-content: space-between;
-                align-items: flex-start;
-              "
-            >
-              <div style="flex: 1">
-                <div
-                  id="event-meta"
-                  style="
-                    display: flex;
-                    flex-wrap: wrap;
-                    gap: 8px;
-                    margin-bottom: 16px;
-                  "
-                >
-                  <!-- Javascript will inject modern meta chips here -->
+          <!-- Right Featured Holographic Champion Card -->
+          <div class="lg:col-span-5 flex justify-center relative">
+            <div class="hero-feature-glow absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[28rem] h-[28rem] rounded-full blur-3xl pointer-events-none"></div>
+            <div id="featured-holo-card" role="button" tabindex="0" aria-label="Inspect latest tournament details" class="holo-card foil-sweep w-full max-w-sm rounded-3xl p-6 cursor-pointer group" data-deck="blue" style="--card-accent: #00e5ff; --card-accent-soft: rgba(0,229,255,0.32); --card-accent-alt: rgba(129,140,248,0.22);">
+              <div class="oshi-card-bg" id="featured-oshi-bg"></div>
+              <div class="relative z-10 space-y-5">
+                <div class="flex items-center justify-between">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider" style="color: var(--gold); background: var(--gold-soft); border: 1px solid var(--gold-border);">
+                    <i data-lucide="crown" class="w-3.5 h-3.5"></i> Latest Champion
+                  </span>
+                  <span id="feat-date" class="text-xs font-semibold text-mid">2026-12-18</span>
                 </div>
 
-                <h2
-                  id="champ-name"
-                  style="
-                    color: var(--text-bright);
-                    font-size: 32px;
-                    font-weight: 800;
-                    margin: 0 0 12px 0;
-                    letter-spacing: -0.02em;
-                    display: flex;
-                    align-items: center;
-                    gap: 12px;
-                  "
-                >
-                  Loading...
-                </h2>
-              </div>
-              <div
-                style="
-                  display: inline-flex;
-                  align-items: center;
-                  background: rgba(0, 0, 0, 0.1);
-                  border: 1px solid var(--border-dim);
-                  padding: 6px 14px;
-                  border-radius: 20px;
-                  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.2);
-                "
-              >
-                <span
-                  style="
-                    color: var(--text-mid);
-                    font-size: 16px; min-height: 48px;
-                    font-weight: 700;
-                    text-transform: uppercase;
-                    letter-spacing: 0.05em;
-                    margin-right: 8px;
-                  "
-                  >Oshi / Deck</span
-                >
-                <span
-                  id="champ-deck-name"
-                  style="
-                    color: var(--brand-main);
-                    font-size: 15px;
-                    font-weight: 800;
-                  "
-                  >...</span
-                >
-              </div>
+                <div>
+                  <h2 id="feat-event" class="font-display font-black text-2xl leading-tight group-hover:brand-text transition">Weekly 3 Des + Arbin</h2>
+                  <p class="text-xs font-semibold text-mid mt-1 flex items-center gap-1.5">
+                    <i data-lucide="map-pin" class="w-3.5 h-3.5 brand-text"></i>
+                    <span id="feat-loc">Arcanum Bintaro</span>
+                    <span class="text-dim">·</span>
+                    <span id="feat-players">10 Players</span>
+                  </p>
+                </div>
 
-              <button
-                class="btn-action"
-                onclick="window.openUpdateModal()"
-                style="
-                  background: rgba(255, 255, 255, 0.05);
-                  color: var(--text-bright);
-                  border: 1px solid var(--border-dim);
-                  backdrop-filter: blur(2px);
-                  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
-                "
-              >
-                <i class="ti ti-edit"></i> Edit Match
-              </button>
+                <!-- Podium Mini Preview -->
+                <div class="rounded-2xl bg-s2 border border-soft p-4 space-y-3">
+                  <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-2.5">
+                      <span class="w-8 h-8 rounded-xl flex items-center justify-center font-black text-sm" style="color: var(--gold); background: var(--gold-soft); border: 1px solid var(--gold-border);">1st</span>
+                      <div>
+                        <div id="feat-winner" class="font-extrabold text-base leading-none">pmgks</div>
+                        <div class="text-[11px] text-mid mt-1">Oshi: <span id="feat-oshi" class="font-bold brand-text">Kanata</span></div>
+                      </div>
+                    </div>
+                    <button type="button" id="confetti-btn" title="Celebrate Champion" aria-label="Celebrate champion" class="p-2 rounded-lg bg-s3 hover:scale-110 active:scale-95 transition">
+                      <i data-lucide="party-popper" class="w-4 h-4" style="color: var(--gold);"></i>
+                    </button>
+                  </div>
+
+                  <div class="grid grid-cols-2 gap-2 pt-2 border-t border-soft text-xs">
+                    <div class="flex items-center gap-2">
+                      <span class="px-1.5 py-0.5 rounded bg-slate-400/20 text-slate-300 font-bold text-[10px]">2ND</span>
+                      <span id="feat-second" class="font-semibold truncate">Chiiaa</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                      <span class="px-1.5 py-0.5 rounded bg-orange-400/20 text-orange-400 font-bold text-[10px]">3RD</span>
+                      <span id="feat-third" class="font-semibold truncate">LightHalcyon</span>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Thumbnail VOD preview -->
+                <a id="feat-vod-link" href="https://youtu.be/eynjk9bwvMc" target="_blank" rel="noopener noreferrer" class="relative rounded-2xl overflow-hidden border border-soft aspect-video bg-s2 block">
+                  <img id="feat-vod-img" src="https://img.youtube.com/vi/eynjk9bwvMc/hqdefault.jpg" alt="Weekly 3 Des + Arbin VOD" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition duration-500" loading="lazy" />
+                  <div class="absolute inset-0 bg-gradient-to-t from-black/75 via-black/15 to-transparent flex items-end justify-between p-3">
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-rose-600 text-white text-[11px] font-bold">
+                      <i data-lucide="play" class="w-3 h-3 fill-current"></i> VOD Replay
+                    </span>
+                    <span class="text-[11px] font-bold text-white/90">View meta chart ?</span>
+                  </div>
+                </a>
+              </div>
             </div>
           </div>
-
-          <!-- Scrollable Deck & Details Area -->
-          <div id="winning-deck-container" style="padding: 24px">
-            <!-- Javascript will inject the grids here -->
-          </div>
-        </div>
-      </main>
-    </div>
-    <!-- ── ABOUT CREDITS MODAL ── -->
-    <div
-      id="about-overlay"
-      class="about-overlay"
-      onclick="if (event.target === this) closeAboutModal();"
-    >
-      <div id="about-modal" class="about-modal">
-        <div class="about-header">
-          <h3>About hOCG DB</h3>
-          <button class="btn-close-modal" onclick="closeAboutModal()">
-            <i class="ti ti-x"></i>
-          </button>
-        </div>
-        <div class="about-content">
-          <div
-            style="
-              display: flex;
-              justify-content: space-between;
-              align-items: center;
-              margin-bottom: 16px;
-            "
-          >
-            <p style="margin: 0"><strong>Developed by:</strong> Siuspras</p>
-            <span
-              class="app-version"
-              style="
-                background: var(--navy-4);
-                color: var(--brand-main);
-                padding: 4px 8px;
-                border-radius: 6px;
-                font-size: 12px;
-                font-weight: 800;
-                border: 1px solid var(--border-mid);
-                letter-spacing: 0.05em;
-              "
-            ></span>
-          </div>
-
-          <p style="margin-bottom: 16px; line-height: 1.8">
-            <strong>Contact & Feedback:</strong><br />
-            <i
-              class="ti ti-brand-discord"
-              style="color: #5865f2; font-size: 16px"
-            ></i>
-            Discord:
-            <span style="color: var(--text-bright); font-weight: 600"
-              >Siuspras</span
-            ><br />
-            <i
-              class="ti ti-mail"
-              style="color: var(--danger); font-size: 16px"
-            ></i>
-            Email:
-            <a
-              href="mailto:Holodecktcg@gmail.com"
-              style="
-                display: inline;
-                border: none;
-                margin: 0;
-                font-weight: 600;
-                color: var(--brand-main);
-              "
-              >Holodecktcg@gmail.com</a
-            >
-          </p>
-
-          <p>
-            <strong>Translations provided by:</strong> ogbajoj<br />
-            <a
-              href="https://docs.google.com/spreadsheets/d/1IdaueY-Jw8JXjYLOhA9hUd2w0VRBao9Z1URJwmCWJ64/edit?pli=1&gid=975361685#gid=975361685"
-              target="_blank"
-              ><i class="ti ti-external-link"></i> View Translation Sheet</a
-            >
-          </p>
-          <p>
-            <strong>Card Images sourced from:</strong>
-            hololive-official-cardgame<br />
-            <a href="https://hololive-official-cardgame.com/" target="_blank"
-              ><i class="ti ti-external-link"></i> Visit holocard
-              hololive-official-cardgame</a
-            >
-          </p>
-
-          <hr style="border-color: var(--border-dim); margin: 20px 0" />
-
-          <div
-            style="
-              display: flex;
-              align-items: center;
-              justify-content: space-between;
-              margin-top: 20px;
-              background: rgba(0, 0, 0, 0.2);
-              padding: 10px 14px;
-              border-radius: 8px;
-              border: 1px solid var(--border-dim);
-            "
-          >
-            <span
-              style="font-weight: 700; color: var(--text-mid); font-size: 14px"
-              >Total Visitors</span
-            >
-            <span
-              id="visitor-count"
-              style="
-                font-weight: 800;
-                color: var(--brand-main);
-                font-size: 16px;
-                background: var(--navy-4);
-                padding: 2px 8px;
-                border-radius: 4px;
-                border: 0.5px solid var(--border-mid);
-              "
-              >...</span
-            >
-          </div>
-
-          <hr style="border-color: var(--border-dim); margin: 20px 0" />
-          <p
-            style="
-              font-size: 12px;
-              color: var(--text-dim);
-              margin: 0;
-              line-height: 1.4;
-            "
-          >
-            This is an unofficial fan-made application. Not affiliated with or
-            endorsed by COVER Corp. or Hololive Production. All intellectual
-            property belongs to their respective owners.
-          </p>
         </div>
       </div>
-    </div>
+    </section>
 
-    <!-- ── ADMIN MODAL FOR ADDING TOURNAMENTS ── -->
-    <div id="admin-modal" class="about-overlay" onclick="if (event.target === this) window.closeOverlayModal(this.id)">
-      <div class="about-modal" style="max-width: 500px">
-        <div class="about-header">
-          <h3
-            style="
-              color: var(--brand-main);
-              font-size: 18px;
-              font-weight: 800;
-              margin: 0;
-            "
-          >
-            <i class="ti ti-database"></i> Add New Tournament
-          </h3>
-          <button
-            class="btn-close-modal"
-            onclick="
-              window.closeOverlayModal('admin-modal')
-            "
-          >
-            ✕
-          </button>
+    <!-- Main Archive Section -->
+    <section id="archive" class="max-w-7xl mx-auto px-4 sm:px-6 py-12 space-y-8">
+      <!-- Header & Controls -->
+      <div class="flex flex-col lg:flex-row lg:items-end justify-between gap-4">
+        <div>
+          <h2 class="font-display font-black text-3xl tracking-tight">Tournament Archive</h2>
+          <p class="text-sm text-mid mt-1">Showing <span id="result-count" class="font-bold brand-text">14</span> events. Open a card for podium results, the Oshi chart, and the replay.</p>
         </div>
-        <div class="about-content">
-          <div class="admin-form">
-            <div class="form-row">
-              <div class="form-field">
-                <label for="add-event-name">Event Name</label>
-                <input type="text" id="add-event-name" placeholder="Weekly #3 + place" />
-              </div>
-              <div class="form-field">
-                <label for="add-date">Date</label>
-                <input type="date" id="add-date" />
-              </div>
-            </div>
 
-            <div class="form-row">
-              <div class="form-field">
-                <label for="add-location">Location / Venue</label>
-                <input type="text" id="add-location" placeholder="Local Game Store" />
-              </div>
-              <div class="form-field">
-                <label for="add-players">Players</label>
-                <input type="number" id="add-players" placeholder="0" />
-              </div>
-            </div>
-
-            <div class="form-row">
-              <div class="form-field">
-                <label for="add-winner-name">Winner Name</label>
-                <input type="text" id="add-winner-name" placeholder="Winner" />
-              </div>
-              <div class="form-field">
-                <label for="add-deck-name">Oshi Name</label>
-                <input type="text" id="add-deck-name" placeholder="Oshi" />
-              </div>
-              <div class="form-field">
-                <label for="add-theme-color">Theme Color</label>
-                <select id="add-theme-color">
-                  <option value="blue">Blue</option>
-                  <option value="red">Red</option>
-                  <option value="green">Green</option>
-                  <option value="yellow">Yellow</option>
-                  <option value="purple">Purple</option>
-                  <option value="white">White</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-field">
-              <label for="add-meta-breakdown">Meta Breakdown</label>
-              <textarea id="add-meta-breakdown" placeholder="List decks, e.g. 'Moona' per line or 'Moona: 5'"></textarea>
-            </div>
-
-          <!-- DECK PHOTOS (4 UPLOADS) -->
-          <!-- WINNER DECK PHOTOS -->
-          <div class="form-section">
-            <span class="form-section-title">1st Winner Deck Image</span>
-            <input type="file" id="add-first-winner-deck" accept="image/*" />
-            <div id="add-first-winner-deck-preview" style="display: none"></div>
-          </div>
-
-          <div class="form-row">
-            <div class="form-field">
-              <label for="add-second-winner-name">2nd Winner Nick</label>
-              <input type="text" id="add-second-winner-name" placeholder="Optional" />
-            </div>
-            <div class="form-section" style="margin: 0;">
-              <span class="form-section-title">2nd Winner Deck Image</span>
-              <input type="file" id="add-second-winner-deck" accept="image/*" />
-              <div id="add-second-winner-deck-preview" style="display: none"></div>
-            </div>
-          </div>
-
-          <div class="form-row">
-            <div class="form-field">
-              <label for="add-third-winner-name">3rd Winner Nick</label>
-              <input type="text" id="add-third-winner-name" placeholder="Optional" />
-            </div>
-            <div class="form-section" style="margin: 0;">
-              <span class="form-section-title">3rd Winner Deck Image</span>
-              <input type="file" id="add-third-winner-deck" accept="image/*" />
-              <div id="add-third-winner-deck-preview" style="display: none"></div>
-            </div>
-          </div>
-
-          <div class="form-section">
-            <span class="form-section-title">Commemorate Photos (multiple)</span>
-            <input type="file" id="add-commemorate-photos" accept="image/*" multiple />
-            <div id="add-commemorate-photos-preview" style="display: flex; flex-wrap: wrap; gap: 8px"></div>
-          </div>
-
-          <div style="text-align: center; color: var(--text-dim); font-size: 12px; font-weight: 700;">— OR —</div>
-
-          <div class="form-field">
-            <label for="add-deck-code">Paste Base64 Deck Code</label>
-            <textarea id="add-deck-code" placeholder="Paste code here..." rows="3" style="font-family: monospace;"></textarea>
-          </div>
-
-          <button
-            id="save-tournament-btn"
-            class="btn-action"
-            onclick="window.generateTournament()"
-            style="
-              justify-content: center;
-              background: var(--brand-main);
-              color: var(--navy);
-              margin-top: 10px;
-            "
-          >
-            Save to Firebase Database
+        <div class="flex items-center gap-2 self-start">
+          <button type="button" id="open-add-btn" data-admin-only class="hidden items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-slate-950 brand-bg hover:brightness-110 active:scale-95 transition">
+            <i data-lucide="plus" class="w-3.5 h-3.5"></i> Add Event
           </button>
+          <!-- View Switcher -->
+          <div class="inline-flex items-center gap-1 p-1 rounded-xl bg-s1 border border-soft" role="group" aria-label="Archive view">
+            <button type="button" id="view-grid-btn" aria-pressed="true" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold brand-text bg-s2 transition">
+              <i data-lucide="layout-grid" class="w-3.5 h-3.5"></i> Gallery
+            </button>
+            <button type="button" id="view-timeline-btn" aria-pressed="false" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold text-mid hover:text-[var(--text-bright)] transition">
+              <i data-lucide="git-commit-vertical" class="w-3.5 h-3.5"></i> Timeline
+            </button>
+          </div>
         </div>
       </div>
-    </div>
-    </div>
-    <!-- UPDATE TOURNAMENT MODAL -->
-    <div id="update-modal" class="about-overlay" onclick="if (event.target === this) window.closeOverlayModal(this.id)">
-      <div class="about-modal" style="max-width: 500px">
-        <div class="about-header">
-          <h3
-            style="
-              color: var(--brand-main);
-              font-size: 18px;
-              font-weight: 800;
-              margin: 0;
-            "
-          >
-            <i class="ti ti-edit"></i> Edit Match Details
-          </h3>
-          <button
-            class="btn-close-modal"
-            onclick="
-              window.closeOverlayModal('update-modal')
-            "
-          >
-            ✕
+
+      <!-- API fallback notice -->
+      <div id="api-fallback-notice" class="hidden rounded-2xl bg-s1 border border-amber-500/40 p-4 text-xs font-semibold text-mid flex items-start gap-2.5">
+        <i data-lucide="triangle-alert" class="w-4 h-4 shrink-0"></i>
+        <span>Live tournament API is unavailable. Showing the built-in archive in read-only mode until the API is back.</span>
+      </div>
+
+      <!-- Filter Bar -->
+      <div class="rounded-2xl bg-s1 border border-soft p-4 shadow-sm space-y-4">
+        <div class="flex flex-col md:flex-row gap-3">
+          <div class="relative flex-1">
+            <i data-lucide="search" class="w-4 h-4 text-dim absolute left-3.5 top-1/2 -translate-y-1/2"></i>
+            <input id="search-input" type="text" aria-label="Search tournaments" placeholder="Search event, winner (e.g. pmgks), or Oshi..." class="input-field w-full pl-10 pr-4 py-2.5 rounded-xl text-sm" />
+          </div>
+          <select id="winner-filter" aria-label="Filter by champion" class="input-field px-3.5 py-2.5 rounded-xl text-sm font-medium min-w-[180px]">
+            <option value="">All Champions</option>
+          </select>
+          <button type="button" id="clear-filters-btn" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-rose-500/15 text-rose-400 border border-rose-500/25 hover:bg-rose-500/25 transition shrink-0">
+            <i data-lucide="rotate-ccw" class="w-3.5 h-3.5"></i> Clear
           </button>
         </div>
-        <div class="about-content">
-          <div class="admin-form">
-            <div class="form-row">
-              <div class="form-field">
-                <label for="edit-event-name">Event Name</label>
-                <input type="text" id="edit-event-name" placeholder="Weekly #3 + place" />
-              </div>
-              <div class="form-field">
-                <label for="edit-date">Date</label>
-                <input type="date" id="edit-date" />
-              </div>
-            </div>
 
-            <div class="form-row">
-              <div class="form-field">
-                <label for="edit-location">Location / Venue</label>
-                <input type="text" id="edit-location" placeholder="Local Game Store" />
-              </div>
-              <div class="form-field">
-                <label for="edit-players">Players</label>
-                <input type="number" id="edit-players" placeholder="0" />
-              </div>
-            </div>
+        <!-- Month Filter Pills -->
+        <div class="flex flex-wrap items-center gap-2" id="month-pills" role="group" aria-label="Filter by month">
+          <button type="button" data-month="ALL" class="month-pill px-3.5 py-1.5 rounded-full text-xs font-bold transition brand-bg text-slate-950">All Months</button>
+        </div>
+      </div>
 
-            <div class="form-row">
-              <div class="form-field">
-                <label for="edit-winner-name">Winner Name</label>
-                <input type="text" id="edit-winner-name" placeholder="Winner" />
-              </div>
-              <div class="form-field">
-                <label for="edit-deck-name">Oshi Name</label>
-                <input type="text" id="edit-deck-name" placeholder="Oshi" />
-              </div>
-              <div class="form-field">
-                <label for="edit-theme-color">Theme Color</label>
-                <select id="edit-theme-color">
-                  <option value="blue">Blue</option>
-                  <option value="red">Red</option>
-                  <option value="green">Green</option>
-                  <option value="yellow">Yellow</option>
-                  <option value="purple">Purple</option>
-                  <option value="white">White</option>
-                </select>
-              </div>
-            </div>
+      <!-- Tournament Container (Grid or Timeline) -->
+      <div id="tournament-container" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
 
-            <div class="form-field">
-              <label for="edit-youtube-link">YouTube Match Link</label>
-              <input type="url" id="edit-youtube-link" placeholder="https://youtube.com/..." />
-            </div>
+      <!-- Empty State -->
+      <div id="empty-state" class="hidden text-center py-16 rounded-3xl bg-s1 border border-soft">
+        <i data-lucide="search-x" class="w-10 h-10 text-dim mx-auto mb-3"></i>
+        <h3 id="empty-state-title" class="font-display font-bold text-lg">No matching tournaments</h3>
+        <p id="empty-state-copy" class="text-sm text-mid mt-1">Clear a filter or try a different player name.</p>
+      </div>
+    </section>
 
-            <div class="form-field">
-              <label for="edit-comments">Match Notes</label>
-              <textarea id="edit-comments" placeholder="Match history, player notes, or deck performance..."></textarea>
-            </div>
-
-            <div class="form-field">
-              <label for="edit-meta-breakdown">Meta Breakdown</label>
-              <textarea id="edit-meta-breakdown" placeholder="List decks, e.g. 'Moona' per line or 'Moona: 5'"></textarea>
-            </div>
-
-          <!-- WINNER DECK PHOTOS -->
-          <div class="form-section">
-            <span class="form-section-title">1st Winner Deck Image</span>
-            <input type="file" id="edit-first-winner-deck" accept="image/*" />
-            <div id="edit-first-winner-deck-preview" style="display: none"></div>
+    <!-- Hall of Fame / Leaderboard -->
+    <section id="leaderboard" class="max-w-7xl mx-auto px-4 sm:px-6 py-12 border-t border-soft">
+      <div class="grid lg:grid-cols-12 gap-8 items-start">
+        <div class="lg:col-span-5 space-y-4">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-s1 border border-soft text-[11px] font-bold uppercase tracking-wider brand-text">
+            <i data-lucide="trophy" class="w-3.5 h-3.5"></i> Season Leaderboard
           </div>
+          <h2 class="font-display font-black text-3xl tracking-tight">Hall of Fame</h2>
+          <p id="leaderboard-copy" class="text-sm text-mid leading-relaxed">
+            Win totals from 14 recorded HoloDeck tournaments. Select a champion to see their wins.
+          </p>
 
-          <div class="form-row">
-            <div class="form-field">
-              <label for="edit-second-winner-name">2nd Winner Nick</label>
-              <input type="text" id="edit-second-winner-name" placeholder="Optional" />
+          <!-- Latest Meta Chart Card -->
+          <div class="rounded-3xl bg-s1 border border-soft p-5 space-y-3 mt-4">
+            <div class="flex items-center justify-between">
+              <h3 class="font-display font-bold text-base">Latest Oshi Population</h3>
+              <span id="overview-meta-event" class="text-[11px] font-semibold text-dim truncate max-w-[160px]">Weekly 3 Des</span>
             </div>
-            <div class="form-section" style="margin: 0;">
-              <span class="form-section-title">2nd Winner Deck Image</span>
-              <input type="file" id="edit-second-winner-deck" accept="image/*" />
-              <div id="edit-second-winner-deck-preview" style="display: none"></div>
+            <div class="relative h-64">
+              <canvas id="overviewMetaChart"></canvas>
             </div>
           </div>
+        </div>
 
-          <div class="form-row">
-            <div class="form-field">
-              <label for="edit-third-winner-name">3rd Winner Nick</label>
-              <input type="text" id="edit-third-winner-name" placeholder="Optional" />
+        <div class="lg:col-span-7 rounded-3xl bg-s1 border border-soft p-5 sm:p-6 space-y-4">
+          <div class="flex items-center justify-between">
+            <h3 class="font-display font-bold text-lg">Top Champions</h3>
+            <span class="text-xs font-semibold text-dim">Select a row to filter</span>
+          </div>
+          <div id="leaderboard-list" class="space-y-3"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="border-t border-soft py-8 mt-6">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-mid">
+      <div class="flex items-center gap-2">
+        <span class="font-display font-black text-sm text-[var(--text-bright)]">Holo<span class="brand-text">Deck</span></span>
+        <span>·</span>
+        <span>hOCG Community Archive · v1.11.1</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="https://hololive-official-cardgame.com/" target="_blank" rel="noopener noreferrer" class="hover:brand-text transition">Official hOCG Site</a>
+        <a href="mailto:Holodecktcg@gmail.com" class="hover:brand-text transition">Contact</a>
+        <button type="button" id="open-about-footer" class="hover:brand-text transition">About</button>
+        <button type="button" id="admin-toggle-btn" class="hover:brand-text transition">Admin</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Tournament Detail Modal -->
+  <div id="detail-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="modal-panel relative w-full max-w-3xl max-h-[90vh] overflow-y-auto rounded-3xl bg-s1 border-2 p-6 sm:p-7 shadow-2xl" style="border-color: var(--deck-accent);" id="detail-modal-panel" role="dialog" aria-modal="true" aria-labelledby="detail-modal-title" tabindex="-1">
+      <button type="button" id="close-detail-modal" aria-label="Close modal" class="absolute top-4 right-4 p-2 rounded-xl bg-s2 hover:bg-s3 transition">
+        <i data-lucide="x" class="w-4 h-4"></i>
+      </button>
+
+      <div id="detail-modal-body" class="space-y-6"></div>
+
+      <div class="flex items-center justify-between pt-5 mt-6 border-t border-soft">
+        <button type="button" id="modal-prev-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-s2 hover:bg-s3 transition disabled:opacity-35">
+          <i data-lucide="chevron-left" class="w-4 h-4"></i> Newer
+        </button>
+        <div class="flex items-center gap-2">
+          <button type="button" id="modal-edit-btn" data-admin-only class="hidden items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-slate-950 brand-bg hover:brightness-110 active:scale-95 transition">
+            <i data-lucide="pencil" class="w-3.5 h-3.5"></i> Edit Match
+          </button>
+          <button type="button" id="modal-delete-btn" data-admin-only class="hidden items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-rose-500/15 text-rose-400 border border-rose-500/25 hover:bg-rose-500/25 transition">
+            <i data-lucide="trash-2" class="w-3.5 h-3.5"></i> Delete
+          </button>
+          <button type="button" id="modal-share-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-s2 hover:border-[var(--brand)] border border-soft transition">
+            <i data-lucide="share-2" class="w-3.5 h-3.5"></i> Copy Summary
+          </button>
+        </div>
+        <button type="button" id="modal-next-btn" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-s2 hover:bg-s3 transition disabled:opacity-35">
+          Older <i data-lucide="chevron-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add Event Modal -->
+  <div id="add-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="modal-panel relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl bg-s1 border border-soft p-6 shadow-2xl space-y-5" role="dialog" aria-modal="true" aria-labelledby="add-modal-title" tabindex="-1">
+      <div class="flex items-start justify-between">
+        <div>
+          <h3 id="add-modal-title" class="font-display font-black text-xl">Add New Tournament</h3>
+          <p class="text-xs text-mid mt-0.5">Admin only. Saves the event to the tournament database.</p>
+        </div>
+        <button type="button" id="close-add-modal" aria-label="Close add tournament modal" class="p-2 rounded-xl bg-s2 hover:bg-s3 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <form id="add-event-form" class="space-y-3.5">
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-mid mb-1">Event Name *</label>
+            <input required name="name" id="add-event-name" type="text" placeholder="Weekly #3 + place" class="input-field w-full px-3.5 py-2 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-mid mb-1">Date *</label>
+            <input required name="date" id="add-date" type="date" class="input-field w-full px-3.5 py-2 rounded-xl text-sm" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-mid mb-1">Location / Venue</label>
+            <input name="location" id="add-location" type="text" value="Arcanum Bintaro" class="input-field w-full px-3.5 py-2 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-mid mb-1">Players</label>
+            <input name="players" id="add-players" type="number" min="0" placeholder="0" class="input-field w-full px-3.5 py-2 rounded-xl text-sm" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-mid mb-1">Winner Name *</label>
+            <input required name="winner" id="add-winner-name" type="text" placeholder="Winner" class="input-field w-full px-3.5 py-2 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-mid mb-1">Oshi Name</label>
+            <input name="oshi" id="add-deck-name" type="text" placeholder="Oshi" class="input-field w-full px-3.5 py-2 rounded-xl text-sm" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-mid mb-1">2nd Winner Nick</label>
+            <input name="second" id="add-second-winner-name" type="text" placeholder="Optional" class="input-field w-full px-3.5 py-2 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-mid mb-1">3rd Winner Nick</label>
+            <input name="third" id="add-third-winner-name" type="text" placeholder="Optional" class="input-field w-full px-3.5 py-2 rounded-xl text-sm" />
+          </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-mid mb-1">Theme Color</label>
+          <select name="color" id="add-theme-color" class="input-field w-full px-3.5 py-2 rounded-xl text-sm">
+            <option value="blue">Blue</option>
+            <option value="red">Red</option>
+            <option value="green">Green</option>
+            <option value="yellow">Yellow</option>
+            <option value="purple">Purple</option>
+            <option value="white">White</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-mid mb-1">Meta Breakdown</label>
+          <textarea name="meta" id="add-meta-breakdown" rows="3" placeholder="List decks, e.g. 'Moona' per line or 'Moona: 5'" class="input-field w-full px-3.5 py-2 rounded-xl text-sm resize-y"></textarea>
+        </div>
+        <div class="space-y-2">
+          <div>
+            <label class="block text-xs font-bold text-mid mb-1">1st Winner Deck Image</label>
+            <input id="add-first-winner-deck" type="file" accept="image/*" class="block w-full text-xs text-mid" />
+          </div>
+          <div class="grid grid-cols-2 gap-3">
+            <div>
+              <label class="block text-xs font-bold text-mid mb-1">2nd Winner Deck Image</label>
+              <input id="add-second-winner-deck" type="file" accept="image/*" class="block w-full text-xs text-mid" />
             </div>
-            <div class="form-section" style="margin: 0;">
-              <span class="form-section-title">3rd Winner Deck Image</span>
-              <input type="file" id="edit-third-winner-deck" accept="image/*" />
-              <div id="edit-third-winner-deck-preview" style="display: none"></div>
+            <div>
+              <label class="block text-xs font-bold text-mid mb-1">3rd Winner Deck Image</label>
+              <input id="add-third-winner-deck" type="file" accept="image/*" class="block w-full text-xs text-mid" />
             </div>
           </div>
-
-          <div class="form-section">
-            <span class="form-section-title">Commemorate Photos (multiple)</span>
-            <input type="file" id="edit-commemorate-photos" accept="image/*" multiple />
-            <div id="edit-commemorate-photos-preview" style="display: flex; flex-wrap: wrap; gap: 8px"></div>
+          <div>
+            <label class="block text-xs font-bold text-mid mb-1">Commemorate Photos (multiple)</label>
+            <input id="add-commemorate-photos" type="file" accept="image/*" multiple class="block w-full text-xs text-mid" />
           </div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-mid mb-1">YouTube VOD Link (optional)</label>
+          <input name="vod" id="add-vod" type="url" placeholder="https://youtu.be/..." class="input-field w-full px-3.5 py-2 rounded-xl text-sm" />
+        </div>
+        <div>
+          <label for="add-deck-code" class="block text-xs font-bold text-mid mb-1">Deck Code (optional)</label>
+          <textarea name="deckCode" id="add-deck-code" rows="2" placeholder="Paste code here..." class="input-field w-full px-3.5 py-2 rounded-xl text-sm resize-y"></textarea>
+        </div>
+        <div>
+          <label for="add-notes" class="block text-xs font-bold text-mid mb-1">Match Notes (optional)</label>
+          <textarea name="notes" id="add-notes" rows="2" placeholder="Any notes or special rules" class="input-field w-full px-3.5 py-2 rounded-xl text-sm resize-none"></textarea>
+        </div>
+        <button type="submit" class="w-full inline-flex items-center justify-center gap-2 px-4 py-3 rounded-xl font-bold text-sm text-slate-950 brand-bg hover:brightness-110 active:scale-95 transition">
+          <i data-lucide="plus-circle" class="w-4 h-4"></i> Save Tournament
+        </button>
+      </form>
+    </div>
+  </div>
 
-          <div style="text-align: center; color: var(--text-dim); font-size: 12px; font-weight: 700;">— OR —</div>
+  <!-- Edit Match Modal -->
+  <div id="edit-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="modal-panel relative w-full max-w-lg max-h-[90vh] overflow-y-auto rounded-3xl bg-s1 border border-soft p-6 shadow-2xl space-y-5" role="dialog" aria-modal="true" aria-labelledby="edit-modal-title" tabindex="-1">
+      <div class="flex items-start justify-between">
+        <div>
+          <h3 id="edit-modal-title" class="font-display font-black text-xl">Edit Match Details</h3>
+          <p class="text-xs text-mid mt-0.5">Fix typos or update podium, photos, VOD, and notes.</p>
+        </div>
+        <button type="button" id="close-edit-modal" aria-label="Close edit modal" class="p-2 rounded-xl bg-s2 hover:bg-s3 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
 
-          <div class="form-field">
-            <label for="edit-deck-code">Paste Base64 Deck Code</label>
-            <textarea id="edit-deck-code" placeholder="Paste code here..." rows="3" style="font-family: monospace;"></textarea>
+      <form id="edit-event-form" class="space-y-3.5">
+        <div>
+          <label class="block text-xs font-bold text-mid mb-1">Event Name *</label>
+          <input required id="edit-name" name="name" type="text" class="input-field w-full px-3.5 py-2 rounded-xl text-sm" />
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-mid mb-1">Date *</label>
+            <input required id="edit-date" name="date" type="date" class="input-field w-full px-3.5 py-2 rounded-xl text-sm" />
           </div>
-
-          <button
-            id="save-update-btn"
-            class="btn-action"
-            onclick="window.saveTournamentUpdates()"
-            style="
-              justify-content: center;
-              background: var(--brand-main);
-              color: var(--navy);
-              margin-top: 10px;
-            "
-          >
+          <div>
+            <label class="block text-xs font-bold text-mid mb-1">Players</label>
+            <input id="edit-players" name="players" type="number" min="2" max="256" class="input-field w-full px-3.5 py-2 rounded-xl text-sm" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-mid mb-1">1st Place Winner *</label>
+            <input required id="edit-winner" name="winner" type="text" class="input-field w-full px-3.5 py-2 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-mid mb-1">Oshi / Deck</label>
+            <input id="edit-oshi" name="oshi" type="text" placeholder="e.g. Kanata" class="input-field w-full px-3.5 py-2 rounded-xl text-sm" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-mid mb-1">2nd Place</label>
+            <input id="edit-second" name="second" type="text" placeholder="Optional" class="input-field w-full px-3.5 py-2 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-mid mb-1">3rd Place</label>
+            <input id="edit-third" name="third" type="text" placeholder="Optional" class="input-field w-full px-3.5 py-2 rounded-xl text-sm" />
+          </div>
+        </div>
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <label class="block text-xs font-bold text-mid mb-1">Location / Venue</label>
+            <input id="edit-location" name="location" type="text" class="input-field w-full px-3.5 py-2 rounded-xl text-sm" />
+          </div>
+          <div>
+            <label class="block text-xs font-bold text-mid mb-1">Theme Color</label>
+            <select id="edit-color" name="color" class="input-field w-full px-3.5 py-2 rounded-xl text-sm">
+              <option value="blue">Blue</option>
+              <option value="red">Red</option>
+              <option value="green">Green</option>
+              <option value="yellow">Yellow</option>
+              <option value="purple">Purple</option>
+              <option value="white">White</option>
+            </select>
+          </div>
+        </div>
+        <div class="space-y-2.5 rounded-2xl bg-s2 border border-soft p-3.5">
+          <div>
+            <div class="text-xs font-bold">Deck &amp; Commemorative Photos</div>
+            <p class="text-[11px] text-dim mt-0.5">Pick a new file to replace a photo, or tick remove.</p>
+          </div>
+          <div id="edit-photo-fields" class="space-y-3"></div>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-mid mb-1">Meta Breakdown</label>
+          <textarea id="edit-meta" name="meta" rows="3" placeholder="List decks, e.g. 'Moona' per line or 'Moona: 5'" class="input-field w-full px-3.5 py-2 rounded-xl text-sm resize-y"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-mid mb-1">YouTube VOD Link (optional)</label>
+          <input id="edit-vod" name="vod" type="url" placeholder="https://youtu.be/..." class="input-field w-full px-3.5 py-2 rounded-xl text-sm" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-mid mb-1">Deck Code (optional)</label>
+          <textarea id="edit-deck-code" name="deckCode" rows="2" placeholder="Paste code here..." class="input-field w-full px-3.5 py-2 rounded-xl text-sm resize-y"></textarea>
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-mid mb-1">Match Notes (optional)</label>
+          <textarea id="edit-notes" name="notes" rows="2" placeholder="Any notes or special rules" class="input-field w-full px-3.5 py-2 rounded-xl text-sm resize-none"></textarea>
+        </div>
+        <div class="flex items-center gap-2 pt-1">
+          <button type="button" id="cancel-edit-btn" class="px-4 py-3 rounded-xl font-bold text-sm bg-s2 hover:bg-s3 transition">Cancel</button>
+          <button type="submit" class="flex-1 py-3 rounded-xl font-bold text-sm text-slate-950 brand-bg hover:brightness-110 active:scale-[0.99] transition shadow-lg">
             Save Updates
           </button>
         </div>
-      </div>
+      </form>
     </div>
-    </div>
-    <!-- ── FULLSCREEN IMAGE LIGHTBOX ── -->
-    <div
-      id="image-overlay"
-      style="
-        position: fixed;
-        top: 0;
-        left: 0;
-        width: 100%;
-        height: 100vh;
-        height: 100dvh;
-        background: rgba(5, 10, 20, 0.88);
-        backdrop-filter: blur(10px);
-        -webkit-backdrop-filter: blur(10px);
-        z-index: 99999;
-        display: none;
-        align-items: center;
-        justify-content: center;
-        padding: 20px;
-        box-sizing: border-box;
-        overscroll-behavior: contain;
-        touch-action: manipulation;
-      "
-      onclick="if (event.target === this) window.closeDeckImage();"
-    >
-      <div
-        style="
-          position: relative;
-          max-width: 92vw;
-          max-height: 92vh;
-          display: flex;
-          align-items: center;
-          justify-content: center;
-        "
-      >
-        <button
-          onclick="window.closeDeckImage()"
-          style="
-            position: fixed;
-            top: calc(12px + env(safe-area-inset-top));
-            right: calc(12px + env(safe-area-inset-right));
-            background: #1e293b;
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            color: #ffffff;
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
-            font-size: 22px;
-            cursor: pointer;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            z-index: 10;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.5);
-            transition: all 0.2s ease;
-          "
-          onmouseover="
-            this.style.background = '#ff5252';
-            this.style.color = '#fff';
-          "
-          onmouseout="
-            this.style.background = '#1e293b';
-            this.style.color = '#ffffff';
-          "
-        >
-          <i class="ti ti-x"></i>
-        </button>
+  </div>
 
-        <img
-          id="lightbox-image"
-          src=""
-          alt="Enlarged View"
-          decoding="async"
-          style="
-            max-width: 90vw;
-            max-height: 85vh;
-            width: auto;
-            height: auto;
-            object-fit: contain;
-            border-radius: 8px;
-            box-shadow: 0 12px 40px rgba(0, 0, 0, 0.8);
-            border: 1px solid rgba(255, 255, 255, 0.2);
-            filter: none !important;
-            opacity: 1 !important;
-          "
-        />
+  <!-- About Modal -->
+  <div id="about-modal" class="hidden fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm">
+    <div class="modal-panel relative w-full max-w-md rounded-3xl bg-s1 border border-soft p-6 shadow-2xl space-y-4" role="dialog" aria-modal="true" aria-labelledby="about-modal-title" tabindex="-1">
+      <div class="flex items-start justify-between">
+        <div>
+          <h3 id="about-modal-title" class="font-display font-black text-xl">About hOCG DB</h3>
+          <p class="text-xs font-semibold brand-text">Version v1.11.1</p>
+        </div>
+        <button type="button" id="close-about-modal" aria-label="Close about modal" class="p-2 rounded-xl bg-s2 hover:bg-s3 transition">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <div class="space-y-2.5 text-sm text-mid leading-relaxed">
+        <p><strong class="text-[var(--text-bright)]">Developed by:</strong> Siuspras</p>
+        <p><strong class="text-[var(--text-bright)]">Translations:</strong> ogbajoj</p>
+        <p><strong class="text-[var(--text-bright)]">Discord:</strong> Siuspras · <strong class="text-[var(--text-bright)]">Email:</strong> <a href="mailto:Holodecktcg@gmail.com" class="brand-text underline">Holodecktcg@gmail.com</a></p>
+        <p><strong class="text-[var(--text-bright)]">Card Images:</strong> <a href="https://hololive-official-cardgame.com/" target="_blank" rel="noopener noreferrer" class="brand-text underline">hololive-official-cardgame</a></p>
+        <p class="text-xs text-dim pt-2 border-t border-soft">Unofficial fan-made tournament archive for the hololive Official Card Game community.</p>
       </div>
     </div>
-    <script src="js/version.js?v=1.11.1"></script>
-    <script src="js/main.js?v=1.11.1"></script>
-    <script>
-      function toggleMobileFilters() {
-        const panel = document.getElementById('sidebar-panel');
-        const toggle = document.getElementById('mobile-filter-toggle');
-        const chevron = document.getElementById('filter-chevron');
-        if (panel && toggle && chevron) {
-          const isOpen = panel.classList.toggle('open');
-          toggle.classList.toggle('active', isOpen);
-          chevron.style.transform = isOpen ? 'rotate(180deg)' : 'rotate(0deg)';
-          toggle.setAttribute('aria-expanded', isOpen);
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none"></div>
+
+  <script type="module">
+    import { loadCardDatabase, getImagePath } from './js/csv-loader.js';
+
+    const WORKER_BASE = "https://holodeck-api.swifterstar2.workers.dev";
+    const ADMIN_KEY_STORAGE = "holodeck_admin_key";
+    let apiFallbackActive = false;
+    function getAdminKey() {
+      try { return sessionStorage.getItem(ADMIN_KEY_STORAGE) || ""; } catch { return ""; }
+    }
+    function adminHeaders(extra = {}) {
+      const key = getAdminKey();
+      return key ? { ...extra, "X-Admin-Key": key } : extra;
+    }
+    function clearAdminSession() {
+      try { sessionStorage.removeItem(ADMIN_KEY_STORAGE); } catch {}
+      syncAdminUi();
+    }
+    async function verifyAdminPassword(password) {
+      const resp = await fetch(`${WORKER_BASE}/api/admin-login`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ password })
+      });
+      if (resp.status === 401) return false;
+      if (!resp.ok) throw new Error('Admin verification failed');
+      return true;
+    }
+    async function uploadImageToWorker(file) {
+      const formData = new FormData();
+      formData.append('file', file);
+      const resp = await fetch(`${WORKER_BASE}/api/upload-image`, {
+        method: 'POST',
+        headers: adminHeaders(),
+        body: formData
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (resp.status === 401) {
+        clearAdminSession();
+        throw new Error('Admin session expired. Please enter the password again.');
+      }
+      if (!resp.ok || !data.url) throw new Error(data.error || 'Image upload failed');
+      return data.url;
+    }
+    const openModalStack = [];
+    const modalOpeners = new Map();
+    const modalCloseHandlers = new Map();
+
+    function getFocusable(container) {
+      return Array.from(container.querySelectorAll(
+        'a[href], button:not([disabled]), input:not([disabled]):not([type="hidden"]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+      )).filter(el => {
+        if (el.closest('.hidden')) return false;
+        if (!el.getClientRects().length) return false;
+        const style = window.getComputedStyle(el);
+        return style.display !== 'none' && style.visibility !== 'hidden';
+      });
+    }
+
+    function showModal(modalId, focusSelector) {
+      const modal = document.getElementById(modalId);
+      if (!modal) return;
+      if (!openModalStack.includes(modalId)) {
+        const active = document.activeElement;
+        if (active && active !== document.body && !modalOpeners.has(modalId)) {
+          modalOpeners.set(modalId, active);
+        }
+        openModalStack.push(modalId);
+      }
+      modal.classList.remove('hidden');
+      if (window.lucide) lucide.createIcons();
+      requestAnimationFrame(() => {
+        const target = (focusSelector && modal.querySelector(focusSelector)) ||
+          modal.querySelector('[data-modal-autofocus]') ||
+          getFocusable(modal)[0] ||
+          modal.querySelector('.modal-panel') ||
+          modal;
+        if (target && typeof target.focus === 'function') {
+          try { target.focus({ preventScroll: true }); } catch (e) { target.focus(); }
+        }
+      });
+    }
+
+    function hideModal(modalId, options = {}) {
+      const modal = document.getElementById(modalId);
+      if (modal) modal.classList.add('hidden');
+      const idx = openModalStack.lastIndexOf(modalId);
+      if (idx !== -1) openModalStack.splice(idx, 1);
+      const opener = modalOpeners.get(modalId);
+      modalOpeners.delete(modalId);
+      if (options.restoreFocus !== false && opener && document.body.contains(opener) && opener.getClientRects().length) {
+        requestAnimationFrame(() => {
+          try { opener.focus({ preventScroll: true }); } catch (e) {}
+        });
+      }
+    }
+
+    function closeTopModal() {
+      const topId = openModalStack[openModalStack.length - 1];
+      if (!topId) return;
+      const customClose = modalCloseHandlers.get(topId);
+      if (customClose) customClose();
+      else hideModal(topId);
+    }
+
+    function promptPassword(message) {
+      return new Promise((resolve) => {
+        const modalId = 'admin-prompt-modal';
+        const wrap = document.createElement('div');
+        wrap.id = modalId;
+        wrap.className = 'fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-sm';
+        wrap.innerHTML = `
+          <div class="modal-panel w-full max-w-sm rounded-2xl bg-s1 border border-soft p-5 shadow-2xl space-y-4" role="dialog" aria-modal="true" aria-labelledby="admin-pass-title" tabindex="-1">
+            <div>
+              <h3 id="admin-pass-title" class="font-display font-black text-lg">Admin access</h3>
+              <p class="text-xs text-mid mt-1">${escapeAttr(message || 'Enter the admin password to continue.')}</p>
+            </div>
+            <input id="admin-pass-input" type="password" aria-label="Admin password" class="input-field w-full px-3.5 py-2.5 rounded-xl text-sm" placeholder="Password" />
+            <div class="flex gap-2 justify-end">
+              <button type="button" id="admin-pass-cancel" class="px-4 py-2.5 rounded-xl font-bold text-sm bg-s2 hover:bg-s3 transition">Cancel</button>
+              <button type="button" id="admin-pass-ok" class="px-4 py-2.5 rounded-xl font-bold text-sm text-slate-950 brand-bg hover:brightness-110 transition">Continue</button>
+            </div>
+          </div>`;
+        document.body.appendChild(wrap);
+        const input = wrap.querySelector('#admin-pass-input');
+        let settled = false;
+        const cleanup = (val) => {
+          if (settled) return;
+          settled = true;
+          modalCloseHandlers.delete(modalId);
+          hideModal(modalId, { restoreFocus: true });
+          wrap.remove();
+          resolve(val);
+        };
+        modalCloseHandlers.set(modalId, () => cleanup(null));
+        wrap.addEventListener('click', (e) => { if (e.target === wrap) cleanup(null); });
+        wrap.querySelector('#admin-pass-cancel').addEventListener('click', () => cleanup(null));
+        wrap.querySelector('#admin-pass-ok').addEventListener('click', () => cleanup(input.value || null));
+        input.addEventListener('keydown', (e) => { if (e.key === 'Enter') cleanup(input.value || null); });
+        showModal(modalId, '#admin-pass-input');
+      });
+    }
+    async function ensureAdminLogin(promptMessage) {
+      if (apiFallbackActive) {
+        showToast('Admin editing is disabled while the live API is unavailable.');
+        return false;
+      }
+      const existing = getAdminKey();
+      if (existing) {
+        try {
+          if (await verifyAdminPassword(existing)) return true;
+          clearAdminSession();
+          showToast('Admin session expired. Please enter the password again.');
+        } catch (err) {
+          console.error('Admin verification error:', err);
+          showToast('Could not verify admin access.');
+          return false;
         }
       }
-    </script>
-    <script>
-      // Scroll focused input into view inside modals (keyboard fix for tablet)
-      (function() {
-        document.addEventListener('focusin', function(e) {
-          const t = e.target;
-          if (!t || !t.matches('input, textarea, select')) return;
-          const modal = t.closest('.about-modal, .bottom-sheet');
-          if (!modal) return;
-          setTimeout(function() {
-            try { t.scrollIntoView({ block: 'center', behavior: 'smooth' }); } catch (err) {}
-          }, 250);
+      const password = await promptPassword(promptMessage || 'Admin password required to edit tournament data.');
+      if (!password) return false;
+      try {
+        if (!(await verifyAdminPassword(password))) {
+          showToast('Access denied: incorrect admin password.');
+          return false;
+        }
+        sessionStorage.setItem(ADMIN_KEY_STORAGE, password);
+        syncAdminUi();
+        showToast('Admin access unlocked.');
+        return true;
+      } catch (err) {
+        console.error('Admin login error:', err);
+        showToast('Could not verify admin password.');
+        return false;
+      }
+    }
+    function syncAdminUi() {
+      const unlocked = !!getAdminKey();
+      document.querySelectorAll('[data-admin-only]').forEach(el => {
+        el.classList.toggle('hidden', !unlocked);
+        if (unlocked) el.classList.add('inline-flex');
+        else el.classList.remove('inline-flex');
+      });
+      const btn = document.getElementById('admin-toggle-btn');
+      if (btn) btn.textContent = unlocked ? 'Admin: On' : 'Admin';
+    }
+    window.holodeckAdmin = { ensureAdminLogin, getAdminKey, syncAdminUi };
+
+    function ytThumb(url) {
+      const m = String(url || '').match(/(?:v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+      return m ? `https://img.youtube.com/vi/${m[1]}/hqdefault.jpg` : undefined;
+    }
+    function parseMetaBreakdown(text) {
+      const counts = {};
+      String(text || '').split(/\r?\n/).map(s => s.trim()).filter(Boolean).forEach(line => {
+        const m = line.match(/^(.*?):\s*(\d+)\s*$/);
+        if (m) counts[m[1].trim()] = (counts[m[1].trim()] || 0) + (parseInt(m[2], 10) || 0);
+        else counts[line] = (counts[line] || 0) + 1;
+      });
+      const palette = ['#ff4d6d','#22c55e','#00e5ff','#facc15','#cbd5e1','#38bdf8','#c084fc','#fb7185','#a3e635','#f59e0b'];
+      return Object.entries(counts).map(([label, count], i) => ({ label, count, color: palette[i % palette.length] }));
+    }
+    function getTournamentMeta(t) {
+      if (!t) return [];
+      if (Array.isArray(t.meta) && t.meta.length) return t.meta;
+      if (Array.isArray(t.oshiPopulation) && t.oshiPopulation.length) return t.oshiPopulation;
+      return [];
+    }
+    function mapApiTournament(t) {
+      const w = t.winner || {};
+      const vod = w.youtubeLink || '';
+      const parsedMeta = parseMetaBreakdown(t.metaBreakdown);
+      return {
+        id: t.id,
+        name: t.eventName || '',
+        winner: w.name || '',
+        date: t.date || '',
+        location: t.location || '',
+        players: t.players || 0,
+        oshi: w.deckName || '',
+        second: w.secondWinnerName || '',
+        third: w.thirdWinnerName || '',
+        color: t.themeColor || 'blue',
+        firstDeck: w.firstWinnerDeck || w.imageUrl || undefined,
+        secondDeck: w.secondWinnerDeck || undefined,
+        thirdDeck: w.thirdWinnerDeck || undefined,
+        commemorative: Array.isArray(t.commemorativePhotos) ? t.commemorativePhotos.filter(Boolean) : [],
+        meta: parsedMeta,
+        oshiPopulation: parsedMeta,
+        vod: vod || undefined,
+        vodThumb: ytThumb(vod),
+        notes: w.comments || undefined,
+        deckCode: w.deckCode || undefined,
+        _raw: t
+      };
+    }
+    async function loadTournamentsFromApi() {
+      const resp = await fetch(`${WORKER_BASE}/api/tournaments`);
+      if (!resp.ok) throw new Error('Failed to load tournaments');
+      const data = await resp.json();
+      const list = Array.isArray(data.tournaments) ? data.tournaments : [];
+      return list.map(mapApiTournament).sort((a,b) => String(b.date).localeCompare(String(a.date)));
+    }
+    async function saveTournamentToApi(existing, payload) {
+      const isNew = !existing || !existing.id || String(existing.id).startsWith('t-');
+      const url = isNew ? `${WORKER_BASE}/api/tournaments` : `${WORKER_BASE}/api/tournaments/${encodeURIComponent(existing.id)}`;
+      const method = isNew ? 'POST' : 'PATCH';
+      const resp = await fetch(url, {
+        method,
+        headers: adminHeaders({ 'Content-Type': 'application/json' }),
+        body: JSON.stringify(payload)
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (resp.status === 401) {
+        clearAdminSession();
+        throw new Error('Admin session expired. Please enter the password again.');
+      }
+      if (!resp.ok) throw new Error(data.error || 'Save failed');
+      return data;
+    }
+    async function rollbackCreatedTournament(id) {
+      if (!id) return;
+      try {
+        await fetch(`${WORKER_BASE}/api/tournaments/${encodeURIComponent(id)}`, {
+          method: 'DELETE',
+          headers: adminHeaders()
         });
-      })();
-    </script>
-    <script>
-      fetch('navbar.html')
-        .then(response => response.text())
-        .then(data => {
-          document.getElementById('navbar-placeholder').innerHTML = data;
+      } catch (err) {
+        console.warn('Could not roll back newly created tournament:', err);
+      }
+    }
+    function sortTournamentsByDateDesc() {
+      tournaments.sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+    }
+
+    // Grounded dataset directly inspected from https://holodeck-ocg.github.io/tournaments.html
+    const DECK_COLORS = {
+      blue: '#00e5ff',
+      red: '#ff4d6d',
+      green: '#22c55e',
+      yellow: '#facc15',
+      purple: '#c084fc',
+      white: '#cbd5e1'
+    };
+
+    const OSHI_THEMES = {
+      blue:   { label: 'Blue',   accent: '#00e5ff', soft: 'rgba(0, 229, 255, 0.30)',  alt: 'rgba(99, 102, 241, 0.20)',  border: 'rgba(0, 229, 255, 0.40)' },
+      red:    { label: 'Red',    accent: '#ff5f73', soft: 'rgba(255, 95, 115, 0.20)', alt: 'rgba(251, 146, 60, 0.12)',  border: 'rgba(255, 95, 115, 0.30)' },
+      green:  { label: 'Green',  accent: '#34d399', soft: 'rgba(52, 211, 153, 0.28)',  alt: 'rgba(16, 185, 129, 0.18)',  border: 'rgba(52, 211, 153, 0.40)' },
+      yellow: { label: 'Yellow', accent: '#facc15', soft: 'rgba(250, 204, 21, 0.18)', alt: 'rgba(245, 158, 11, 0.12)',  border: 'rgba(250, 204, 21, 0.30)' },
+      purple: { label: 'Purple', accent: '#c084fc', soft: 'rgba(192, 132, 252, 0.28)',alt: 'rgba(236, 72, 153, 0.16)',  border: 'rgba(192, 132, 252, 0.40)' },
+      white:  { label: 'White',  accent: '#e2e8f0', soft: 'rgba(226, 232, 240, 0.22)',alt: 'rgba(148, 163, 184, 0.16)', border: 'rgba(226, 232, 240, 0.35)' }
+    };
+
+    function getTheme(colorKey) {
+      return OSHI_THEMES[colorKey] || OSHI_THEMES.blue;
+    }
+
+    let cardPool = [];
+    const oshiImageCache = new Map();
+
+    async function initOshiPool() {
+      try {
+        cardPool = await loadCardDatabase();
+      } catch (err) {
+        console.warn('Oshi card pool failed to load:', err);
+      }
+    }
+
+    function findOshiCardByName(name) {
+      if (!name) return null;
+      const q = String(name).toLowerCase().trim();
+      const oshiCards = cardPool.filter(c => c.card_type === 'Oshi');
+      const exact = oshiCards.find(c => (c.card_name || '').toLowerCase() === q);
+      if (exact) return exact;
+      const partial = oshiCards.find(c => {
+        const n = (c.card_name || '').toLowerCase();
+        return n.includes(q) || q.includes(n);
+      });
+      if (partial) return partial;
+      const tokens = q.split(/\s+/).filter(Boolean);
+      let best = null, bestScore = 0;
+      for (const c of oshiCards) {
+        const n = (c.card_name || '').toLowerCase();
+        const score = tokens.reduce((s, tok) => s + (n.includes(tok) ? 1 : 0), 0);
+        if (score > bestScore) { best = c; bestScore = score; }
+      }
+      return best;
+    }
+
+    function getOshiImage(t) {
+      if (!t) return '';
+      if (t.oshiBgUrl) return t.oshiBgUrl;
+      const key = String(t.oshi || '');
+      if (!key) return '';
+      if (oshiImageCache.has(key)) return oshiImageCache.get(key);
+      const card = findOshiCardByName(key);
+      const url = card ? getImagePath(card.card_id) : '';
+      oshiImageCache.set(key, url);
+      return url;
+    }
+
+    function renderOshiBg(t, cls, alt) {
+      const src = getOshiImage(t);
+      if (!src) return '';
+      return `<img src="${escapeAttr(src)}" alt="${escapeAttr(alt)}" class="${cls}" loading="lazy" />`;
+    }
+
+    function escapeAttr(val) {
+      return String(val || '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    let tournaments = [
+      {"id":"t-1","name":"Weekly 3 Des + Arbin","winner":"pmgks","date":"2026-12-18","location":"Arcanum Bintaro","players":10,"oshi":"Kanata","second":"Chiiaa","third":"LightHalcyon","color":"blue","firstDeck":"https://res.cloudinary.com/btkyve5m/image/upload/v1797577250/holodeck/tournaments/cuvqtrc47dmh02tsi61v.webp","secondDeck":"https://res.cloudinary.com/btkyve5m/image/upload/v1797577256/holodeck/tournaments/zq3oncvd6y1455shvvgz.webp","thirdDeck":"https://res.cloudinary.com/btkyve5m/image/upload/v1797577260/holodeck/tournaments/c07ymoyj402axmxzrjv4.webp","commemorative":["https://res.cloudinary.com/btkyve5m/image/upload/v1797577263/holodeck/tournaments/ipctftyfoycajsg8zzsr.webp"],"vod":"https://youtu.be/eynjk9bwvMc","vodThumb":"https://img.youtube.com/vi/eynjk9bwvMc/hqdefault.jpg","meta":[{"label":"Botan","count":2,"color":"#22c55e"},{"label":"Tsuzuri","count":1,"color":"#ff4d6d"},{"label":"Chihaya","count":1,"color":"#00e5ff"},{"label":"Risu","count":1,"color":"#facc15"},{"label":"Noel","count":1,"color":"#cbd5e1"},{"label":"Kanata (Hajime)","count":1,"color":"#38bdf8"},{"label":"Hajime","count":1,"color":"#c084fc"},{"label":"Raden","count":1,"color":"#fb7185"}]},
+      {"id":"t-2","name":"Weekly #2 Des + Arbin","winner":"Dejet","date":"2026-12-09","location":"Arcanum Bintaro","players":12,"oshi":"Polka","second":"Adriel Js","third":"Chiiaa","color":"purple","firstDeck":"https://res.cloudinary.com/btkyve5m/image/upload/v1796835010/holodeck/tournaments/pr7y9evx42xoktcmccz9.webp","secondDeck":"https://res.cloudinary.com/btkyve5m/image/upload/v1796835077/holodeck/tournaments/axfk9pj1pztsrcrzjeva.webp","thirdDeck":"https://res.cloudinary.com/btkyve5m/image/upload/v1796835038/holodeck/tournaments/jhavdwqzrix5lb2t6kig.webp","commemorative":["https://res.cloudinary.com/btkyve5m/image/upload/v1796835013/holodeck/tournaments/fgx4qsfvfgj3owm7ovo7.webp"],"meta":[{"label":"Koyori S","count":1,"color":"#22c55e"},{"label":"Mela","count":1,"color":"#ff4d6d"},{"label":"Polka","count":1,"color":"#00e5ff"},{"label":"Hajime","count":2,"color":"#facc15"},{"label":"Lamy","count":1,"color":"#cbd5e1"},{"label":"Watame","count":1,"color":"#38bdf8"},{"label":"Kaela","count":1,"color":"#c084fc"},{"label":"Gigi","count":1,"color":"#fb7185"},{"label":"Kroni","count":1,"color":"#f97316"},{"label":"Flare","count":1,"color":"#6366f1"}]},
+      {"id":"t-3","name":"Weekly #1 Des + Arbin","winner":"pmgks","date":"2026-12-02","location":"Arcanum Bintaro","players":13,"oshi":"Kaela","second":"Rajiev","third":"Chiiaa","color":"blue","firstDeck":"https://res.cloudinary.com/btkyve5m/image/upload/v1796224136/swg26m4x4gdihutu4l70.webp","secondDeck":"https://res.cloudinary.com/btkyve5m/image/upload/v1796318739/mamhneckclj34y9ji6ir.webp","thirdDeck":"https://res.cloudinary.com/btkyve5m/image/upload/v1796224498/ekehqxlswqe3y0jz5aq0.webp","commemorative":["https://res.cloudinary.com/btkyve5m/image/upload/v1796224137/st0uwfhcwasorwadit03.webp"],"vod":"https://youtu.be/OaTmccNZ8zk","vodThumb":"https://img.youtube.com/vi/OaTmccNZ8zk/hqdefault.jpg","meta":[{"label":"Koyori Summer","count":1,"color":"#22c55e"},{"label":"Polka","count":1,"color":"#ff4d6d"},{"label":"Kanata (Hajime)","count":1,"color":"#00e5ff"},{"label":"Hajime","count":1,"color":"#facc15"},{"label":"Kanade","count":1,"color":"#cbd5e1"},{"label":"Chihaya","count":1,"color":"#38bdf8"},{"label":"Kobo","count":1,"color":"#c084fc"},{"label":"Mela","count":1,"color":"#fb7185"},{"label":"Moona","count":1,"color":"#f97316"},{"label":"Gigi","count":1,"color":"#6366f1"},{"label":"Kaela","count":2,"color":"#14b8a6"},{"label":"Watame","count":1,"color":"#e879f9"},{"label":"Subaru","count":1,"color":"#a3e635"}]},
+      {"id":"t-4","name":"Weekly #4 Nov + ArBin","winner":"AdrielJS","date":"2026-11-25","location":"Arcanum Bintaro","players":10,"oshi":"Hajime","second":"Hikaru R. Cromwell","third":"pmgks","color":"green","firstDeck":"https://res.cloudinary.com/btkyve5m/image/upload/v1795617352/o4dzirkgzewho8cldqk4.webp","secondDeck":"https://res.cloudinary.com/btkyve5m/image/upload/v1795617355/m8iwcuk5oq1fpfiz6r1f.webp","thirdDeck":"https://res.cloudinary.com/btkyve5m/image/upload/v1795617382/obo3a9nvngp5olwkkbnf.webp","commemorative":["https://res.cloudinary.com/btkyve5m/image/upload/v1795617358/bwxixte9wtjtddrvq4fn.webp"],"vod":"https://youtu.be/_9j1CG11aF0","vodThumb":"https://img.youtube.com/vi/_9j1CG11aF0/hqdefault.jpg","meta":[{"label":"Moona","count":1,"color":"#22c55e"},{"label":"Kaela","count":1,"color":"#ff4d6d"},{"label":"Gigi","count":1,"color":"#00e5ff"},{"label":"Chihaya Rindou","count":1,"color":"#facc15"},{"label":"Hajime (Kanata)","count":1,"color":"#cbd5e1"},{"label":"Towa","count":1,"color":"#38bdf8"},{"label":"Risu","count":1,"color":"#c084fc"},{"label":"Koyori Summer","count":1,"color":"#fb7185"},{"label":"Matsuri","count":1,"color":"#f97316"},{"label":"Hajime","count":1,"color":"#6366f1"}]},
+      {"id":"t-5","name":"Weekly #3 Nov + Arbin","winner":"pmgks","date":"2026-11-18","location":"Arcanum Bintaro","players":12,"oshi":"Kaela","second":"Nepnep","third":"AdrielJS","color":"yellow","firstDeck":"https://res.cloudinary.com/btkyve5m/image/upload/v1795013428/dredheelstjo8svh9zwc.webp","secondDeck":"https://res.cloudinary.com/btkyve5m/image/upload/v1795013429/ot9rppwokrkyoa3cwxof.webp","thirdDeck":"https://res.cloudinary.com/btkyve5m/image/upload/v1795013430/qmvguvndhgfvyb65kvcu.webp","commemorative":["https://res.cloudinary.com/btkyve5m/image/upload/v1795013432/nzslvl4psf0jxnlko0ap.webp"],"vod":"https://youtu.be/qtQeBOeu9c0","vodThumb":"https://img.youtube.com/vi/qtQeBOeu9c0/hqdefault.jpg","meta":[{"label":"Cecilia","count":1,"color":"#22c55e"},{"label":"Iroha","count":1,"color":"#ff4d6d"},{"label":"Hajime","count":1,"color":"#00e5ff"},{"label":"Hajime Kanata","count":1,"color":"#facc15"},{"label":"Towa","count":1,"color":"#cbd5e1"},{"label":"Gigi","count":1,"color":"#38bdf8"},{"label":"Flowglow","count":1,"color":"#c084fc"},{"label":"Nene","count":1,"color":"#fb7185"},{"label":"Kaela","count":2,"color":"#f97316"},{"label":"Chindo","count":1,"color":"#6366f1"},{"label":"Flare","count":1,"color":"#14b8a6"}]},
+      {"id":"t-6","name":"Weekly #2 Nov + Arbin","winner":"ArchZetaNorma","date":"2026-11-11","location":"Arcanum Bintaro","players":11,"oshi":"Iroha","second":"GANA","third":"MrTurki","color":"red","firstDeck":"https://res.cloudinary.com/btkyve5m/image/upload/v1794466944/zry8jztcxxywh0wjgfgc.webp","secondDeck":"https://res.cloudinary.com/btkyve5m/image/upload/v1794465119/bwvyxbtes1tjolfj1est.webp","thirdDeck":"https://res.cloudinary.com/btkyve5m/image/upload/v1794465120/i9wylmlhbru9ktddzgfy.webp","commemorative":["https://res.cloudinary.com/btkyve5m/image/upload/v1794465121/pf17aazy4ohxqfc07mpk.webp"],"vod":"https://youtu.be/ZXUjycaA6HU","vodThumb":"https://img.youtube.com/vi/ZXUjycaA6HU/hqdefault.jpg","meta":[{"label":"Iroha","count":1,"color":"#22c55e"},{"label":"Towa","count":1,"color":"#ff4d6d"},{"label":"Kaela","count":1,"color":"#00e5ff"},{"label":"Moona (Kobo)","count":1,"color":"#facc15"},{"label":"Matsuri","count":1,"color":"#cbd5e1"},{"label":"Ayame","count":1,"color":"#38bdf8"},{"label":"Vivi","count":1,"color":"#c084fc"},{"label":"Chihaya","count":1,"color":"#fb7185"},{"label":"Hajime","count":1,"color":"#f97316"},{"label":"Hajime (Kanata)","count":1,"color":"#6366f1"},{"label":"Sora (Kiara)","count":1,"color":"#14b8a6"}]},
+      {"id":"t-7","name":"Weekly #1 Nov + Arbin","winner":"Dejet","date":"2026-11-04","location":"Arcanum Bintaro","players":10,"oshi":"Kiara","second":"LightHalcyon","third":"Gana","color":"purple","firstDeck":"https://res.cloudinary.com/btkyve5m/image/upload/v1793816487/ttg4vkvlhdoc23kuhsro.webp","secondDeck":"https://res.cloudinary.com/btkyve5m/image/upload/v1793816302/asp2wdrv259njizztfx8.webp","thirdDeck":"https://res.cloudinary.com/btkyve5m/image/upload/v1793816488/vuvzmjgwkzpf7tq2jcvl.webp","commemorative":["https://res.cloudinary.com/btkyve5m/image/upload/v1793816304/fpshrkxcm9oguqk2rcsx.webp"],"meta":[{"label":"Hajime","count":2,"color":"#22c55e"},{"label":"Kanata (Hajime)","count":1,"color":"#ff4d6d"},{"label":"Iroha","count":2,"color":"#00e5ff"},{"label":"Zeta","count":1,"color":"#facc15"},{"label":"Chihaya","count":1,"color":"#cbd5e1"},{"label":"Kiara (Sora Summer)","count":1,"color":"#38bdf8"},{"label":"Towa-sama","count":1,"color":"#c084fc"}]},
+      {"id":"t-8","name":"Weekly #5 Oct + Arbin","winner":"ArchZetaNorma","date":"2026-10-28","location":"Arcanum Bintaro","players":12,"oshi":"Azki","second":"AdrielJS","third":"Chiia","color":"red","firstDeck":"https://i.ibb.co/Jjy1SPXT/3340.jpg","secondDeck":"https://res.cloudinary.com/btkyve5m/image/upload/v1793818391/dd2koi11lgly93c722pg.webp","thirdDeck":"https://res.cloudinary.com/btkyve5m/image/upload/v1793818393/jucqok6kal4dkir5qqyq.webp","vod":"https://youtu.be/yuEZEHM_d5U","vodThumb":"https://img.youtube.com/vi/yuEZEHM_d5U/hqdefault.jpg","meta":[{"label":"Azki","count":1,"color":"#22c55e"},{"label":"Hajime","count":3,"color":"#ff4d6d"},{"label":"Chihaya","count":1,"color":"#00e5ff"},{"label":"Mio Liz Bae","count":1,"color":"#facc15"},{"label":"Risu (moona)","count":1,"color":"#cbd5e1"},{"label":"Towa","count":1,"color":"#38bdf8"},{"label":"Irys","count":1,"color":"#c084fc"},{"label":"Noel","count":1,"color":"#fb7185"},{"label":"Koyori S","count":1,"color":"#f97316"},{"label":"Ollie (Reine)","count":1,"color":"#6366f1"}]},
+      {"id":"t-9","name":"Weekly #4 Oct + Arbin","winner":"LightHalcyon","date":"2026-10-21","location":"Arcanum Bintaro","players":8,"oshi":"Chihaya Rindo","color":"white","firstDeck":"https://i.ibb.co/Lhpypr7g/2829.jpg","vod":"https://youtu.be/u8b_q1sTzws","vodThumb":"https://img.youtube.com/vi/u8b_q1sTzws/hqdefault.jpg","notes":"Few mistakes, but got high roll.","meta":[{"label":"Iroha","count":2,"color":"#22c55e"},{"label":"Azki","count":1,"color":"#ff4d6d"},{"label":"Towa","count":1,"color":"#00e5ff"},{"label":"Hajime","count":1,"color":"#facc15"},{"label":"Kanade","count":1,"color":"#cbd5e1"},{"label":"Moona","count":1,"color":"#38bdf8"},{"label":"Lamy","count":1,"color":"#c084fc"}]},
+      {"id":"t-10","name":"Weekly #3 Oct + Arbin","winner":"HikaruReii","date":"2026-10-14","location":"Arcanum Bintaro","players":10,"oshi":"Iroha","color":"green","firstDeck":"https://i.ibb.co/wZZyFzs2/2827.jpg","vod":"https://youtu.be/JfoATEQg12U","vodThumb":"https://img.youtube.com/vi/JfoATEQg12U/hqdefault.jpg","notes":"Consistent and still very viable in the latest meta","meta":[{"label":"Iroha","count":1,"color":"#22c55e"},{"label":"Moona","count":1,"color":"#ff4d6d"},{"label":"Koyori S","count":1,"color":"#00e5ff"},{"label":"Kaela","count":1,"color":"#facc15"},{"label":"Kanata (hajime)","count":1,"color":"#cbd5e1"},{"label":"Hajime","count":1,"color":"#38bdf8"},{"label":"Azki","count":1,"color":"#c084fc"},{"label":"Towa","count":1,"color":"#fb7185"},{"label":"Chihaya","count":1,"color":"#f97316"},{"label":"Gigi","count":1,"color":"#6366f1"}]},
+      {"id":"t-11","name":"Halloween Bloom Cup(with special exception)","winner":"ArchZetanorma","date":"2026-10-07","location":"Arca Bintaro","players":11,"oshi":"Riona","color":"purple","firstDeck":"https://i.ibb.co/KzBqZJN9/2818.jpg","vod":"https://youtu.be/KluNEoPq750","vodThumb":"https://img.youtube.com/vi/KluNEoPq750/hqdefault.jpg","meta":[{"label":"Marine","count":2,"color":"#22c55e"},{"label":"Koyori S","count":2,"color":"#ff4d6d"},{"label":"Iroha","count":2,"color":"#00e5ff"},{"label":"Polka","count":1,"color":"#facc15"},{"label":"Riona","count":2,"color":"#cbd5e1"},{"label":"Ayame","count":1,"color":"#38bdf8"},{"label":"Sora S","count":1,"color":"#c084fc"}]},
+      {"id":"t-12","name":"Weekly #5 Sept + ArBin","winner":"Mr Turki","date":"2026-09-30","location":"Arcanum Bintaro","players":10,"oshi":"Kaela","color":"yellow","firstDeck":"https://i.ibb.co/qLK8sJ7M/2808.jpg","notes":"1st match loss dice hajime\n2nd match win dice first, Azki\n3rd match win dice first, Iroha.","meta":[{"label":"Koyori summer","count":1,"color":"#22c55e"},{"label":"Azki","count":1,"color":"#ff4d6d"},{"label":"Hajime","count":2,"color":"#00e5ff"},{"label":"Towa","count":1,"color":"#facc15"},{"label":"Nene","count":1,"color":"#cbd5e1"},{"label":"Kaela","count":1,"color":"#38bdf8"},{"label":"Iroha","count":1,"color":"#c084fc"},{"label":"Chihaya","count":1,"color":"#fb7185"},{"label":"Risu","count":1,"color":"#f97316"}]},
+      {"id":"t-13","name":"Weekly #4 Sept + ArBin","winner":"Mr Turki","date":"2026-09-23","location":"Arcanum Bintaro","players":10,"oshi":"Kaela","color":"yellow","firstDeck":"https://i.ibb.co/d4T1WmRC/1000072574.jpg","vod":"https://youtu.be/VrKvItDm_E0","vodThumb":"https://img.youtube.com/vi/VrKvItDm_E0/hqdefault.jpg","notes":"⚒️ 1st Match: Kaela | Win\n💄 2nd Match: Vivi | Win\n🌙 3rd Match: Moona | Win","meta":[{"label":"Koyori Summer","count":1,"color":"#22c55e"},{"label":"Moona","count":1,"color":"#ff4d6d"},{"label":"Kaela","count":2,"color":"#00e5ff"},{"label":"Vivi","count":2,"color":"#facc15"},{"label":"Towa","count":1,"color":"#cbd5e1"},{"label":"Azki","count":1,"color":"#38bdf8"},{"label":"Lamy","count":1,"color":"#c084fc"},{"label":"Matsuri","count":1,"color":"#fb7185"}]},
+      {"id":"t-14","name":"Weekly #3 Sept + ArBin","winner":"Siuspras","date":"2026-09-16","location":"Arcanum Bintaro","players":8,"oshi":"Koyori Summer","color":"blue","deckCode":"aEVCMDEtMDAzfGhFQjAxLTAxODo0LGhFQjAxLTAxOTo0LGhFQjAxLTAyMDo0LGhFQjAxLTAyMjozLGhFQjAxLTAyMzoxLGhFQjAxLTAyNDo0LGhTRDA2LTAwODoyLGhCUDA0LTEwNTo0LGhCUDA0LTEwMDoxLGhCUDA0LTA5NzoxLGhCUDA2LTA5Mzo0LGhCUDA4LTA2MjoyLGhCUDAxLTA1NjoxLGhCUDAxLTA2MDoyLGhCUDAxLTA2MToyLGhCUDA0LTAwODoxLGhCUDA0LTAwOTozLGhCUDA0LTAxMjo0LGhCUDAzLTA4ODoxLGhCUDA1LTA3NDoxLGhCUDA3LTA5NDoxfGhZMDYtMDAxOjIw"}
+    ];
+
+    // App State
+    let activeMonth = 'ALL';
+    let activeWinner = '';
+    let searchQuery = '';
+    let viewMode = 'grid';
+    let activeModalIndex = 0;
+    let overviewChart = null;
+    let modalChart = null;
+
+    // Normalize winner names for stats (e.g. ArchZetaNorma vs ArchZetanorma)
+    function normalizeName(name) {
+      return name.trim().toLowerCase();
+    }
+
+    function getChampionStats() {
+      const map = new Map();
+      tournaments.forEach(t => {
+        const key = normalizeName(t.winner);
+        if (!map.has(key)) {
+          map.set(key, { display: t.winner, wins: 0, latest: t.date, key });
+        }
+        const entry = map.get(key);
+        entry.wins += 1;
+        if (t.date > entry.latest) {
+          entry.latest = t.date;
+          entry.display = t.winner;
+        }
+      });
+      return Array.from(map.values()).sort((a, b) => b.wins - a.wins || b.latest.localeCompare(a.latest));
+    }
+
+    function getFilteredTournaments() {
+      return tournaments.filter(t => {
+        const mMatch = activeMonth === 'ALL' || (t.date && String(t.date).slice(0, 7) === activeMonth);
+        const wMatch = !activeWinner || normalizeName(t.winner) === activeWinner;
+        const q = searchQuery.trim().toLowerCase();
+        const qMatch = !q ||
+          t.name.toLowerCase().includes(q) ||
+          t.winner.toLowerCase().includes(q) ||
+          (t.oshi && t.oshi.toLowerCase().includes(q)) ||
+          (t.location && t.location.toLowerCase().includes(q));
+        return mMatch && wMatch && qMatch;
+      });
+    }
+
+    function showToast(msg) {
+      const wrap = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'toast-item pointer-events-auto px-4 py-2.5 rounded-xl bg-s1 border border-[var(--brand)] text-xs font-bold shadow-xl flex items-center gap-2';
+      const dot = document.createElement('span');
+      dot.className = 'w-2 h-2 rounded-full brand-bg';
+      const text = document.createElement('span');
+      text.textContent = msg;
+      el.append(dot, text);
+      wrap.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2400);
+    }
+
+    function animateCounter(id, target) {
+      const el = document.getElementById(id);
+      if (!el) return;
+      const start = performance.now();
+      const dur = 800;
+      function step(now) {
+        const p = Math.min((now - start) / dur, 1);
+        const eased = 1 - Math.pow(1 - p, 3);
+        el.textContent = Math.round(eased * target);
+        if (p < 1) requestAnimationFrame(step);
+      }
+      requestAnimationFrame(step);
+    }
+
+    function populateWinnerDropdown() {
+      const select = document.getElementById('winner-filter');
+      const stats = getChampionStats();
+      if (activeWinner && !stats.some(s => s.key === activeWinner)) activeWinner = '';
+      select.innerHTML = '<option value="">All Champions</option>' +
+        stats.map(s => `<option value="${escapeAttr(s.key)}">${escapeAttr(s.display)} (${Number(s.wins) || 0})</option>`).join('');
+      select.value = activeWinner;
+    }
+
+    function formatMonthLabel(ym) {
+      const [yearStr, monthStr] = String(ym || '').split('-');
+      const year = Number(yearStr);
+      const month = Number(monthStr);
+      if (!Number.isFinite(year) || !Number.isFinite(month) || month < 1 || month > 12) return ym || '';
+      return `${new Date(year, month - 1, 1).toLocaleString('en-US', { month: 'short' })} ${year}`;
+    }
+
+    function renderMonthPills() {
+      const wrap = document.getElementById('month-pills');
+      if (!wrap) return;
+      const months = [...new Set(tournaments
+        .map(t => String(t.date || '').slice(0, 7))
+        .filter(ym => /^\d{4}-\d{2}$/.test(ym)))]
+        .sort()
+        .reverse();
+      if (activeMonth !== 'ALL' && !months.includes(activeMonth)) activeMonth = 'ALL';
+      const idleClass = 'month-pill px-3.5 py-1.5 rounded-full text-xs font-bold transition bg-s2 text-mid hover:text-[var(--text-bright)] border border-soft';
+      const activeClass = 'month-pill px-3.5 py-1.5 rounded-full text-xs font-bold transition brand-bg text-slate-950';
+      const entries = [{ value: 'ALL', label: 'All Months' }, ...months.map(value => ({ value, label: formatMonthLabel(value) }))];
+      wrap.innerHTML = entries.map(entry => {
+        const selected = entry.value === activeMonth;
+        return `<button type="button" data-month="${escapeAttr(entry.value)}" aria-pressed="${selected}" class="${selected ? activeClass : idleClass}">${escapeAttr(entry.label)}</button>`;
+      }).join('');
+    }
+
+    function bindHoloTilt(el) {
+      el.addEventListener('pointermove', (e) => {
+        const r = el.getBoundingClientRect();
+        const x = e.clientX - r.left;
+        const y = e.clientY - r.top;
+        const px = (x / r.width) * 100;
+        const py = (y / r.height) * 100;
+        const rx = ((y / r.height) - 0.5) * -8;
+        const ry = ((x / r.width) - 0.5) * 10;
+        el.style.setProperty('--mx', `${px}%`);
+        el.style.setProperty('--my', `${py}%`);
+        el.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-3px)`;
+      });
+      el.addEventListener('pointerleave', () => {
+        el.style.transform = 'perspective(900px) rotateX(0deg) rotateY(0deg) translateY(0px)';
+      });
+    }
+
+    function formatDateNice(iso) {
+      if (!iso) return 'TBA';
+      const [y, m, d] = iso.split('-');
+      const months = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+      return `${d} ${months[Number(m) - 1] || m} ${y}`;
+    }
+
+    function getDeckPhotoEntries(t) {
+      return [
+        { label: '1st Winner Deck', url: t.firstDeck, nick: null },
+        { label: '2nd Winner Deck', url: t.secondDeck, nick: t.second },
+        { label: '3rd Winner Deck', url: t.thirdDeck, nick: t.third }
+      ].filter(p => p.url || p.nick);
+    }
+
+    function renderEditPhotoFields(t) {
+      const container = document.getElementById('edit-photo-fields');
+      if (!container) return;
+      const decks = [
+        { key: 'firstDeck', id: 'edit-first-deck', label: '1st Winner Deck' },
+        { key: 'secondDeck', id: 'edit-second-deck', label: '2nd Winner Deck' },
+        { key: 'thirdDeck', id: 'edit-third-deck', label: '3rd Winner Deck' }
+      ];
+      const deckHtml = decks.map(d => {
+        const url = t[d.key] || '';
+        return `
+          <div class="rounded-xl bg-s3 border border-soft p-3 space-y-2">
+            <div class="flex items-center gap-3">
+              <div class="w-16 h-12 rounded-lg overflow-hidden bg-s2 border border-soft shrink-0 flex items-center justify-center">
+                ${url ? `<img src="${escapeAttr(url)}" alt="${escapeAttr(d.label)}" class="w-full h-full object-cover" loading="lazy" />` : `<span class="text-[9px] font-bold text-dim text-center px-1 leading-tight">No photo</span>`}
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="text-[11px] font-bold uppercase tracking-wider text-mid">${d.label}</div>
+                <input id="${d.id}-file" type="file" accept="image/*" class="block w-full text-[11px] text-mid mt-1.5" />
+              </div>
+            </div>
+            ${url ? `<label class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-rose-400 cursor-pointer"><input type="checkbox" id="${d.id}-remove" class="accent-rose-500" /> Remove current photo</label>` : ''}
+          </div>`;
+      }).join('');
+      const photos = Array.isArray(t.commemorative) ? t.commemorative.filter(Boolean) : [];
+      const commHtml = `
+        <div class="rounded-xl bg-s3 border border-soft p-3 space-y-2.5">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-mid">Commemorative Photos</div>
+          ${photos.length ? `<div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+            ${photos.map((url, i) => `
+              <div class="rounded-lg overflow-hidden border border-soft bg-s2">
+                <img src="${escapeAttr(url)}" alt="Commemorative photo ${i + 1}" class="w-full aspect-[4/3] object-cover" loading="lazy" />
+                <label class="flex items-center gap-1.5 px-2 py-1.5 text-[10px] font-semibold text-rose-400 cursor-pointer bg-s2">
+                  <input type="checkbox" class="edit-comm-remove accent-rose-500" data-index="${i}" /> Remove
+                </label>
+              </div>`).join('')}
+          </div>` : `<p class="text-[11px] text-dim">No commemorative photos yet.</p>`}
+          <div>
+            <label class="block text-[11px] font-semibold text-mid mb-1">Add commemorative photos</label>
+            <input id="edit-commemorate-files" type="file" accept="image/*" multiple class="block w-full text-[11px] text-mid" />
+          </div>
+        </div>`;
+      container.innerHTML = deckHtml + commHtml;
+    }
+
+    async function collectEditMediaChanges(t) {
+      const payload = {};
+      const updatedFields = {};
+      const decks = [
+        { key: 'firstDeck', col: 'firstWinnerDeck', id: 'edit-first-deck', legacy: true },
+        { key: 'secondDeck', col: 'secondWinnerDeck', id: 'edit-second-deck' },
+        { key: 'thirdDeck', col: 'thirdWinnerDeck', id: 'edit-third-deck' }
+      ];
+      for (const d of decks) {
+        const file = document.getElementById(`${d.id}-file`)?.files?.[0] || null;
+        const remove = !!document.getElementById(`${d.id}-remove`)?.checked;
+        if (file) {
+          const url = await uploadImageToWorker(file);
+          payload[`winner.${d.col}`] = url;
+          updatedFields[d.key] = url;
+          if (d.legacy && t._raw?.winner?.imageUrl) payload['winner.imageUrl'] = null;
+        } else if (remove) {
+          payload[`winner.${d.col}`] = null;
+          updatedFields[d.key] = undefined;
+          if (d.legacy && t._raw?.winner?.imageUrl) payload['winner.imageUrl'] = null;
+        }
+      }
+      const existing = Array.isArray(t.commemorative) ? t.commemorative.filter(Boolean) : [];
+      const removed = new Set(Array.from(document.querySelectorAll('#edit-photo-fields .edit-comm-remove:checked')).map(cb => Number(cb.getAttribute('data-index'))));
+      const kept = existing.filter((_, i) => !removed.has(i));
+      const newFiles = Array.from(document.getElementById('edit-commemorate-files')?.files || []);
+      if (removed.size > 0 || newFiles.length > 0) {
+        const uploaded = await Promise.all(newFiles.map(uploadImageToWorker));
+        const finalList = kept.concat(uploaded);
+        payload.commemorativePhotos = finalList;
+        updatedFields.commemorative = finalList;
+      }
+      return { payload, updatedFields };
+    }
+
+    function parseDeckCodeSections(deckCode) {
+      if (!deckCode || !cardPool.length) return [];
+      try {
+        const parts = atob(deckCode).split('|');
+        const defs = [
+          { title: 'Oshi', raw: parts[0], color: 'var(--sec-oshi-ink)' },
+          { title: 'Main Deck', raw: parts[1], color: 'var(--sec-main-ink)' },
+          { title: 'Cheer Deck', raw: parts[2], color: 'var(--sec-cheer-ink)' }
+        ];
+        return defs.map(sec => {
+          if (!sec.raw) return null;
+          const cards = sec.raw.split(',').map(pair => {
+            const [id, qtyStr] = pair.split(':');
+            if (!id) return null;
+            const card = cardPool.find(c => c.card_id === id);
+            const qty = qtyStr ? (parseInt(qtyStr, 10) || 1) : 1;
+            return { id, qty, card };
+          }).filter(Boolean);
+          return cards.length ? { ...sec, cards, total: cards.reduce((n, c) => n + c.qty, 0) } : null;
+        }).filter(Boolean);
+      } catch (err) {
+        return [];
+      }
+    }
+
+    function renderTournaments() {
+      const list = getFilteredTournaments();
+      const container = document.getElementById('tournament-container');
+      const empty = document.getElementById('empty-state');
+      document.getElementById('result-count').textContent = list.length;
+
+      if (list.length === 0) {
+        container.innerHTML = '';
+        const noRecords = tournaments.length === 0;
+        const titleEl = document.getElementById('empty-state-title');
+        const copyEl = document.getElementById('empty-state-copy');
+        if (titleEl) titleEl.textContent = noRecords ? 'No tournaments recorded yet' : 'No matching tournaments';
+        if (copyEl) copyEl.textContent = noRecords ? 'New events will appear here once they are added to the archive.' : 'Try clearing your filters or searching a different player name.';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      if (viewMode === 'grid') {
+        container.className = 'grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5';
+        container.innerHTML = list.map((t, idx) => {
+          const theme = getTheme(t.color);
+          const accent = theme.accent;
+          const isLatest = t.id === tournaments[0].id;
+          const bgImg = renderOshiBg(t, 'oshi-bg-img', t.oshi || t.winner);
+          return `
+            <article class="holo-card reveal rounded-3xl p-5 cursor-pointer flex flex-col justify-between gap-4" tabindex="0" role="button" aria-label="${escapeAttr(`Open details for ${t.name || 'tournament'}`)}" data-id="${escapeAttr(t.id)}" data-deck="${escapeAttr(t.color)}" style="--card-accent: ${theme.accent}; --card-accent-soft: ${theme.soft}; --card-accent-alt: ${theme.alt}; transition-delay: ${Math.min(idx * 40, 280)}ms;">
+              <div class="oshi-card-bg">${bgImg}</div>
+              <div class="relative z-10 space-y-3">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[11px] font-bold" style="background: ${accent}22; color: var(--deck-ink); border: 1px solid ${accent}44;">
+                    ${isLatest ? 'Latest' : escapeAttr(formatDateNice(t.date))}
+                  </span>
+                  ${t.vod ? `<span class="inline-flex items-center gap-1 text-[10px] font-extrabold uppercase tracking-wider px-2 py-0.5 rounded-md" style="color: var(--brand); background: color-mix(in srgb, var(--brand) 10%, transparent); border: 1px solid color-mix(in srgb, var(--brand) 40%, transparent);"><i data-lucide="play" class="w-2.5 h-2.5"></i>VOD</span>` : ''}
+                </div>
+
+                <h3 class="font-display font-black text-lg leading-snug line-clamp-2">${escapeAttr(t.name)}</h3>
+
+                <div class="flex items-center gap-2 text-xs text-mid">
+                  <i data-lucide="map-pin" class="w-3.5 h-3.5 shrink-0" style="color: var(--deck-ink);"></i>
+                  <span class="truncate">${escapeAttr(t.location || 'Arcanum Bintaro')}</span>
+                  ${t.players ? `<span class="text-dim">·</span><span>${escapeAttr(t.players)}P</span>` : ''}
+                </div>
+              </div>
+
+              <div class="relative z-10 pt-3 border-t border-soft flex items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-8 h-8 rounded-xl flex items-center justify-center shrink-0" style="background: var(--gold-soft); color: var(--gold); border: 1px solid var(--gold-border);">
+                    <i data-lucide="trophy" class="w-4 h-4"></i>
+                  </span>
+                  <div class="min-w-0">
+                    <div class="text-[10px] uppercase tracking-wider font-bold leading-none" style="color: var(--gold);">Champion</div>
+                    <div class="font-extrabold text-sm truncate mt-0.5">${escapeAttr(t.winner)}</div>
+                  </div>
+                </div>
+                ${t.oshi ? `<span class="text-[11px] font-bold px-2 py-1 rounded-lg bg-s2 border border-soft shrink-0">${escapeAttr(t.oshi)}</span>` : `<i data-lucide="arrow-up-right" class="w-4 h-4 text-dim shrink-0"></i>`}
+              </div>
+            </article>
+          `;
+        }).join('');
+      } else {
+        container.className = 'relative max-w-3xl mx-auto space-y-5 pl-6 sm:pl-10';
+        container.innerHTML = `<div class="timeline-line absolute left-2 sm:left-3.5 top-2 bottom-2 w-0.5 rounded-full"></div>` +
+          list.map((t, idx) => {
+            const theme = getTheme(t.color);
+            const accent = theme.accent;
+            const bgImg = renderOshiBg(t, 'oshi-bg-img', t.oshi || t.winner);
+            return `
+              <article class="holo-card reveal relative rounded-2xl p-5 cursor-pointer" tabindex="0" role="button" aria-label="${escapeAttr(`Open details for ${t.name || 'tournament'}`)}" data-id="${escapeAttr(t.id)}" data-deck="${escapeAttr(t.color)}" style="--card-accent: ${theme.accent}; --card-accent-soft: ${theme.soft}; --card-accent-alt: ${theme.alt}; transition-delay: ${Math.min(idx * 35, 240)}ms;">
+                <div class="oshi-card-bg">${bgImg}</div>
+                <span class="absolute -left-[22px] sm:-left-[34px] top-6 w-3.5 h-3.5 rounded-full ring-4 ring-[var(--bg)] z-10" style="background: ${accent};"></span>
+                <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+                  <div>
+                    <div class="text-[11px] font-bold uppercase tracking-wider" style="color: var(--deck-ink);">${escapeAttr(formatDateNice(t.date))}</div>
+                    <h3 class="font-display font-black text-lg mt-0.5">${escapeAttr(t.name)}</h3>
+                    <p class="text-xs text-mid mt-1">${escapeAttr(t.location || 'Arcanum Bintaro')}${t.players ? ` · ${escapeAttr(t.players)} players` : ''}</p>
+                  </div>
+                  <div class="flex items-center gap-3 shrink-0">
+                    <div class="text-left sm:text-right">
+                      <div class="text-[10px] font-bold uppercase tracking-wider" style="color: var(--gold);">1st Place</div>
+                      <div class="font-extrabold text-sm">${escapeAttr(t.winner)}</div>
+                    </div>
+                    <span class="w-9 h-9 rounded-xl flex items-center justify-center" style="background: ${accent}20; color: var(--deck-ink);">
+                      <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                    </span>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join('');
+      }
+
+      if (window.lucide) lucide.createIcons();
+
+      // Bind tilt & click + scroll reveal
+      const cards = container.querySelectorAll('.holo-card');
+      cards.forEach(card => {
+        bindHoloTilt(card);
+        const openCard = () => {
+          const id = card.getAttribute('data-id');
+          openDetailModalById(id);
+        };
+        card.addEventListener('click', openCard);
+        card.addEventListener('keydown', (e) => {
+          if (e.target !== card) return;
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            openCard();
+          }
         });
-    </script>
-  </body>
+      });
+
+      const io = new IntersectionObserver((entries, obs) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            entry.target.classList.add('visible');
+            obs.unobserve(entry.target);
+          }
+        });
+      }, { threshold: 0.08 });
+      cards.forEach(c => io.observe(c));
+    }
+
+    function renderLeaderboard() {
+      const stats = getChampionStats();
+      const maxWins = stats[0] ? stats[0].wins : 1;
+      const listEl = document.getElementById('leaderboard-list');
+
+      listEl.innerHTML = stats.map((s, i) => {
+        const pct = Math.round((s.wins / maxWins) * 100);
+        const rankStyle = i === 0
+          ? 'style="color: var(--gold); background: var(--gold-soft); border: 1px solid var(--gold-border);"'
+          : i === 1 ? 'class="text-slate-300 bg-slate-400/15"' : i === 2 ? 'class="text-orange-400 bg-orange-400/15"' : 'class="text-mid bg-s2"';
+        const rankClass = i === 0 ? '' : (i === 1 ? 'text-slate-300 bg-slate-400/15' : i === 2 ? 'text-orange-400 bg-orange-400/15' : 'text-mid bg-s2');
+        const barStyle = i === 0
+          ? 'background: linear-gradient(90deg, var(--gold), #f59e0b);'
+          : 'background: linear-gradient(90deg, var(--brand), #8b7cf6);';
+        const isActive = activeWinner === s.key;
+        return `
+          <button type="button" data-champ="${escapeAttr(s.key)}" class="champ-row w-full text-left p-3.5 rounded-2xl border transition flex items-center gap-3.5 ${isActive ? 'border-[var(--brand)] bg-s2' : 'border-soft bg-s2 hover:bg-s2 hover:border-[var(--border-strong)]'}">
+            <span class="w-8 h-8 rounded-xl flex items-center justify-center font-black text-xs shrink-0 ${rankClass}" ${i === 0 ? rankStyle : ''}>#${i + 1}</span>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-2">
+                <span class="font-extrabold text-sm truncate">${escapeAttr(s.display)}</span>
+                <span class="text-xs font-black brand-text tabular-nums">${Number(s.wins) || 0} ${s.wins === 1 ? 'Win' : 'Wins'}</span>
+              </div>
+              <div class="mt-2 h-2 rounded-full bg-s3 overflow-hidden">
+                <div class="trophy-bar-fill h-full rounded-full" data-target="${pct}" style="${barStyle}"></div>
+              </div>
+            </div>
+          </button>
+        `;
+      }).join('');
+
+      requestAnimationFrame(() => {
+        listEl.querySelectorAll('.trophy-bar-fill').forEach(bar => {
+          bar.style.width = `${bar.getAttribute('data-target')}%`;
+        });
+      });
+
+      listEl.querySelectorAll('.champ-row').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const key = btn.getAttribute('data-champ');
+          activeWinner = activeWinner === key ? '' : key;
+          document.getElementById('winner-filter').value = activeWinner;
+          renderTournaments();
+          renderLeaderboard();
+          document.getElementById('archive').scrollIntoView({ behavior: 'smooth' });
+          if (activeWinner) showToast(`Showing wins for ${btn.querySelector('.font-extrabold').textContent}`);
+        });
+      });
+    }
+
+    const DONUT_PALETTE = ['#00bcd4', '#6366f1', '#14b8a6', '#8b5cf6', '#f59e0b', '#e879b9', '#64748b', '#22d3ee'];
+
+    function renderOverviewChart() {
+      const ctx = document.getElementById('overviewMetaChart');
+      if (!ctx) return;
+      if (overviewChart) overviewChart.destroy();
+
+      const latest = tournaments[0] || null;
+      const meta = getTournamentMeta(latest);
+      const metaEvent = document.getElementById('overview-meta-event');
+      if (metaEvent) metaEvent.textContent = latest ? latest.name : 'No events';
+      const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+      overviewChart = new Chart(ctx, {
+        type: 'doughnut',
+        data: {
+          labels: meta.map(m => m.label),
+          datasets: [{
+            data: meta.map(m => m.count),
+            backgroundColor: meta.map((_, i) => DONUT_PALETTE[i % DONUT_PALETTE.length]),
+            borderColor: isDark ? '#131d2a' : '#ffffff',
+            borderWidth: 3,
+            hoverOffset: 8
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          cutout: '62%',
+          animation: { duration: 900 },
+          plugins: {
+            legend: {
+              position: 'right',
+              labels: {
+                color: isDark ? '#cbd5e1' : '#334155',
+                boxWidth: 10,
+                boxHeight: 10,
+                usePointStyle: true,
+                font: { size: 11, weight: '600' }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function openDetailModalById(id) {
+      const idx = tournaments.findIndex(t => t.id === id);
+      if (idx === -1) return;
+      activeModalIndex = idx;
+      const t = tournaments[idx];
+      const panel = document.getElementById('detail-modal-panel');
+      const theme = getTheme(t.color);
+      const accent = theme.accent;
+      panel.style.setProperty('--deck-accent', theme.accent);
+      panel.style.setProperty('--deck-accent-soft', theme.soft);
+      panel.style.setProperty('--deck-accent-alt', theme.alt);
+      panel.style.setProperty('--deck-accent-border', theme.border);
+      panel.setAttribute('data-deck', t.color || 'blue');
+
+      const bannerImg = renderOshiBg(t, 'oshi-banner-img', t.oshi || t.winner);
+      const deckPhotos = getDeckPhotoEntries(t);
+      const commemorative = Array.isArray(t.commemorative) ? t.commemorative.filter(Boolean) : [];
+      const deckSections = parseDeckCodeSections(t.deckCode);
+      const hasMeta = Array.isArray(t.meta) && t.meta.length > 0;
+      const hasVod = !!t.vod;
+
+      const deckPhotosHtml = deckPhotos.length ? `
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="font-display font-black text-base flex items-center gap-2">
+              <i data-lucide="images" class="w-4 h-4 brand-text"></i> Winning Decklists
+            </h4>
+            <span class="text-[11px] font-semibold text-dim">Click a photo to enlarge</span>
+          </div>
+          <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-3">
+            ${deckPhotos.map(p => `
+              <div class="rounded-2xl bg-s2 border border-soft overflow-hidden flex flex-col">
+                <div class="px-3.5 py-2.5 border-b border-soft flex items-center justify-between gap-2">
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider" style="color: var(--deck-ink);">${escapeAttr(p.label)}</span>
+                  ${p.nick ? `<span class="text-[11px] font-semibold text-mid truncate">${escapeAttr(p.nick)}</span>` : ''}
+                </div>
+                ${p.url ? `
+                  <a href="${escapeAttr(p.url)}" target="_blank" rel="noopener noreferrer" class="group relative block bg-black/25 overflow-hidden">
+                    <img src="${escapeAttr(p.url)}" alt="${escapeAttr(p.label)}" loading="lazy" decoding="async" class="w-full aspect-[4/3] object-cover group-hover:scale-[1.03] transition duration-300" />
+                    <span class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-black/65 text-[10px] font-bold text-white/90 backdrop-blur">Open ?</span>
+                  </a>
+                ` : `
+                  <div class="flex-1 min-h-[140px] flex items-center justify-center px-4 py-6 text-center text-xs font-semibold text-dim">No deck photo uploaded yet</div>
+                `}
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      ` : '';
+
+      const deckListHtml = deckSections.length ? `
+        <div class="space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="font-display font-black text-base flex items-center gap-2">
+              <i data-lucide="list" class="w-4 h-4 brand-text"></i> Winning Decklist
+            </h4>
+            <span class="text-[11px] font-semibold text-dim">${deckSections.reduce((n, s) => n + s.total, 0)} cards</span>
+          </div>
+          ${deckSections.map(sec => `
+            <div class="rounded-2xl bg-s2 border border-soft p-4 space-y-2.5">
+              <div class="flex items-center justify-between">
+                <span class="text-[11px] font-extrabold uppercase tracking-wider" style="color: ${sec.color};">${escapeAttr(sec.title)}</span>
+                <span class="text-[11px] font-bold text-dim">${Number(sec.total) || 0}</span>
+              </div>
+              <div class="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-2">
+                ${sec.cards.map(c => {
+                  const name = c.card ? c.card.card_name : c.id;
+                  const src = c.card ? getImagePath(c.card.card_id) : '';
+                  return `<a ${src ? `href="${escapeAttr(src)}" target="_blank" rel="noopener noreferrer"` : ''} class="relative rounded-lg overflow-hidden border border-soft bg-black/25 block group" title="${escapeAttr(name)}${c.qty > 1 ? ` ×${c.qty}` : ''}">
+                    ${src ? `<img src="${escapeAttr(src)}" alt="${escapeAttr(name)}" loading="lazy" class="w-full aspect-[5/7] object-cover group-hover:scale-105 transition duration-300" />` : `<div class="w-full aspect-[5/7]"></div>`}
+                    ${c.qty > 1 ? `<span class="absolute top-1 right-1 min-w-[20px] h-5 px-1 rounded-full brand-bg text-slate-950 text-[10px] font-black flex items-center justify-center shadow">×${c.qty}</span>` : ''}
+                    <span class="absolute inset-x-0 bottom-0 bg-black/70 px-1 py-0.5 text-[9px] font-semibold text-white truncate opacity-0 group-hover:opacity-100 transition">${escapeAttr(name)}</span>
+                  </a>`;
+                }).join('')}
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      ` : '';
+
+      const commemorativeHtml = commemorative.length ? `
+        <div class="rounded-2xl bg-s2 border border-soft p-4 space-y-3">
+          <div class="flex items-center justify-between gap-2">
+            <h4 class="font-display font-black text-base flex items-center gap-2">
+              <i data-lucide="camera" class="w-4 h-4 brand-text"></i> Commemorative Photos
+            </h4>
+            <span class="text-[11px] font-semibold text-dim">${commemorative.length} photo${commemorative.length === 1 ? '' : 's'}</span>
+          </div>
+          <div class="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            ${commemorative.map((url, i) => `
+              <a href="${escapeAttr(url)}" target="_blank" rel="noopener noreferrer" class="group relative rounded-xl overflow-hidden border border-soft aspect-[4/3] bg-black/25 block">
+                <img src="${escapeAttr(url)}" alt="Commemorative photo ${i + 1}" loading="lazy" class="w-full h-full object-cover group-hover:scale-105 transition duration-300" />
+                <span class="absolute bottom-2 right-2 px-2 py-1 rounded-lg bg-black/65 text-[10px] font-bold text-white/90 backdrop-blur">Open ?</span>
+              </a>
+            `).join('')}
+          </div>
+        </div>
+      ` : '';
+
+      const chartCard = hasMeta ? `
+        <div class="rounded-2xl bg-s2 border border-soft p-4">
+          <div class="text-xs font-bold mb-2">Oshi Population</div>
+          <div class="relative h-52">
+            <canvas id="modalMetaChart"></canvas>
+          </div>
+        </div>
+      ` : '';
+
+      const vodCard = hasVod ? `
+        <a href="${escapeAttr(t.vod)}" target="_blank" rel="noopener noreferrer" class="group relative rounded-2xl overflow-hidden border border-soft block aspect-video bg-black">
+          <img src="${escapeAttr(t.vodThumb || '')}" alt="${escapeAttr(t.name)} VOD" loading="lazy" class="w-full h-full object-cover opacity-85 group-hover:scale-105 transition duration-500" />
+          <div class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent flex items-end justify-between p-3.5">
+            <span class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-white text-xs font-bold" style="background: rgba(15,23,42,0.72); border: 1px solid rgba(255,255,255,0.28); backdrop-filter: blur(4px);">
+              <i data-lucide="play" class="w-3.5 h-3.5 fill-current"></i> PLAY VIDEO
+            </span>
+            <span class="text-[11px] font-semibold text-white/90">YouTube ?</span>
+          </div>
+        </a>
+      ` : '';
+
+      const mediaHtml = (hasMeta || hasVod) ? `
+        <div class="${hasMeta && hasVod ? 'grid md:grid-cols-2 gap-4 items-center' : ''}">
+          ${chartCard}
+          ${vodCard}
+        </div>
+      ` : '';
+
+      const body = document.getElementById('detail-modal-body');
+      body.innerHTML = `
+        <div class="oshi-modal-banner p-5 sm:p-6 space-y-4">
+          ${bannerImg}
+          <div class="relative z-10 space-y-2.5 pr-8">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider" style="background: ${accent}22; color: var(--deck-ink); border: 1px solid ${accent}55;">${escapeAttr(formatDateNice(t.date))}</span>
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-s1 backdrop-blur border border-soft text-mid">${escapeAttr(t.location || 'Arcanum Bintaro')}</span>
+              ${t.players ? `<span class="px-2.5 py-1 rounded-full text-[11px] font-semibold bg-s1 backdrop-blur border border-soft text-mid">${escapeAttr(t.players)} Players</span>` : ''}
+            </div>
+            <h3 id="detail-modal-title" class="font-display font-black text-2xl sm:text-3xl leading-tight">${escapeAttr(t.name)}</h3>
+            ${t.oshi ? `<div class="flex flex-wrap items-center gap-2 text-xs font-bold">
+              <span class="px-2.5 py-1 rounded-lg bg-s1 backdrop-blur border border-soft" style="color: var(--deck-ink);">
+                Winning Oshi: ${escapeAttr(t.oshi)}
+              </span>
+            </div>` : ''}
+          </div>
+        </div>
+
+        <div class="grid sm:grid-cols-3 gap-3">
+          <div class="rounded-2xl bg-s2 border p-4" style="border-color: ${accent}55;">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider" style="color: var(--gold);">1st Place</div>
+            <div class="font-display font-black text-lg mt-1">${escapeAttr(t.winner)}</div>
+            <div class="text-xs text-mid mt-0.5">${t.oshi ? `Oshi: ${escapeAttr(t.oshi)}` : 'Champion'}</div>
+          </div>
+          <div class="rounded-2xl bg-s2 border border-soft p-4">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-slate-400">2nd Place</div>
+            <div class="font-display font-bold text-base mt-1">${escapeAttr(t.second || 'Not recorded')}</div>
+          </div>
+          <div class="rounded-2xl bg-s2 border border-soft p-4">
+            <div class="text-[10px] font-extrabold uppercase tracking-wider text-orange-400">3rd Place</div>
+            <div class="font-display font-bold text-base mt-1">${escapeAttr(t.third || 'Not recorded')}</div>
+          </div>
+        </div>
+
+        ${t.notes ? `
+          <div class="rounded-2xl bg-s2 border border-soft p-3.5 text-xs text-mid leading-relaxed">
+            <span class="font-extrabold uppercase tracking-wider text-[10px] brand-text block mb-1">Match Notes</span>
+            <span class="whitespace-pre-line">${escapeAttr(t.notes)}</span>
+          </div>
+        ` : ''}
+
+        ${mediaHtml}
+        ${deckPhotosHtml}
+        ${deckListHtml}
+        ${commemorativeHtml}
+      `;
+
+      document.getElementById('modal-prev-btn').disabled = idx === 0;
+      document.getElementById('modal-next-btn').disabled = idx === tournaments.length - 1;
+      const detailModal = document.getElementById('detail-modal');
+      const wasHidden = detailModal.classList.contains('hidden');
+      if (wasHidden) {
+        showModal('detail-modal', '#detail-modal-panel');
+      } else if (window.lucide) {
+        lucide.createIcons();
+      }
+
+      if (hasMeta) {
+        setTimeout(() => {
+          const ctx = document.getElementById('modalMetaChart');
+          if (!ctx) return;
+          if (modalChart) modalChart.destroy();
+          const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+          modalChart = new Chart(ctx, {
+            type: 'doughnut',
+            data: {
+              labels: t.meta.map(m => m.label),
+              datasets: [{
+                data: t.meta.map(m => m.count),
+                backgroundColor: t.meta.map((_, i) => DONUT_PALETTE[i % DONUT_PALETTE.length]),
+                borderColor: isDark ? '#1a2636' : '#f1f5f9',
+                borderWidth: 2
+              }]
+            },
+            options: {
+              responsive: true,
+              maintainAspectRatio: false,
+              cutout: '58%',
+              plugins: {
+                legend: {
+                  position: 'right',
+                  labels: {
+                    color: isDark ? '#cbd5e1' : '#334155',
+                    boxWidth: 9,
+                    usePointStyle: true,
+                    font: { size: 10, weight: '600' }
+                  }
+                }
+              }
+            }
+          });
+        }, 40);
+      }
+    }
+
+    function closeDetailModal() {
+      hideModal('detail-modal');
+    }
+
+    function updateFeaturedCardTheme(t) {
+      const card = document.getElementById('featured-holo-card');
+      const bg = document.getElementById('featured-oshi-bg');
+      if (!card || !bg) return;
+      const setTxt = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
+      const watchBtn = document.getElementById('watch-latest-vod');
+      const vodLink = document.getElementById('feat-vod-link');
+      const vodImg = document.getElementById('feat-vod-img');
+
+      if (!t) {
+        card.setAttribute('data-deck', 'blue');
+        card.setAttribute('aria-label', 'Inspect latest tournament details');
+        bg.innerHTML = '';
+        setTxt('feat-date', 'TBA');
+        setTxt('feat-event', 'No tournaments yet');
+        setTxt('feat-loc', '\u2014');
+        setTxt('feat-players', '0 Players');
+        setTxt('feat-winner', '\u2014');
+        setTxt('feat-oshi', '\u2014');
+        setTxt('feat-second', '\u2014');
+        setTxt('feat-third', '\u2014');
+        if (watchBtn) { watchBtn.removeAttribute('href'); watchBtn.style.display = 'none'; }
+        if (vodLink) { vodLink.removeAttribute('href'); vodLink.style.display = 'none'; }
+        if (vodImg) vodImg.removeAttribute('src');
+        return;
+      }
+
+      const theme = getTheme(t.color);
+      card.setAttribute('data-deck', t.color || 'blue');
+      card.setAttribute('aria-label', `Inspect details for ${t.name || 'latest tournament'}`);
+      card.style.setProperty('--card-accent', theme.accent);
+      card.style.setProperty('--card-accent-soft', theme.soft);
+      card.style.setProperty('--card-accent-alt', theme.alt);
+      bg.innerHTML = renderOshiBg(t, 'oshi-bg-img', t.oshi || t.winner);
+      setTxt('feat-date', t.date || 'TBA');
+      setTxt('feat-event', t.name || '');
+      setTxt('feat-loc', t.location || 'Arcanum Bintaro');
+      setTxt('feat-players', t.players ? `${t.players} Players` : 'Players TBA');
+      setTxt('feat-winner', t.winner || '');
+      setTxt('feat-oshi', t.oshi || '—');
+      setTxt('feat-second', t.second || '—');
+      setTxt('feat-third', t.third || '—');
+
+      const vod = t.vod || '';
+      if (watchBtn) {
+        if (vod) {
+          watchBtn.href = vod;
+          watchBtn.style.display = '';
+        } else {
+          watchBtn.removeAttribute('href');
+          watchBtn.style.display = 'none';
+        }
+      }
+      if (vodLink && vodImg) {
+        if (vod) {
+          vodLink.href = vod;
+          vodLink.style.display = '';
+          const thumb = t.vodThumb || ytThumb(vod) || '';
+          if (thumb) vodImg.src = thumb;
+          else vodImg.removeAttribute('src');
+          vodImg.alt = `${t.name || 'Latest'} VOD`;
+        } else {
+          vodLink.removeAttribute('href');
+          vodLink.style.display = 'none';
+          vodImg.removeAttribute('src');
+        }
+      }
+    }
+
+    function updateHeroAndStats() {
+      const stats = getChampionStats();
+      const latestMeta = getTournamentMeta(tournaments[0]);
+      animateCounter('stat-events', tournaments.length);
+      animateCounter('stat-champs', stats.length);
+      animateCounter('stat-oshis', latestMeta.length);
+      const lbCopy = document.getElementById('leaderboard-copy');
+      if (lbCopy) {
+        lbCopy.textContent = `Win totals from ${tournaments.length} recorded HoloDeck tournament${tournaments.length === 1 ? '' : 's'}. Select a champion to filter the archive to their wins.`;
+      }
+      updateFeaturedCardTheme(tournaments[0]);
+      renderOverviewChart();
+      renderMonthPills();
+    }
+
+    // Lightweight 60fps Particle Arena Canvas
+    function initParticles() {
+      const canvas = document.getElementById('particle-canvas');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      let w = 0, h = 0;
+      let mx = -999, my = -999;
+      let particles = [];
+
+      function resize() {
+        const rect = canvas.parentElement.getBoundingClientRect();
+        w = canvas.width = rect.width;
+        h = canvas.height = rect.height;
+      }
+      resize();
+      window.addEventListener('resize', resize);
+
+      canvas.parentElement.addEventListener('pointermove', (e) => {
+        const rect = canvas.getBoundingClientRect();
+        mx = e.clientX - rect.left;
+        my = e.clientY - rect.top;
+      });
+      canvas.parentElement.addEventListener('pointerleave', () => {
+        mx = -999; my = -999;
+      });
+
+      const count = 38;
+      for (let i = 0; i < count; i++) {
+        particles.push({
+          x: Math.random() * (w || 1200),
+          y: Math.random() * (h || 600),
+          vx: (Math.random() - 0.5) * 0.45,
+          vy: (Math.random() - 0.5) * 0.45,
+          r: Math.random() * 2.4 + 1.2,
+          color: i % 3 === 0 ? 'rgba(79, 209, 229, 0.35)' : 'rgba(148, 163, 184, 0.35)'
+        });
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, w, h);
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        for (let i = 0; i < particles.length; i++) {
+          const p = particles[i];
+          p.x += p.vx;
+          p.y += p.vy;
+          if (p.x < 0 || p.x > w) p.vx *= -1;
+          if (p.y < 0 || p.y > h) p.vy *= -1;
+
+          const dx = mx - p.x;
+          const dy = my - p.y;
+          const dist = Math.hypot(dx, dy);
+          if (dist < 130 && dist > 0) {
+            p.x -= (dx / dist) * 0.8;
+            p.y -= (dy / dist) * 0.8;
+          }
+
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fillStyle = isDark ? p.color : 'rgba(0, 151, 178, 0.35)';
+          ctx.fill();
+
+          for (let j = i + 1; j < particles.length; j++) {
+            const p2 = particles[j];
+            const d2 = Math.hypot(p.x - p2.x, p.y - p2.y);
+            if (d2 < 115) {
+              ctx.beginPath();
+              ctx.moveTo(p.x, p.y);
+              ctx.lineTo(p2.x, p2.y);
+              ctx.strokeStyle = isDark
+                ? `rgba(0, 229, 255, ${(1 - d2 / 115) * 0.16})`
+                : `rgba(0, 151, 178, ${(1 - d2 / 115) * 0.14})`;
+              ctx.lineWidth = 1;
+              ctx.stroke();
+            }
+          }
+        }
+        requestAnimationFrame(draw);
+      }
+      draw();
+    }
+
+    function fireConfetti() {
+      if (typeof confetti === 'function') {
+        confetti({ particleCount: 60, spread: 65, origin: { y: 0.55 }, colors: ['#4fd1e5', '#94a3b8', '#facc15', '#ffffff'] });
+      }
+    }
+
+    // Event Wiring
+    document.addEventListener('DOMContentLoaded', async () => {
+      // Theme is applied in <head> before first paint and toggled by main.js.
+      bindHoloTilt(document.getElementById('featured-holo-card'));
+      initParticles();
+      await initOshiPool();
+      try {
+        const apiTournaments = await loadTournamentsFromApi();
+        tournaments = Array.isArray(apiTournaments) ? apiTournaments : [];
+        apiFallbackActive = false;
+      } catch (err) {
+        console.warn('Falling back to embedded tournament data:', err);
+        apiFallbackActive = true;
+        clearAdminSession();
+        const notice = document.getElementById('api-fallback-notice');
+        if (notice) notice.classList.remove('hidden');
+        showToast('Live API unavailable. Showing the embedded archive in read-only mode.');
+      }
+      populateWinnerDropdown();
+      updateHeroAndStats();
+      renderTournaments();
+      renderLeaderboard();
+
+      // Scroll nav buttons
+      document.querySelectorAll('[data-scroll]').forEach(btn => {
+        btn.addEventListener('click', () => {
+          const target = document.getElementById(btn.getAttribute('data-scroll'));
+          if (target) target.scrollIntoView({ behavior: 'smooth' });
+          if (typeof closeMobileDrawer === 'function') { closeMobileDrawer(); } else { const d=document.getElementById('mobile-drawer'); if(d){ d.classList.add('hidden'); d.classList.remove('open'); } }
+        });
+      });
+
+      const featuredCard = document.getElementById('featured-holo-card');
+      featuredCard.addEventListener('click', (e) => {
+        if (e.target.closest('#confetti-btn') || e.target.closest('#feat-vod-link')) return;
+        if (tournaments[0]) openDetailModalById(tournaments[0].id);
+      });
+      featuredCard.addEventListener('keydown', (e) => {
+        if (e.target !== featuredCard) return;
+        if (e.key === 'Enter' || e.key === ' ') {
+          e.preventDefault();
+          if (tournaments[0]) openDetailModalById(tournaments[0].id);
+        }
+      });
+
+      document.getElementById('inspect-featured-btn').addEventListener('click', () => { if (tournaments[0]) openDetailModalById(tournaments[0].id); });
+
+      document.getElementById('confetti-btn').addEventListener('click', (e) => {
+        e.stopPropagation();
+        fireConfetti();
+        showToast('Confetti for the latest champion!');
+      });
+
+      // Filters
+      document.getElementById('search-input').addEventListener('input', (e) => {
+        searchQuery = e.target.value;
+        renderTournaments();
+      });
+
+      document.getElementById('winner-filter').addEventListener('change', (e) => {
+        activeWinner = e.target.value;
+        renderTournaments();
+        renderLeaderboard();
+      });
+
+      document.getElementById('month-pills').addEventListener('click', (e) => {
+        const pill = e.target.closest('.month-pill');
+        if (!pill) return;
+        activeMonth = pill.getAttribute('data-month') || 'ALL';
+        renderMonthPills();
+        renderTournaments();
+      });
+
+      document.getElementById('clear-filters-btn').addEventListener('click', () => {
+        activeMonth = 'ALL';
+        activeWinner = '';
+        searchQuery = '';
+        document.getElementById('search-input').value = '';
+        document.getElementById('winner-filter').value = '';
+        renderMonthPills();
+        renderTournaments();
+        renderLeaderboard();
+        showToast('Filters cleared');
+      });
+
+      // View toggle
+      document.getElementById('view-grid-btn').addEventListener('click', () => {
+        viewMode = 'grid';
+        document.getElementById('view-grid-btn').className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold brand-text bg-s2 transition';
+        document.getElementById('view-timeline-btn').className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold text-mid hover:text-[var(--text-bright)] transition';
+        document.getElementById('view-grid-btn').setAttribute('aria-pressed', 'true');
+        document.getElementById('view-timeline-btn').setAttribute('aria-pressed', 'false');
+        renderTournaments();
+      });
+
+      document.getElementById('view-timeline-btn').addEventListener('click', () => {
+        viewMode = 'timeline';
+        document.getElementById('view-timeline-btn').className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold brand-text bg-s2 transition';
+        document.getElementById('view-grid-btn').className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold text-mid hover:text-[var(--text-bright)] transition';
+        document.getElementById('view-timeline-btn').setAttribute('aria-pressed', 'true');
+        document.getElementById('view-grid-btn').setAttribute('aria-pressed', 'false');
+        renderTournaments();
+      });
+
+      // Detail Modal controls
+      document.getElementById('close-detail-modal').addEventListener('click', closeDetailModal);
+      document.getElementById('detail-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'detail-modal') closeDetailModal();
+      });
+      document.getElementById('modal-prev-btn').addEventListener('click', () => {
+        if (activeModalIndex > 0) openDetailModalById(tournaments[activeModalIndex - 1].id);
+      });
+      document.getElementById('modal-next-btn').addEventListener('click', () => {
+        if (activeModalIndex < tournaments.length - 1) openDetailModalById(tournaments[activeModalIndex + 1].id);
+      });
+      const openEditModal = async () => {
+        const t = tournaments[activeModalIndex];
+        if (!t) return;
+        if (!(await ensureAdminLogin('Admin password required to edit match details.'))) return;
+        document.getElementById('edit-name').value = t.name || '';
+        document.getElementById('edit-date').value = t.date || '';
+        document.getElementById('edit-players').value = t.players || '';
+        document.getElementById('edit-winner').value = t.winner || '';
+        document.getElementById('edit-oshi').value = t.oshi || '';
+        document.getElementById('edit-second').value = t.second || '';
+        document.getElementById('edit-third').value = t.third || '';
+        document.getElementById('edit-location').value = t.location || '';
+        document.getElementById('edit-color').value = t.color || 'blue';
+        const metaEl = document.getElementById('edit-meta');
+        if (metaEl) metaEl.value = (t._raw && t._raw.metaBreakdown) ? t._raw.metaBreakdown : getTournamentMeta(t).map(x=>`${x.label}: ${x.count}`).join('\n');
+        document.getElementById('edit-vod').value = t.vod || '';
+        const deckCodeEl = document.getElementById('edit-deck-code');
+        if (deckCodeEl) deckCodeEl.value = t.deckCode || '';
+        document.getElementById('edit-notes').value = t.notes || '';
+        renderEditPhotoFields(t);
+        showModal('edit-modal', '#edit-name');
+      };
+
+      const closeEditModal = () => {
+        hideModal('edit-modal');
+      };
+
+      document.getElementById('modal-edit-btn').addEventListener('click', () => { openEditModal(); });
+
+      document.getElementById('modal-delete-btn').addEventListener('click', async () => {
+        const t = tournaments[activeModalIndex];
+        if (!t) return;
+        if (!(await ensureAdminLogin('Admin password required to delete this event.'))) return;
+        if (!confirm(`Delete "${t.name}"? This cannot be undone.`)) return;
+        try {
+          const resp = await fetch(`${WORKER_BASE}/api/tournaments/${encodeURIComponent(t.id)}`, {
+            method: 'DELETE',
+            headers: adminHeaders()
+          });
+          const data = await resp.json().catch(() => ({}));
+          if (resp.status === 401) {
+            clearAdminSession();
+            throw new Error('Admin session expired. Please enter the password again.');
+          }
+          if (!resp.ok) throw new Error(data.error || 'Delete failed');
+          tournaments.splice(activeModalIndex, 1);
+          closeDetailModal();
+          populateWinnerDropdown();
+          updateHeroAndStats();
+          renderTournaments();
+          renderLeaderboard();
+          showToast(`Deleted "${t.name}".`);
+        } catch (err) {
+          console.error('Delete failed:', err);
+          showToast(err.message || 'Delete failed. Check admin access / API.');
+        }
+      });
+      document.getElementById('close-edit-modal').addEventListener('click', closeEditModal);
+      document.getElementById('cancel-edit-btn').addEventListener('click', closeEditModal);
+      document.getElementById('edit-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'edit-modal') closeEditModal();
+      });
+
+      document.getElementById('edit-event-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        const t = tournaments[activeModalIndex];
+        if (!t) return;
+        if (!(await ensureAdminLogin('Admin password required to save changes.'))) return;
+        const fd = new FormData(e.target);
+        const vodUrl = (fd.get('vod') || '').toString().trim();
+        const ytMatch = vodUrl.match(/(?:v=|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+
+        const metaText = (fd.get('meta') || '').toString().trim();
+        const parsedMeta = metaText ? parseMetaBreakdown(metaText) : getTournamentMeta(t);
+        const updated = {
+          ...t,
+          name: fd.get('name').toString().trim(),
+          date: fd.get('date').toString(),
+          players: Number(fd.get('players')) || 0,
+          winner: fd.get('winner').toString().trim(),
+          oshi: fd.get('oshi').toString().trim() || '',
+          second: fd.get('second').toString().trim() || '',
+          third: fd.get('third').toString().trim() || '',
+          location: fd.get('location').toString().trim() || 'Arcanum Bintaro',
+          color: fd.get('color').toString() || 'blue',
+          meta: parsedMeta,
+          oshiPopulation: parsedMeta,
+          vod: vodUrl || undefined,
+          vodThumb: ytMatch ? `https://img.youtube.com/vi/${ytMatch[1]}/hqdefault.jpg` : undefined,
+          notes: (fd.get('notes') || '').toString().trim() || undefined,
+          deckCode: (fd.get('deckCode') || '').toString().trim() || undefined,
+          _raw: { ...(t._raw || {}), metaBreakdown: metaText }
+        };
+
+        const payload = {
+          eventName: updated.name,
+          date: updated.date,
+          location: updated.location,
+          players: updated.players,
+          themeColor: updated.color,
+          metaBreakdown: metaText,
+          'winner.name': updated.winner,
+          'winner.deckName': updated.oshi,
+          'winner.secondWinnerName': updated.second || null,
+          'winner.thirdWinnerName': updated.third || null,
+          'winner.youtubeLink': updated.vod || '',
+          'winner.comments': updated.notes || '',
+          'winner.deckCode': (fd.get('deckCode') || '').toString().trim() || null,
+        };
+
+        try {
+          showToast('Saving updates...');
+          const media = await collectEditMediaChanges(t);
+          await saveTournamentToApi(t, { ...payload, ...media.payload });
+          Object.assign(t, updated, media.updatedFields);
+          sortTournamentsByDateDesc();
+          populateWinnerDropdown();
+          updateHeroAndStats();
+          renderTournaments();
+          renderLeaderboard();
+          closeEditModal();
+          openDetailModalById(t.id);
+          showToast(`Updated "${t.name}".`);
+        } catch (err) {
+          console.error('Update failed:', err);
+          showToast(err.message || 'Update failed. Check admin access / API.');
+        }
+      });
+
+      document.getElementById('modal-share-btn').addEventListener('click', () => {
+        const t = tournaments[activeModalIndex];
+        const summary = `${t.name} (${t.date}) — 1st: ${t.winner}${t.oshi ? ` [${t.oshi}]` : ''} @ ${t.location || 'Arcanum Bintaro'}`;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(summary).catch(() => {});
+        } else {
+          const ta = document.createElement('textarea');
+          ta.value = summary;
+          document.body.appendChild(ta);
+          ta.select();
+          try { document.execCommand('copy'); } catch (e) {}
+          ta.remove();
+        }
+        showToast('Event summary copied!');
+      });
+
+      // Add Modal
+      const openAdd = async () => {
+        if (!(await ensureAdminLogin('Admin password required to add a tournament.'))) return;
+        showModal('add-modal', '#add-event-name');
+        if (typeof closeMobileDrawer === 'function') { closeMobileDrawer(); } else { const d=document.getElementById('mobile-drawer'); if(d){ d.classList.add('hidden'); d.classList.remove('open'); } }
+      };
+      const openAddBtn = document.getElementById('open-add-btn');
+      if (openAddBtn) openAddBtn.addEventListener('click', openAdd);
+      const openAddMobile = document.getElementById('open-add-mobile');
+      if (openAddMobile) openAddMobile.addEventListener('click', openAdd);
+      document.getElementById('close-add-modal').addEventListener('click', () => hideModal('add-modal'));
+      document.getElementById('add-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'add-modal') hideModal('add-modal');
+      });
+
+      document.getElementById('add-event-form').addEventListener('submit', async (e) => {
+        e.preventDefault();
+        if (!(await ensureAdminLogin('Admin password required to add a tournament.'))) return;
+        const form = e.target;
+        const submitBtn = form.querySelector('button[type="submit"]');
+        if (submitBtn && submitBtn.disabled) return;
+        const fd = new FormData(form);
+        const vodUrl = (fd.get('vod') || '').toString().trim();
+
+        const firstDeckFile = document.getElementById('add-first-winner-deck')?.files?.[0] || null;
+        const secondDeckFile = document.getElementById('add-second-winner-deck')?.files?.[0] || null;
+        const thirdDeckFile = document.getElementById('add-third-winner-deck')?.files?.[0] || null;
+        const commemorateFiles = Array.from(document.getElementById('add-commemorate-photos')?.files || []);
+
+        const payload = {
+          eventName: fd.get('name').toString().trim(),
+          date: fd.get('date').toString(),
+          players: Number(fd.get('players')) || 0,
+          location: fd.get('location').toString().trim() || 'Arcanum Bintaro',
+          themeColor: fd.get('color').toString() || 'blue',
+          metaBreakdown: (fd.get('meta') || '').toString().trim(),
+          winner: {
+            name: fd.get('winner').toString().trim(),
+            deckName: (fd.get('oshi') || '').toString().trim(),
+            secondWinnerName: (fd.get('second') || '').toString().trim() || null,
+            thirdWinnerName: (fd.get('third') || '').toString().trim() || null,
+            youtubeLink: vodUrl || '',
+            comments: (fd.get('notes') || '').toString().trim(),
+            deckCode: (fd.get('deckCode') || '').toString().trim() || null
+          }
+        };
+
+        if (submitBtn) submitBtn.disabled = true;
+        let createdId = null;
+        let saved = false;
+        try {
+          showToast('Saving tournament...');
+          // Create the record first so a rejected POST cannot orphan uploaded photos.
+          const created = await saveTournamentToApi(null, payload);
+          createdId = created && created.id ? created.id : null;
+
+          const [firstWinnerDeck, secondWinnerDeck, thirdWinnerDeck, commemorativePhotos] = await Promise.all([
+            firstDeckFile ? uploadImageToWorker(firstDeckFile) : Promise.resolve(null),
+            secondDeckFile ? uploadImageToWorker(secondDeckFile) : Promise.resolve(null),
+            thirdDeckFile ? uploadImageToWorker(thirdDeckFile) : Promise.resolve(null),
+            Promise.all(commemorateFiles.map(uploadImageToWorker))
+          ]);
+
+          const mediaPayload = {};
+          if (firstWinnerDeck) mediaPayload['winner.firstWinnerDeck'] = firstWinnerDeck;
+          if (secondWinnerDeck) mediaPayload['winner.secondWinnerDeck'] = secondWinnerDeck;
+          if (thirdWinnerDeck) mediaPayload['winner.thirdWinnerDeck'] = thirdWinnerDeck;
+          if (commemorativePhotos.length) mediaPayload.commemorativePhotos = commemorativePhotos;
+
+          if (Object.keys(mediaPayload).length) {
+            if (!createdId) throw new Error('Tournament created but no ID was returned for photo updates.');
+            await saveTournamentToApi({ id: createdId }, mediaPayload);
+          }
+          saved = true;
+        } catch (err) {
+          if (!saved) await rollbackCreatedTournament(createdId);
+          console.error('Add failed:', err);
+          showToast(err.message || 'Add failed. Check admin access / API.');
+          return;
+        } finally {
+          if (submitBtn) submitBtn.disabled = false;
+        }
+
+        form.reset();
+        hideModal('add-modal');
+        try {
+          const apiTournaments = await loadTournamentsFromApi();
+          tournaments = Array.isArray(apiTournaments) ? apiTournaments : [];
+          sortTournamentsByDateDesc();
+          populateWinnerDropdown();
+          updateHeroAndStats();
+          renderTournaments();
+          renderLeaderboard();
+          fireConfetti();
+          showToast(`Added "${payload.eventName}".`);
+        } catch (err) {
+          console.error('Could not refresh after add:', err);
+          showToast('Tournament saved, but refreshing the archive failed. Reload to see it.');
+        }
+      });
+
+      // About Modal
+      const openAbout = () => {
+        showModal('about-modal', '#close-about-modal');
+        if (typeof closeMobileDrawer === 'function') closeMobileDrawer();
+      };
+      window.openAboutModal = openAbout;
+      const openAboutNav = document.getElementById('open-about-nav');
+      if (openAboutNav) openAboutNav.addEventListener('click', openAbout);
+      const openAboutMobile = document.getElementById('open-about-mobile');
+      if (openAboutMobile) openAboutMobile.addEventListener('click', openAbout);
+      const openAboutFooter = document.getElementById('open-about-footer');
+      if (openAboutFooter) openAboutFooter.addEventListener('click', openAbout);
+      document.getElementById('close-about-modal').addEventListener('click', () => hideModal('about-modal'));
+      document.getElementById('about-modal').addEventListener('click', (e) => {
+        if (e.target.id === 'about-modal') hideModal('about-modal');
+      });
+
+      // Modal keyboard handling: Escape closes the top modal, Tab stays inside it.
+      document.addEventListener('keydown', (e) => {
+        if (!openModalStack.length) return;
+        if (e.key === 'Escape') {
+          e.preventDefault();
+          closeTopModal();
+          return;
+        }
+        if (e.key !== 'Tab') return;
+        const topId = openModalStack[openModalStack.length - 1];
+        const modal = document.getElementById(topId);
+        if (!modal) return;
+        const focusables = getFocusable(modal);
+        const panel = modal.querySelector('.modal-panel') || modal;
+        if (!focusables.length) {
+          e.preventDefault();
+          try { panel.focus({ preventScroll: true }); } catch (err) {}
+          return;
+        }
+        const first = focusables[0];
+        const last = focusables[focusables.length - 1];
+        const active = document.activeElement;
+        if (!focusables.includes(active)) {
+          e.preventDefault();
+          (e.shiftKey ? last : first).focus();
+        } else if (e.shiftKey && active === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && active === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      });
+
+      // main.js owns theme toggling for both navbar and mobile drawer; mirror the toast only.
+      document.addEventListener('click', (e) => {
+        if (!e.target.closest('.theme-toggle-btn')) return;
+        const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        showToast(isDark ? 'Neon Dark Mode' : 'Clean Light Mode');
+      });
+
+      // Keep chart colors and the legacy theme key in sync after theme changes.
+      let lastTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+      new MutationObserver(() => {
+        const nextTheme = document.documentElement.getAttribute('data-theme') === 'dark' ? 'dark' : 'light';
+        if (nextTheme === lastTheme) return;
+        lastTheme = nextTheme;
+        try { localStorage.setItem('holodeck-theme', nextTheme); } catch (e) {}
+        try { renderOverviewChart(); } catch (e) {}
+      }).observe(document.documentElement, { attributes: true, attributeFilter: ['data-theme'] });
+
+      const adminToggleBtn = document.getElementById('admin-toggle-btn');
+      if (adminToggleBtn) {
+        adminToggleBtn.addEventListener('click', async () => {
+          if (getAdminKey()) {
+            sessionStorage.removeItem(ADMIN_KEY_STORAGE);
+            syncAdminUi();
+            showToast('Admin access locked.');
+            return;
+          }
+          await ensureAdminLogin('Enter admin password to unlock editing.');
+        });
+      }
+      syncAdminUi();
+
+      if (window.lucide) lucide.createIcons();
+    });
+  </script>
+</body>
 </html>

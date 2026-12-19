@@ -4,8 +4,37 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>HoloDeck — Deck Builder</title>
-    <link rel="preload" as="font" type="font/woff2" href="fonts/nunito/nunito-latin-normal.woff2" crossorigin />
-    <link rel="stylesheet" href="css/icons.css?v=1.11.1" />
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+      // Sync theme with the site-wide theme system (html[data-theme="dark"])
+      (function () {
+        try {
+          if (localStorage.getItem('theme') === 'dark') {
+            document.documentElement.setAttribute('data-theme', 'dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+    <script>
+      tailwind.config = {
+        darkMode: ['class', '[data-theme="dark"]'],
+        theme: {
+          extend: {
+            fontFamily: {
+              sans: ['Inter', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+            },
+            colors: {
+              cyanBrand: '#00a8cc',
+              cyanGlow: '#00d4ff',
+              navyBase: '#0a0f1a',
+              navySurface: '#101828',
+            }
+          }
+        }
+      };
+    </script>
+    <!-- Existing styles -->
     <link rel="icon" type="image/x-icon" href="favicon.ico?v=1.11.1" />
     <link rel="icon" type="image/png" sizes="32x32" href="images/holodeck-icon-32.png" />
     <link rel="icon" type="image/svg+xml" href="images/Holodeck-logo.svg.svg" />
@@ -14,704 +43,559 @@
     <link rel="stylesheet" href="css/component.css?v=1.11.1" />
     <link rel="stylesheet" href="css/deckbuilder.css?v=1.11.1">
     <link rel="stylesheet" href="css/polish.css?v=1.11.1" />
+    <link rel="stylesheet" href="css/icons.css?v=1.11.1" />
+    <!-- Custom rich transitions -->
+    <style>
+      /* Subtle geometric graph-paper backdrop */
+      body {
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        background-color: #f4f9fc;
+        background-image:
+          linear-gradient(to right, rgba(0, 168, 204, 0.08) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(0, 168, 204, 0.08) 1px, transparent 1px);
+        background-size: 32px 32px;
+        transition: background-color 0.25s ease, color 0.25s ease;
+      }
+
+      html[data-theme="dark"] body {
+        background-color: #0a0f1a;
+        background-image:
+          linear-gradient(to right, rgba(0, 212, 255, 0.055) 1px, transparent 1px),
+          linear-gradient(to bottom, rgba(0, 212, 255, 0.055) 1px, transparent 1px);
+      }
+
+      /* Type filter pills */
+      .type-pill {
+        padding: 4px 12px;
+        border-radius: 9999px;
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1.4;
+        border: 1px solid rgba(100, 116, 139, 0.25);
+        background: rgba(100, 116, 139, 0.08);
+        color: #475569;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+      }
+      .type-pill:hover {
+        border-color: #00a8cc;
+        color: #00a8cc;
+      }
+      .type-pill.active {
+        background: #00a8cc;
+        border-color: #00a8cc;
+        color: #ffffff;
+      }
+      html[data-theme="dark"] .type-pill {
+        background: rgba(255, 255, 255, 0.05);
+        border-color: rgba(148, 163, 184, 0.25);
+        color: #cbd5e1;
+      }
+      html[data-theme="dark"] .type-pill:hover {
+        border-color: #00d4ff;
+        color: #00d4ff;
+      }
+      html[data-theme="dark"] .type-pill.active {
+        background: #00d4ff;
+        border-color: #00d4ff;
+        color: #0a0f1a;
+      }
+
+      /* Page scrolls naturally; legacy .body-wrapper/.main-panel classes are not used */
+      #db-main {
+        width: 100%;
+      }
+      /* Card browser: 4 cards per row on desktop */
+      #scanned-pool {
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+      }
+      @media (max-width: 1023px) {
+        #scanned-pool {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+      @media (max-width: 639px) {
+        #scanned-pool {
+          grid-template-columns: 1fr;
+        }
+      }
+      /* Override legacy fixed-viewport shell so the split-pane page can scroll */
+      html,
+      body {
+        height: auto;
+        min-height: 100%;
+        overflow: visible;
+      }
+
+      /* Card hover lift */
+      .card-tile:hover {
+        transform: translateY(-3px);
+      }
+
+      /* Test-hand cards size naturally to their art (no reserved meta area) */
+      #test-hand-grid .card-item {
+        min-height: 0;
+        margin-top: 0;
+        cursor: default;
+      }
+      #test-hand-grid .card-item:hover {
+        transform: none;
+        box-shadow: none;
+        border-color: var(--border-dim);
+      }
+
+      /* 3-Stage build stepper */
+      .stage-pill {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 5px;
+        padding: 5px 6px;
+        border-radius: 10px;
+        font-size: 10px;
+        font-weight: 600;
+        letter-spacing: 0.02em;
+        border: 1px solid rgba(100, 116, 139, 0.2);
+        background: rgba(100, 116, 139, 0.06);
+        color: #94a3b8;
+        white-space: nowrap;
+        transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+      }
+      .stage-pill .stage-num {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 15px;
+        height: 15px;
+        border-radius: 9999px;
+        font-size: 9px;
+        font-weight: 700;
+        background: rgba(100, 116, 139, 0.18);
+        color: inherit;
+      }
+      .stage-pill.active {
+        border-color: #00a8cc;
+        background: rgba(0, 168, 204, 0.12);
+        color: #0086a3;
+        font-weight: 700;
+      }
+      .stage-pill.active .stage-num {
+        background: #00a8cc;
+        color: #ffffff;
+      }
+      .stage-pill.done {
+        border-color: rgba(16, 185, 129, 0.45);
+        background: rgba(16, 185, 129, 0.1);
+        color: #059669;
+      }
+      .stage-pill.done .stage-num {
+        background: #10b981;
+        color: #ffffff;
+      }
+      html[data-theme="dark"] .stage-pill {
+        background: rgba(255, 255, 255, 0.04);
+        border-color: rgba(148, 163, 184, 0.2);
+        color: #64748b;
+      }
+      html[data-theme="dark"] .stage-pill.active {
+        border-color: #00d4ff;
+        background: rgba(0, 212, 255, 0.12);
+        color: #67e8f9;
+      }
+      html[data-theme="dark"] .stage-pill.active .stage-num {
+        background: #00d4ff;
+        color: #0a0f1a;
+      }
+      html[data-theme="dark"] .stage-pill.done {
+        border-color: rgba(52, 211, 153, 0.45);
+        background: rgba(52, 211, 153, 0.1);
+        color: #6ee7b7;
+      }
+      html[data-theme="dark"] .stage-pill.done .stage-num {
+        background: #34d399;
+        color: #0a0f1a;
+      }
+
+      /* Premium alt art indicator */
+      .premium-alt-art::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border: 2px solid #00a8cc;
+        border-radius: 0.5rem;
+        pointer-events: none;
+        font-size: 8px;
+        color: #00a8cc;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: rgba(0, 168, 204, 0.1);
+        z-index: 10;
+      }
+
+      /* Scrollbar customization */
+      ::-webkit-scrollbar {
+        width: 6px;
+        height: 6px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(100, 116, 139, 0.3);
+        border-radius: 999px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: rgba(0, 168, 204, 0.55);
+      }
+
+      /* Smooth fade for theme toggle */
+      body, .theme-transition {
+        transition: background-color 0.25s ease, color 0.25s ease, border-color 0.25s ease;
+      }
+
+      /* Deck-complete popup entrance */
+      #deck-complete-modal .complete-card {
+        animation: complete-pop 0.38s cubic-bezier(0.22, 1.35, 0.36, 1) both;
+      }
+      @keyframes complete-pop {
+        0% {
+          opacity: 0;
+          transform: scale(0.85) translateY(14px);
+        }
+        100% {
+          opacity: 1;
+          transform: scale(1) translateY(0);
+        }
+      }
+      #deck-complete-modal .complete-logo {
+        animation: complete-logo-float 2.4s ease-in-out infinite;
+      }
+      @keyframes complete-logo-float {
+        0%, 100% { transform: translateY(0) rotate(-4deg); }
+        50% { transform: translateY(-4px) rotate(4deg); }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        #deck-complete-modal .complete-card,
+        #deck-complete-modal .complete-logo {
+          animation: none;
+        }
+      }
+    </style>
+    <!-- Scripts -->
     <script src="js/polish.js?v=1.11.1" defer></script>
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.9.4/dist/confetti.browser.min.js" defer></script>
     <script type="module" src="js/deckbuilder.js?v=1.11.1"></script>
   </head>
-  <body>
-    <div class="holo-bg-container">
-      <div class="holo-bg-grid"></div>
-      <div class="holo-bg-slash"></div>
-      <div class="holo-bg-glow glow-cyan"></div>
-      <div class="holo-bg-glow glow-pink"></div>
-    </div>
+  <body class="text-slate-900 dark:text-slate-100 min-h-screen flex flex-col">
+    <!-- Navbar via index.html -->
     <div id="navbar-placeholder"></div>
 
-    <div class="body-wrapper">
-      <main class="main-panel">
-        <!-- LEFT PANEL: THE DECK BUILDER -->
-        <div
-          class="panel-col"
-          style="
-            flex: 0 0 350px;
-            background: var(--navy-2);
-            border: 1px solid var(--border-dim);
-            border-radius: 12px;
-            display: flex;
-            flex-direction: column;
-          "
-        >
-          <div
-            style="
-              padding: 16px;
-              border-bottom: 1px solid var(--border-dim);
-              background: var(--navy-3);
-              border-top-left-radius: 12px;
-              border-top-right-radius: 12px;
-            "
-          >
-            <input
-              type="text"
-              id="deck-name"
-              placeholder="Untitled Deck..."
-              style="
-                width: 100%;
-                background: transparent;
-                border: none;
-                color: var(--text-bright);
-                font-size: 20px;
-                font-weight: 800;
-                outline: none;
-                margin-bottom: 12px;
-                font-family: &quot;nunito&quot;, sans-serif;
-              "
-            />
+    <main id="db-main">
+      <!-- Split-pane workspace -->
+      <div class="max-w-[1440px] mx-auto px-4 py-5 flex flex-col lg:flex-row gap-5 items-start">
 
-            <div
-              style="
-                display: flex;
-                justify-content: space-between;
-                font-size: 13px;
-                font-weight: 700;
-                color: var(--text-mid);
-              "
-            >
-              <span
-                >Main:
-                <span id="count-main" style="color: var(--brand-main)">0</span
-                >/50</span
-              >
-              <span
-                >Cheer:
-                <span id="count-cheer" style="color: var(--holo-rose)">0</span
-                >/20</span
-              >
+        <!-- LEFT PANEL: STICKY DECK LIST -->
+        <aside class="w-full lg:w-[370px] xl:w-[395px] shrink-0 lg:sticky lg:top-[84px] lg:h-[calc(100vh-104px)] rounded-2xl border border-slate-200/90 dark:border-cyan-500/20 bg-white/95 dark:bg-navySurface/95 backdrop-blur-md shadow-sm flex flex-col overflow-hidden theme-transition">
+          <!-- Deck Header & Editable Title -->
+          <div class="p-4 border-b border-slate-200/80 dark:border-slate-800 space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 flex-1 min-w-0 group">
+                <input
+                  id="deck-name"
+                  type="text"
+                  placeholder="Untitled Deck..."
+                  aria-label="Deck title"
+                  class="w-full bg-transparent text-base font-bold tracking-tight text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-cyanBrand/40 rounded-lg px-1 -ml-1 truncate theme-transition"
+                />
+                <i class="ti ti-edit w-4 h-4 text-slate-400 shrink-0 opacity-60 group-hover:opacity-100"></i>
+              </div>
+
+              <!-- Compact Icon Menu for Import / Export / Clear -->
+              <div class="flex items-center gap-1 shrink-0">
+                <button
+                  type="button"
+                  onclick="window.importCustomDeck()"
+                  title="Import Deck"
+                  class="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-cyanBrand dark:hover:text-cyanGlow transition-colors"
+                >
+                  <i class="ti ti-download"></i>
+                </button>
+                <button
+                  type="button"
+                  onclick="exportCustomDeck()"
+                  title="Export / Copy Decklist"
+                  class="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-cyanBrand dark:hover:text-cyanGlow transition-colors"
+                >
+                  <i class="ti ti-share"></i>
+                </button>
+                <button
+                  type="button"
+                  onclick="clearCustomDeck()"
+                  title="Clear Deck"
+                  class="p-2 rounded-lg text-slate-500 dark:text-slate-400 hover:bg-rose-50 dark:hover:bg-rose-950/50 hover:text-rose-500 transition-colors"
+                >
+                  <i class="ti ti-trash"></i>
+                </button>
+              </div>
             </div>
 
-            <div
-              style="display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap"
-            >
+            <!-- Ratio Counters & Unified Progress Bar -->
+            <div class="space-y-1.5">
+              <div class="flex items-center justify-between text-[11px] font-semibold">
+                <span class="text-amber-600 dark:text-amber-400">Oshi: <span id="count-oshi" class="theme-transition">0</span>/1</span>
+                <span class="text-cyanBrand dark:text-cyanGlow">Main: <span id="count-main" class="theme-transition">0</span>/50</span>
+                <span class="text-rose-500 dark:text-rose-400">Cheer: <span id="count-cheer" class="theme-transition">0</span>/20</span>
+              </div>
+              <div class="w-full h-2 rounded-full bg-slate-100 dark:bg-slate-800 overflow-hidden flex gap-px">
+                <div id="barOshi" class="h-full bg-amber-400 transition-all duration-300" style="width: 0%"></div>
+                <div id="barMain" class="h-full bg-cyanBrand dark:bg-cyanGlow transition-all duration-300" style="width: 0%"></div>
+                <div id="barCheer" class="h-full bg-rose-400 transition-all duration-300" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <!-- 3-Stage Build Stepper -->
+            <div id="deck-stages" class="grid grid-cols-3 gap-1.5" aria-label="Deck build stages">
+              <div class="stage-pill" data-stage="1"><span class="stage-num">1</span> Oshi</div>
+              <div class="stage-pill" data-stage="2"><span class="stage-num">2</span> Main</div>
+              <div class="stage-pill" data-stage="3"><span class="stage-num">3</span> Cheer</div>
+            </div>
+
+            <!-- Compact Actions -->
+            <div class="grid grid-cols-3 gap-2">
               <button
-                class="btn-action"
-                style="flex: 1; min-width: 80px; justify-content: center"
+                type="button"
                 onclick="saveCustomDeck()"
+                class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800/80 text-xs font-semibold text-slate-700 dark:text-slate-200 hover:border-cyanBrand transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap"
               >
                 <i class="ti ti-device-floppy"></i> Save
               </button>
               <button
-                class="btn-action"
-                style="flex: 1; min-width: 80px; justify-content: center"
-                onclick="window.importCustomDeck()"
-              >
-                <i class="ti ti-download"></i> Import
-              </button>
-              <button
-                class="btn-action"
-                style="flex: 1; min-width: 80px; justify-content: center"
-                onclick="exportCustomDeck()"
-              >
-                <i class="ti ti-share"></i> Export
-              </button>
-              <button
-                class="btn-action"
-                style="
-                  flex: 1;
-                  min-width: 80px;
-                  justify-content: center;
-                  background: var(--holo-teal);
-                  color: white;
-                  border-color: var(--holo-teal);
-                "
+                type="button"
                 onclick="openTestHand()"
+                class="px-3 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-xs font-semibold text-white transition-colors flex items-center justify-center gap-1.5 whitespace-nowrap shadow-sm"
               >
-                <i class="ti ti-cards"></i> Test Hand
+                <i class="ti ti-cards"></i> Test
               </button>
               <button
-                class="btn-action"
-                style="
-                  flex: 1;
-                  min-width: 80px;
-                  justify-content: center;
-                  background: var(--brand-main);
-                  color: var(--navy);
-                "
+                type="button"
                 onclick="openVisualDeck()"
+                class="px-3 py-2 rounded-xl bg-cyanBrand dark:bg-cyanGlow hover:opacity-90 text-xs font-semibold text-white dark:text-navyBase transition-opacity flex items-center justify-center gap-1.5 whitespace-nowrap shadow-sm"
               >
                 <i class="ti ti-eye"></i> Visual
               </button>
             </div>
           </div>
 
-          <div
-            style="
-              flex: 1;
-              overflow-y: auto;
-              padding: 16px;
-              display: flex;
-              flex-direction: column;
-              gap: 20px;
-            "
-          >
+          <!-- Scrollable Deck Sections -->
+          <div class="flex-1 overflow-y-auto p-4 space-y-5">
+            <!-- Oshi Section -->
             <div>
-              <h4
-                style="
-                  color: var(--holo-gold);
-                  font-size: 12px;
-                  text-transform: uppercase;
-                  letter-spacing: 0.1em;
-                  margin-bottom: 8px;
-                  border-bottom: 1px solid rgba(186, 117, 23, 0.3);
-                  padding-bottom: 4px;
-                "
-              >
-                Oshi (Max 1)
-              </h4>
-              <div
-                id="deck-zone-oshi"
-                style="display: flex; flex-direction: column; gap: 4px"
-              ></div>
+              <div class="flex items-center justify-between mb-2 pb-1 border-b border-amber-400/50">
+                <h3 class="text-[11px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Oshi (Max 1)</h3>
+                <span class="text-[11px] font-mono text-slate-400" id="oshiBadge">0/1</span>
+              </div>
+              <div id="deck-oshi-list" class="space-y-2"></div>
             </div>
 
+            <!-- Main Deck Section -->
             <div>
-              <h4
-                style="
-                  color: var(--brand-main);
-                  font-size: 12px;
-                  text-transform: uppercase;
-                  letter-spacing: 0.1em;
-                  margin-bottom: 8px;
-                  border-bottom: 1px solid var(--border-dim);
-                  padding-bottom: 4px;
-                "
-              >
-                Main Deck
-              </h4>
-              <div
-                id="deck-zone-main"
-                style="display: flex; flex-direction: column; gap: 4px"
-              ></div>
+              <div class="flex items-center justify-between mb-2 pb-1 border-b border-cyanBrand/50 dark:border-cyanGlow/40">
+                <h3 class="text-[11px] font-bold uppercase tracking-wider text-cyanBrand dark:text-cyanGlow">Main Deck</h3>
+                <span class="text-[11px] font-mono text-slate-400">Max 50</span>
+              </div>
+              <div id="deck-main-list" class="space-y-2"></div>
             </div>
 
+            <!-- Cheer Deck Section -->
             <div>
-              <h4
-                style="
-                  color: var(--holo-rose);
-                  font-size: 12px;
-                  text-transform: uppercase;
-                  letter-spacing: 0.1em;
-                  margin-bottom: 8px;
-                  border-bottom: 1px solid rgba(255, 44, 44, 0.3);
-                  padding-bottom: 4px;
-                "
-              >
-                Cheer Deck
-              </h4>
-              <div
-                id="deck-zone-cheer"
-                style="display: flex; flex-direction: column; gap: 4px"
-              ></div>
+              <div class="flex items-center justify-between mb-2 pb-1 border-b border-rose-400/50 dark:border-rose-500/40">
+                <h3 class="text-[11px] font-bold uppercase tracking-wider text-rose-500 dark:text-rose-400">Cheer Deck</h3>
+                <span class="text-[11px] font-mono text-slate-400">Max 20</span>
+              </div>
+              <div id="deck-cheer-list" class="space-y-2"></div>
             </div>
           </div>
-        </div>
 
-        <!-- RIGHT PANEL: THE DATABASE -->
-        <div class="panel-col">
-          <div class="section-header">
-            <div style="display: flex; align-items: center; gap: 12px">
+          <!-- Sticky Live Breakdown Footer -->
+          <div class="px-4 py-3 border-t border-slate-200/80 dark:border-slate-800 bg-slate-50/90 dark:bg-[#0c1322] flex items-center justify-between text-[11px] font-semibold text-slate-500 dark:text-slate-400">
+            <span class="flex items-center gap-1">Debut: <strong id="statDebut" class="theme-transition">0</strong></span>
+            <span class="flex items-center gap-1">1st: <strong id="stat1st" class="theme-transition">0</strong></span>
+            <span class="flex items-center gap-1">2nd: <strong id="stat2nd" class="theme-transition">0</strong></span>
+            <span class="flex items-center gap-1">Support: <strong id="statSupport" class="theme-transition">0</strong></span>
+          </div>
+        </aside>
+
+        <!-- RIGHT PANEL: SEARCH, FILTERS & CARD GRID -->
+        <section class="flex-1 w-full min-w-0 flex flex-col gap-4">
+
+          <!-- Unified 2-Row Sticky Filter Toolbar -->
+          <div class="sticky top-[84px] z-30 rounded-2xl border border-slate-200/90 dark:border-cyan-500/20 bg-white/90 dark:bg-navySurface/90 backdrop-blur-md p-3.5 shadow-sm space-y-3 theme-transition">
+            <!-- Row 1: Full-width Search + Sort + Grid/List Toggle -->
+            <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+              <div class="relative flex-1">
+                <i class="ti ti-search w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                <input
+                  id="search-db-input"
+                  type="text"
+                  placeholder="Search name, ID, skill, #tag, or set code..."
+                  class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-[#0a0f1a]/70 text-sm text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-cyanBrand/40 focused:border-cyanBrand transition-all theme-transition"
+                />
+              </div>
+
+              <div class="flex items-center gap-2">
+                <select
+                  id="sort-select"
+                  aria-label="Sort cards"
+                  class="px-3 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-white dark:bg-[#0a0f1a] text-xs font-semibold text-slate-700 dark:text-slate-200 focus:outline-none focus:border-cyanBrand transition-colors theme-transition"
+                >
+                  <option value="id-asc">Sort: Set Code (A-Z)</option>
+                  <option value="name-asc">Sort: Name (A-Z)</option>
+                  <option value="type">Sort: Card Type</option>
+                </select>
+
+                <!-- Grid / List View Switcher -->
+                <div class="inline-flex rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-[#0a0f1a] p-1">
+                  <button
+                    id="btn-grid-view"
+                    type="button"
+                    onclick="setView('grid')"
+                    aria-label="Grid view"
+                    class="p-1.5 rounded-lg bg-cyanBrand dark:bg-cyanGlow text-white dark:text-navyBase transition-colors"
+                  >
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <rect x="3" y="3" width="7" height="7" rx="1" />
+                      <rect x="14" y="3" width="7" height="7" rx="1" />
+                      <rect x="3" y="14" width="7" height="7" rx="1" />
+                      <rect x="14" y="14" width="7" height="7" rx="1" />
+                    </svg>
+                  </button>
+                  <button
+                    id="btn-list-view"
+                    type="button"
+                    onclick="setView('list')"
+                    aria-label="List view"
+                    class="p-1.5 rounded-lg text-slate-500 hover:text-cyanBrand transition-colors"
+                  >
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                      <path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01" stroke-linecap="round" />
+                    </svg>
+                  </button>
+                </div>
+              </div>
             </div>
 
-            <div class="header-actions">
-              <select
-                id="sort-select"
-                style="
-                  background: var(--navy-3);
-                  color: var(--text-bright);
-                  border: 1px solid var(--border-dim);
-                  padding: 8px 14px;
-                  border-radius: 6px;
-                  font-family: &quot;nunito&quot;, sans-serif;
-                  font-size: 14px;
-                  font-weight: 600;
-                  outline: none;
-                  cursor: pointer;
-                "
-              >
-                <option value="id-asc">Sort: Set Code (A-Z)</option>
-                <option value="id-desc">Sort: Set Code (Z-A)</option>
-                <option value="name-asc">Sort: Name (A-Z)</option>
-                <option value="name-desc">Sort: Name (Z-A)</option>
-              </select>
-
-              <div
-                style="
-                  display: flex;
-                  gap: 4px;
-                  background: var(--navy-3);
-                  padding: 4px;
-                  border-radius: 6px;
-                  border: 1px solid var(--border-dim);
-                "
-              >
-                <button
-                  id="btn-grid-view"
-                  onclick="setView('grid')"
-                  style="
-                    background: var(--brand-main);
-                    color: white;
-                    border: none;
-                    padding: 6px 10px;
-                    border-radius: 4px;
-                    cursor: pointer;
-                    transition: 0.2s;
-                  "
-                >
-                  <i class="ti ti-layout-grid"></i>
-                </button>
-                <button
-                  id="btn-list-view"
-                  onclick="setView('list')"
-                  style="
-                    background: transparent;
-                    color: var(--text-dim);
-                    border: none;
-                    padding: 6px 10px;
-                    border-radius: 4px;
-                    cursor: pointer;
-                    transition: 0.2s;
-                  "
-                >
-                  <i class="ti ti-layout-list"></i>
-                </button>
+            <!-- Row 2: Type Filter Pills -->
+            <div class="flex flex-wrap items-center gap-1.5">
+              <span class="text-[10px] font-bold uppercase tracking-wider text-slate-400 mr-1">Type:</span>
+              <div id="type-filters" class="flex flex-wrap gap-1.5">
+                <!-- Populated via JS -->
               </div>
             </div>
           </div>
 
-          <div
-            style="
-              display: flex;
-              flex-direction: column;
-              gap: 4px;
-              margin-bottom: 12px;
-            "
-          >
-            <div
-              class="filter-chips"
-              style="margin-bottom: 0; padding-bottom: 4px"
-            >
-              <button class="chip active" onclick="setChipFilter('', this)">
-                All Cards
-              </button>
-              <button class="chip" onclick="setChipFilter('support', this)">
-                Support
-              </button>
-              <button class="chip" onclick="setChipFilter('PC', this)">
-                PC
-              </button>
-              <button class="chip" onclick="setChipFilter('oshi', this)">
-                Oshi
-              </button>
-              <button class="chip" onclick="setChipFilter('cheer', this)">
-                Cheer
-              </button>
-              <button class="chip" onclick="setChipFilter('#debut', this)">
-                Debut
-              </button>
-              <button class="chip" onclick="setChipFilter('#1st', this)">
-                1st
-              </button>
-              <button class="chip" onclick="setChipFilter('#2nd', this)">
-                2nd
-              </button>
-              <button class="chip" onclick="setChipFilter('#buzz', this)">
-                Buzz
-              </button>
-            </div>
-            <div
-              class="filter-chips"
-              style="margin-bottom: 0; padding-bottom: 4px"
-            >
-              <span
-                style="
-                  font-size: 11px;
-                  color: var(--brand-main);
-                  font-weight: 800;
-                  text-transform: uppercase;
-                  margin-right: 4px;
-                  letter-spacing: 0.1em;
-                  flex-shrink: 0;
-                "
-                >Premium:</span
-              >
-              <button class="chip" onclick="setChipFilter('_SR', this)">
-                SR
-              </button>
-              <button class="chip" onclick="setChipFilter('_HR', this)">
-                HR
-              </button>
-              <button class="chip" onclick="setChipFilter('_UR', this)">
-                UR
-              </button>
-              <button class="chip" onclick="setChipFilter('_OUR', this)">
-                OUR
-              </button>
-              <button class="chip" onclick="setChipFilter('_SEC', this)">
-                SEC
-              </button>
-            </div>
-            <div class="search-bar">
-              <i class="ti ti-search"></i>
-              <input
-                type="search"
-                id="search-db-input"
-                placeholder="Search name, ID, type, or #tag (e.g. #buzz)..."
-              />
-            </div>
+          <!-- Result Count -->
+          <div class="flex items-center justify-between px-1 text-xs text-slate-500 dark:text-slate-400">
+            <span>Showing <strong id="resultCount" class="text-slate-800 dark:text-white">0</strong> cards</span>
           </div>
 
-          <div class="card-grid" id="scanned-pool">
-            <div id="db-loading-state" class="db-loader-container">
-              <img
-                src="images/Holodeck-logo.svg.svg"
-                class="holo-logo-loader"
-                alt="Loading..."
-                decoding="async"
-              />
-              <div class="loader-text">Compiling Database...</div>
-            </div>
-          </div>
-        </div>
-      </main>
-    </div>
-
-    <!-- ABOUT CREDITS MODAL -->
-    <div
-      id="about-overlay"
-      class="about-overlay"
-      onclick="closeAboutModal()"
-    ></div>
-    <div id="about-modal" class="about-modal">
-      <div class="about-header">
-        <h3>About hOCG DB</h3>
-        <button class="btn-close-modal" onclick="closeAboutModal()">
-          <i class="ti ti-x"></i>
-        </button>
+          <!-- Card Browser Grid / List -->
+          <div class="card-grid" id="scanned-pool"></div>
+        </section>
       </div>
-      <div class="about-content">
-        <div
-          style="
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            margin-bottom: 16px;
-          "
-        >
-          <p style="margin: 0"><strong>Developed by:</strong> Siuspras</p>
-          <span
-            class="app-version"
-            style="
-              background: var(--navy-4);
-              color: var(--brand-main);
-              padding: 4px 8px;
-              border-radius: 6px;
-              font-size: 12px;
-              font-weight: 800;
-              border: 1px solid var(--border-mid);
-              letter-spacing: 0.05em;
-            "
-          ></span>
+    </main>
+
+    <!-- Test Hand Modal -->
+    <div id="test-hand-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm" onclick="if (event.target === this) closeTestHand()">
+      <div class="w-full max-w-6xl rounded-2xl border border-slate-200 dark:border-cyan-500/30 bg-white dark:bg-navySurface p-5 shadow-2xl space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-base font-bold text-slate-900 dark:text-white">Opening 7-Card Test Hand</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400">Quick mulligan simulation from your current Main Deck.</p>
+          </div>
+          <button type="button" onclick="closeTestHand()" class="p-2 rounded-lg text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800">
+            <i class="ti ti-x w-5 h-5"></i>
+          </button>
         </div>
-        <p style="margin-bottom: 16px; line-height: 1.8">
-          <strong>Contact & Feedback:</strong><br />
-          <i
-            class="ti ti-brand-discord"
-            style="color: #5865f2; font-size: 16px"
-          ></i>
-          Discord:
-          <span style="color: var(--text-bright); font-weight: 600"
-            >Siuspras</span
-          ><br />
-          <i
-            class="ti ti-mail"
-            style="color: var(--danger); font-size: 16px"
-          ></i>
-          Email:
-          <a
-            href="mailto:Holodecktcg@gmail.com"
-            style="
-              display: inline;
-              border: none;
-              margin: 0;
-              font-weight: 600;
-              color: var(--brand-main);
-            "
-            >Holodecktcg@gmail.com</a
-          >
-        </p>
-        <p>
-          <strong>Translations provided by:</strong> ogbajoj<br /><a
-            href="https://docs.google.com/spreadsheets/d/1IdaueY-Jw8JXjYLOhA9hUd2w0VRBao9Z1URJwmCWJ64"
-            target="_blank"
-            ><i class="ti ti-external-link"></i> View Translation Sheet</a
-          >
-        </p>
-        <p>
-          <strong>Card Images sourced from:</strong>
-          hololive-official-cardgame<br /><a
-            href="https://hololive-official-cardgame.com/"
-            target="_blank"
-            ><i class="ti ti-external-link"></i> Visit holocard
-              hololive-official-cardgame</a
-          >
-        </p>
-        <hr style="border-color: var(--border-dim); margin: 20px 0" />
-        <div
-          style="
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            margin-top: 20px;
-            background: rgba(0, 0, 0, 0.2);
-            padding: 10px 14px;
-            border-radius: 8px;
-            border: 1px solid var(--border-dim);
-          "
-        >
-          <span
-            style="font-weight: 700; color: var(--text-mid); font-size: 14px"
-            >Total Visitors</span
-          >
-          <span
-            id="visitor-count"
-            style="
-              font-weight: 800;
-              color: var(--brand-main);
-              font-size: 16px;
-              background: var(--navy-4);
-              padding: 2px 8px;
-              border-radius: 4px;
-              border: 0.5px solid var(--border-mid);
-            "
-            >...</span
-          >
+        <div id="test-hand-grid" class="card-grid" style="padding: 0; gap: 10px; max-height: 62vh; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));"></div>
+        <div class="flex justify-end gap-2 pt-2 border-t border-slate-200 dark:border-slate-800">
+          <button type="button" onclick="redrawTestHand()" class="px-4 py-2 rounded-xl bg-cyanBrand dark:bg-cyanGlow text-white dark:text-navyBase text-xs font-semibold">
+            <i class="ti ti-arrows-clockwise"></i> Redraw Hand
+          </button>
+          <button type="button" onclick="closeTestHand()" class="px-4 py-2 rounded-xl border border-slate-200 dark:border-slate-700 text-xs font-semibold">
+            Close
+          </button>
         </div>
-        <hr style="border-color: var(--border-dim); margin: 20px 0" />
-        <p
-          style="
-            font-size: 12px;
-            color: var(--text-dim);
-            margin: 0;
-            line-height: 1.4;
-          "
-        >
-          This is an unofficial fan-made application. Not affiliated with or
-          endorsed by COVER Corp. or Hololive Production. All intellectual
-          property belongs to their respective owners.
-        </p>
       </div>
     </div>
 
-    <!-- VISUAL DECK MODAL -->
-    <div
-      id="visual-deck-overlay"
-      class="about-overlay"
-      onclick="closeVisualDeck()"
-    ></div>
-    <div
-      id="visual-deck-modal"
-      class="about-modal"
-      style="
-        width: 95%;
-        max-width: 1400px;
-        height: 90vh;
-        flex-direction: column;
-      "
-    >
-      <div
-        class="about-header"
-        style="
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          padding: 16px 20px;
-        "
-      >
-        <h3 id="visual-deck-title" style="margin: 0">Deck Visualizer</h3>
-        <div style="display: flex; align-items: center; gap: 10px">
-          <input
-            type="text"
-            id="visual-deck-code"
-            readonly
-            style="
-              width: 200px;
-              background: var(--navy);
-              border: 1px solid var(--border-dim);
-              color: var(--brand-main);
-              font-family: monospace;
-              font-size: 12px;
-              padding: 6px;
-              border-radius: 4px;
-              text-align: center;
-            "
-          />
-          <button
-            class="btn-action"
-            style="padding: 4px 10px; font-size: 12px; margin: 0"
-            onclick="window.copyVisualDeckCode()"
-          >
+    <!-- Deck Complete Celebration Modal -->
+    <div id="deck-complete-modal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-slate-950/60 backdrop-blur-sm" onclick="if (event.target === this) closeDeckCompleteModal()" role="dialog" aria-modal="true" aria-labelledby="deck-complete-title">
+      <div class="complete-card w-full max-w-md rounded-3xl border border-cyanBrand/30 dark:border-cyanGlow/30 bg-white dark:bg-navySurface p-6 text-center shadow-2xl theme-transition">
+        <div class="mx-auto mb-4 flex h-20 w-20 items-center justify-center rounded-2xl bg-cyanBrand/10 dark:bg-cyanGlow/10 ring-1 ring-cyanBrand/30 dark:ring-cyanGlow/30">
+          <img src="images/Holodeck-logo.svg.svg" alt="Holodeck logo" class="complete-logo h-14 w-14" />
+        </div>
+        <p class="text-[11px] font-bold uppercase tracking-[0.2em] text-cyanBrand dark:text-cyanGlow">Deck Complete</p>
+        <h3 id="deck-complete-title" class="mt-1 text-2xl font-extrabold tracking-tight text-slate-900 dark:text-white">All 70 cards ready!</h3>
+        <p id="deck-complete-subtitle" class="mt-1.5 text-sm text-slate-500 dark:text-slate-400">Oshi + 50 Main + 20 Cheer — your deck is ready to duel.</p>
+
+        <div class="mt-5 grid grid-cols-3 gap-2">
+          <div class="rounded-xl border border-amber-200/80 dark:border-amber-400/25 bg-amber-50/80 dark:bg-amber-400/10 px-2 py-2.5">
+            <div class="text-[9px] font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Oshi</div>
+            <div class="mt-0.5 text-base font-bold text-slate-900 dark:text-white">1<span class="text-xs font-medium text-slate-400 dark:text-slate-500">/1</span></div>
+          </div>
+          <div class="rounded-xl border border-cyan-200/80 dark:border-cyan-400/25 bg-cyan-50/80 dark:bg-cyan-400/10 px-2 py-2.5">
+            <div class="text-[9px] font-bold uppercase tracking-wider text-cyanBrand dark:text-cyanGlow">Main</div>
+            <div class="mt-0.5 text-base font-bold text-slate-900 dark:text-white">50<span class="text-xs font-medium text-slate-400 dark:text-slate-500">/50</span></div>
+          </div>
+          <div class="rounded-xl border border-rose-200/80 dark:border-rose-400/25 bg-rose-50/80 dark:bg-rose-400/10 px-2 py-2.5">
+            <div class="text-[9px] font-bold uppercase tracking-wider text-rose-500 dark:text-rose-400">Cheer</div>
+            <div class="mt-0.5 text-base font-bold text-slate-900 dark:text-white">20<span class="text-xs font-medium text-slate-400 dark:text-slate-500">/20</span></div>
+          </div>
+        </div>
+
+        <div class="mt-6 space-y-2">
+          <button type="button" onclick="closeDeckCompleteModal(); openTestHand();" class="w-full px-4 py-2.5 rounded-xl bg-cyanBrand dark:bg-cyanGlow hover:opacity-90 text-white dark:text-navyBase text-sm font-bold transition-opacity shadow-sm flex items-center justify-center gap-1.5">
+            <i class="ti ti-cards"></i> Test Opening Hand
+          </button>
+          <div class="flex gap-2">
+            <button type="button" onclick="closeDeckCompleteModal(); openVisualDeck();" class="flex-1 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-semibold transition-colors flex items-center justify-center gap-1.5">
+              <i class="ti ti-eye"></i> View Deck
+            </button>
+            <button type="button" onclick="closeDeckCompleteModal()" class="flex-1 px-4 py-2.5 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-300 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold transition-colors">
+              Keep Editing
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Visual Deck Modal -->
+    <div id="visual-deck-overlay" class="about-overlay" onclick="closeVisualDeck()"></div>
+    <div id="visual-deck-modal" class="about-modal" style="width: 95%; max-width: 1400px; height: 90vh; flex-direction: column;">
+      <div class="about-header" style="display: flex; justify-content: space-between; align-items: center; padding: 16px 20px;">
+        <h3 id="visual-deck-title" style="margin: 0;">Deck Visualizer</h3>
+        <div style="display: flex; align-items: center; gap: 10px;">
+          <input type="text" id="visual-deck-code" readonly style="width: 200px; background: var(--navy); border: 1px solid var(--border-dim); color: var(--brand-main); font-family: monospace; font-size: 12px; padding: 6px; border-radius: 4px; text-align: center;" />
+          <button class="btn-action" style="padding: 4px 10px; font-size: 12px; margin: 0;" onclick="window.copyVisualDeckCode()">
             <i class="ti ti-copy"></i> Copy
           </button>
-          <button
-            class="btn-close-modal"
-            onclick="closeVisualDeck()"
-            style="margin-left: 10px"
-          >
+          <button class="btn-close-modal" onclick="closeVisualDeck()" style="margin-left: 10px;">
             <i class="ti ti-x"></i>
           </button>
         </div>
       </div>
-      <div
-        class="about-content"
-        style="
-          flex: 1;
-          overflow-y: auto;
-          padding: 20px;
-          background: var(--navy);
-        "
-      >
-        <div class="card-grid" id="visual-deck-grid" style="padding: 0"></div>
+      <div class="about-content" style="flex: 1; overflow-y: auto; padding: 20px; background: var(--navy);">
+        <div class="card-grid" id="visual-deck-grid" style="padding: 0;"></div>
       </div>
     </div>
 
-    <!-- STARTING HAND SIMULATOR MODAL -->
-    <div
-      id="test-hand-overlay"
-      class="about-overlay"
-      onclick="closeTestHand()"
-    ></div>
-    <div
-      id="test-hand-modal"
-      class="about-modal"
-      style="
-        width: 95%;
-        max-width: 1400px;
-        height: 90vh;
-        flex-direction: column;
-      "
-    >
-      <div
-        class="about-header"
-        style="
-          display: flex;
-          justify-content: space-between;
-          align-items: center;
-          padding: 16px 20px;
-        "
-      >
-        <h3 style="margin: 0">
-          <i class="ti ti-cards"></i> Starting Hand Simulator
-        </h3>
-        <div style="display: flex; align-items: center; gap: 10px">
-          <button
-            class="btn-action"
-            style="background: var(--brand-main); color: var(--navy)"
-            onclick="drawTestHand()"
-          >
-            <i class="ti ti-refresh"></i> Mulligan (Draw 7)
-          </button>
-          <button
-            class="btn-close-modal"
-            onclick="closeTestHand()"
-            style="margin-left: 10px"
-          >
-            <i class="ti ti-x"></i>
-          </button>
-        </div>
-      </div>
-      <div
-        class="about-content"
-        style="
-          flex: 1;
-          overflow-y: auto;
-          padding: 20px;
-          background: var(--navy);
-        "
-      >
-        <div
-          class="card-grid"
-          id="test-hand-grid"
-          style="
-            padding: 0;
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: center;
-            gap: 16px;
-          "
-        ></div>
-      </div>
-    </div>
+    <!-- Non-blocking Toast Notification -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden px-4 py-3 rounded-xl border border-cyanBrand/40 dark:border-cyanGlow/40 bg-white dark:bg-navySurface text-slate-900 dark:text-white text-sm font-medium shadow-xl theme-transition"></div>
 
-    <!-- NATIVE APP BOTTOM SHEET -->
-    <div
-      id="sheet-overlay"
-      class="sheet-overlay"
-      onclick="closeBottomSheet()"
-    ></div>
-    <div id="mobile-bottom-sheet" class="bottom-sheet">
-      <div class="sheet-drag-area" id="sheet-drag-area">
-        <div class="sheet-handle"></div>
-      </div>
-      <div class="sheet-content" id="sheet-content"></div>
-    </div>
-    <!-- Scroll to top button -->
-    <button
-      id="scroll-to-top"
-      class="scroll-to-top"
-      aria-label="Scroll to top"
-      title="Back to top"
-    >
-      <i class="ti ti-arrow-up"></i>
-    </button>
+    <!-- Shared navbar + theme system -->
     <script src="js/version.js?v=1.11.1"></script>
     <script src="js/main.js?v=1.11.1"></script>
-    <script>
-      (function() {
-        const btn = document.getElementById('scroll-to-top');
-        if (!btn) return;
-        const showAfter = 200;
-        const grids = () => Array.from(document.querySelectorAll('.card-grid'));
-        function maxScroll() {
-          let m = 0;
-          grids().forEach(g => { if (g.scrollTop > m) m = g.scrollTop; });
-          if (window.scrollY > m) m = window.scrollY;
-          return m;
-        }
-        function onScroll() {
-          if (maxScroll() > showAfter) {
-            btn.classList.add('visible');
-          } else {
-            btn.classList.remove('visible');
-          }
-        }
-        grids().forEach(g => g.addEventListener('scroll', onScroll, { passive: true }));
-        window.addEventListener('scroll', onScroll, { passive: true });
-        const obs = new MutationObserver(() => {
-          grids().forEach(g => {
-            if (!g._sttBound) { g.addEventListener('scroll', onScroll, { passive: true }); g._sttBound = true; }
-          });
-        });
-        obs.observe(document.body, { childList: true, subtree: true });
-        onScroll();
-        btn.addEventListener('click', function() {
-          grids().forEach(g => g.scrollTo({ top: 0, behavior: 'smooth' }));
-          window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
-      })();
-    </script>
-    <script>
-      fetch('navbar.html')
-        .then(response => response.text())
-        .then(data => {
-          document.getElementById('navbar-placeholder').innerHTML = data;
-        });
-    </script>
   </body>
 </html>
