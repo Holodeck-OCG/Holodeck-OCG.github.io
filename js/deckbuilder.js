@@ -768,23 +768,7 @@ import {
                     card.card_type === "Cheer") &&
                   (nameSafe.includes(term) || skillSafe.includes(term));
 
-                let relatedGroups = [];
-                for (const group in synergyDictionary) {
-                  if (synergyDictionary[group].includes(term)) {
-                    relatedGroups.push(group);
-                  }
-                }
-                const isGroupSupport =
-                  (card.card_type === "Support" ||
-                    card.card_type === "Cheer") &&
-                  relatedGroups.some(
-                    (g) =>
-                      nameSafe.includes(g) ||
-                      skillSafe.includes(g) ||
-                      skillSafe.includes(`#${g.replace(/\s+/g, "")}`),
-                  );
-
-                return isDirectMatch || isSupportMatch || isGroupSupport;
+                return isDirectMatch || isSupportMatch;
               }
 
               return (
@@ -1759,6 +1743,70 @@ import {
           }
         }
       };
+
+      /* ── Mobile collapsible filter toolbar ── */
+      const filterToolbar = document.getElementById("filter-toolbar");
+      const filterToolbarToggle = document.getElementById(
+        "filter-toolbar-toggle",
+      );
+      const mobileToolbarQuery = window.matchMedia("(max-width: 1023px)");
+      let filterToolbarExpanded = false;
+
+      function syncFilterToolbar() {
+        if (!filterToolbar || !filterToolbarToggle) return;
+        if (!mobileToolbarQuery.matches) {
+          filterToolbar.classList.remove("is-scrolled", "is-expanded");
+          filterToolbarToggle.setAttribute("aria-expanded", "false");
+          filterToolbarExpanded = false;
+          return;
+        }
+        const scrolled = window.scrollY > 60;
+        if (!scrolled) filterToolbarExpanded = false;
+        filterToolbar.classList.toggle("is-scrolled", scrolled);
+        filterToolbar.classList.toggle(
+          "is-expanded",
+          filterToolbarExpanded && scrolled,
+        );
+        filterToolbarToggle.setAttribute(
+          "aria-expanded",
+          String(filterToolbarExpanded && scrolled),
+        );
+      }
+
+      if (filterToolbar && filterToolbarToggle) {
+        filterToolbarToggle.addEventListener("click", (event) => {
+          event.stopPropagation();
+          if (
+            !mobileToolbarQuery.matches ||
+            !filterToolbar.classList.contains("is-scrolled")
+          )
+            return;
+          filterToolbarExpanded = !filterToolbarExpanded;
+          syncFilterToolbar();
+        });
+
+        document.addEventListener("click", (event) => {
+          if (!mobileToolbarQuery.matches || !filterToolbarExpanded) return;
+          if (filterToolbar.contains(event.target)) return;
+          filterToolbarExpanded = false;
+          syncFilterToolbar();
+        });
+
+        document.addEventListener("keydown", (event) => {
+          if (event.key === "Escape" && filterToolbarExpanded) {
+            filterToolbarExpanded = false;
+            syncFilterToolbar();
+          }
+        });
+
+        window.addEventListener("scroll", syncFilterToolbar, { passive: true });
+        window.addEventListener("resize", syncFilterToolbar, { passive: true });
+        if (mobileToolbarQuery.addEventListener) {
+          mobileToolbarQuery.addEventListener("change", syncFilterToolbar);
+        }
+        syncFilterToolbar();
+      }
+
       initializeDatabase();
       // Closes the Games dropdown if the user clicks anywhere else on the screen
       window.addEventListener("click", function (e) {

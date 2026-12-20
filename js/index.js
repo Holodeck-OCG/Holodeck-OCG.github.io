@@ -547,22 +547,7 @@ function renderCardPool(searchQuery = "") {
             (card.card_type === "Support" || card.card_type === "Cheer") &&
             (nameSafe.includes(term) || skillSafe.includes(term));
 
-          let relatedGroups = [];
-          for (const group in synergyDictionary) {
-            if (synergyDictionary[group].includes(term)) {
-              relatedGroups.push(group);
-            }
-          }
-          const isGroupSupport =
-            (card.card_type === "Support" || card.card_type === "Cheer") &&
-            relatedGroups.some(
-              (g) =>
-                nameSafe.includes(g) ||
-                skillSafe.includes(g) ||
-                skillSafe.includes(`#${g.replace(/\s+/g, "")}`),
-            );
-
-          return isDirectMatch || isSupportMatch || isGroupSupport;
+          return isDirectMatch || isSupportMatch;
         }
 
         return (

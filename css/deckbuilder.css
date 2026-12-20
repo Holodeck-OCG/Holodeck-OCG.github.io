@@ -1016,3 +1016,85 @@ html,
     height: 50px;
   }
 }
+
+/* =========================================
+   MOBILE COLLAPSIBLE FILTER TOOLBAR
+   On phones/tablets the full search + filter
+   panel collapses into a slim top bar while
+   scrolling. Tapping it expands the panel.
+   ========================================= */
+.toolbar-mobile-toggle {
+  display: none;
+  width: 100%;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 12px 14px;
+  background: transparent;
+  border: 0;
+  cursor: pointer;
+  font: inherit;
+  color: #334155;
+}
+html[data-theme="dark"] .toolbar-mobile-toggle {
+  color: #e2e8f0;
+}
+.toolbar-mobile-chevron {
+  transition: transform 0.2s ease;
+}
+.filter-toolbar.is-expanded .toolbar-mobile-chevron {
+  transform: rotate(180deg);
+}
+
+@media (max-width: 1023px) {
+  .filter-toolbar {
+    top: 4px !important; /* the mobile navbar scrolls away, so hug the top edge */
+  }
+
+  .filter-toolbar.is-scrolled {
+    padding: 0 !important;
+    overflow: visible;
+  }
+
+  .filter-toolbar.is-scrolled .toolbar-mobile-toggle {
+    display: flex;
+  }
+
+  .filter-toolbar.is-scrolled .toolbar-body {
+    display: none;
+  }
+
+  .filter-toolbar.is-scrolled.is-expanded .toolbar-body {
+    display: block;
+    position: absolute;
+    top: calc(100% + 6px);
+    left: 0;
+    right: 0;
+    padding: 12px 14px 14px;
+    max-height: calc(100dvh - 140px);
+    overflow-y: auto;
+    background: rgba(255, 255, 255, 0.97);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    border-radius: 16px;
+    box-shadow: 0 12px 32px rgba(15, 23, 42, 0.18);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    animation: toolbar-pop 0.2s ease-out;
+  }
+
+  html[data-theme="dark"] .filter-toolbar.is-scrolled.is-expanded .toolbar-body {
+    background: rgba(16, 24, 40, 0.97);
+    border-color: rgba(34, 211, 238, 0.2);
+  }
+
+  @keyframes toolbar-pop {
+    from {
+      opacity: 0;
+      transform: translateY(-6px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
