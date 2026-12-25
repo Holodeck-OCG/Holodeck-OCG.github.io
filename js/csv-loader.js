@@ -198,12 +198,19 @@ export async function loadCardDatabase(options = {}) {
     }
   }
 
-  // Build variant mapping dictionary
+  // Build variant mapping dictionary (base IDs grouped case-insensitively)
   window.cardVariants = {};
   combinedDatabase.forEach((c) => {
-    let baseId = c.card_id.split("_")[0];
+    const baseId = c.card_id.split("_")[0].toLowerCase();
     if (!window.cardVariants[baseId]) window.cardVariants[baseId] = [];
     window.cardVariants[baseId].push(c.card_id);
+  });
+  Object.values(window.cardVariants).forEach((ids) => {
+    ids.sort(
+      (a, b) =>
+        Number(a.includes("_")) - Number(b.includes("_")) ||
+        a.localeCompare(b),
+    );
   });
 
   // Sort database by Card ID order

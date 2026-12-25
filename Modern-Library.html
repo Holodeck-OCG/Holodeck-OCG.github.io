@@ -2,19 +2,19 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <title>HoloDeck — Modern Library</title>
     <link rel="preload" as="font" type="font/woff2" href="fonts/nunito/nunito-latin-normal.woff2" crossorigin />
-    <link rel="stylesheet" href="css/icons.css?v=1.11.1" />
-    <link rel="icon" type="image/x-icon" href="favicon.ico?v=1.11.1" />
+    <link rel="stylesheet" href="css/icons.css?v=1.11.4" />
+    <link rel="icon" type="image/x-icon" href="favicon.ico?v=1.11.4" />
     <link rel="icon" type="image/png" sizes="32x32" href="images/holodeck-icon-32.png" />
     <link rel="icon" type="image/svg+xml" href="images/Holodeck-logo.svg.svg" />
     <link rel="apple-touch-icon" sizes="180x180" href="images/holodeck-icon-180.png" />
-    <link rel="stylesheet" href="css/theme.css?v=1.11.1" />
-    <link rel="stylesheet" href="css/component.css?v=1.11.1" />
-    <link rel="stylesheet" href="css/index.css?v=1.11.1" />
-    <link rel="stylesheet" href="css/polish.css?v=1.11.1" />
-    <script src="js/polish.js?v=1.11.1" defer></script>
+    <link rel="stylesheet" href="css/theme.css?v=1.11.4" />
+    <link rel="stylesheet" href="css/component.css?v=1.11.4" />
+    <link rel="stylesheet" href="css/index.css?v=1.11.4" />
+    <link rel="stylesheet" href="css/polish.css?v=1.11.4" />
+    <script src="js/polish.js?v=1.11.4" defer></script>
   </head>
   <body>
     <div class="holo-bg-container">
@@ -26,14 +26,26 @@
     <div class="body-wrapper">
       <main class="main-panel">
         <!-- ── BOOKMARKS ── -->
-        <div class="panel-col">
+        <div class="panel-col bookmarks-panel" id="bookmarks-panel">
           <div class="section-header">
             <div class="title-group">
               <h3><i class="ti ti-bookmark"></i> Bookmarks</h3>
               <span id="deck-count" aria-live="polite">0</span>
             </div>
 
-            <div class="header-actions">
+            <button
+              type="button"
+              id="bookmarks-toggle"
+              class="btn-action bookmarks-toggle"
+              onclick="toggleBookmarksPanel()"
+              aria-expanded="false"
+              aria-controls="current-deck"
+            >
+              <span class="bookmarks-toggle-label">Show</span>
+              <i class="ti ti-chevron-down" aria-hidden="true"></i>
+            </button>
+
+            <div class="header-actions bookmarks-actions">
               <button
                 id="btn-copy-deck"
                 class="btn-action"
@@ -72,7 +84,7 @@
         </div>
 
         <!-- ── DATABASE ── -->
-        <div class="panel-col">
+        <div class="panel-col database-panel">
           <div class="section-header">
             <div class="title-group">
               <h3><i class="ti ti-database"></i> Database</h3>
@@ -141,81 +153,106 @@
           </div>
 
           <div class="db-tools">
-            <div class="search-bar hide-on-mobile">
-              <i class="ti ti-search"></i>
-              <input
-                type="search"
-                id="search-db-input"
-                placeholder="Search name, ID, type, or #tag (e.g. #buzz)…"
-                aria-label="Search cards"
-                autocomplete="off"
-                autocapitalize="off"
-                spellcheck="false"
-                enterkeyhint="search"
-              />
-            </div>
-            <div class="search-bar hide-on-desktop">
-              <i class="ti ti-search"></i>
-              <input
-                type="search"
-                id="search-db-input2"
-                placeholder="Search name, ID, type, or #tag (e.g. #buzz)…"
-                aria-label="Search cards"
-                autocomplete="off"
-                autocapitalize="off"
-                spellcheck="false"
-                enterkeyhint="search"
-              />
+            <div class="search-row">
+              <div class="search-bar">
+                <i class="ti ti-search" aria-hidden="true"></i>
+                <input
+                  type="search"
+                  id="search-db-input"
+                  placeholder="Search name, ID, type, or #tag (e.g. #buzz)…"
+                  aria-label="Search cards"
+                  autocomplete="off"
+                  autocapitalize="off"
+                  spellcheck="false"
+                  enterkeyhint="search"
+                />
+                <button
+                  type="button"
+                  id="search-clear"
+                  class="search-clear"
+                  aria-label="Clear search"
+                  title="Clear search"
+                  hidden
+                >
+                  <i class="ti ti-x" aria-hidden="true"></i>
+                </button>
+              </div>
+              <select
+                id="sort-select-desktop"
+                class="select-control desktop-sort-select"
+                aria-label="Sort cards"
+              >
+                <option value="default">Sort: Default</option>
+                <option value="name-asc">Name A–Z</option>
+                <option value="name-desc">Name Z–A</option>
+                <option value="set-newest">Newest set first</option>
+                <option value="set-oldest">Oldest set first</option>
+              </select>
+              <button
+                type="button"
+                id="open-filters"
+                class="btn-action filter-trigger"
+                onclick="openFilterPanel()"
+                aria-haspopup="dialog"
+                aria-controls="filter-panel"
+                aria-label="Open filters and sorting"
+              >
+                <i class="ti ti-filter" aria-hidden="true"></i>
+                <span>Filters</span>
+                <span class="filter-count-badge" id="filter-count-badge" hidden>0</span>
+              </button>
             </div>
 
-            <div class="filter-chips">
-              <button class="chip active" onclick="setChipFilter('', this)">
+            <div class="filter-chips desktop-filter-chips">
+              <button class="chip active" data-chip="" aria-pressed="true" onclick="setChipFilter('', this)">
                 All Cards
               </button>
-              <button class="chip" onclick="setChipFilter('support', this)">
+              <button class="chip" data-chip="support" aria-pressed="false" onclick="setChipFilter('support', this)">
                 Support
               </button>
-              <button class="chip" onclick="setChipFilter('PC', this)">
+              <button class="chip" data-chip="PC" aria-pressed="false" onclick="setChipFilter('PC', this)">
                 PC
               </button>
-              <button class="chip" onclick="setChipFilter('oshi', this)">
+              <button class="chip" data-chip="oshi" aria-pressed="false" onclick="setChipFilter('oshi', this)">
                 Oshi
               </button>
-              <button class="chip" onclick="setChipFilter('cheer', this)">
+              <button class="chip" data-chip="cheer" aria-pressed="false" onclick="setChipFilter('cheer', this)">
                 Cheer
               </button>
-              <button class="chip" onclick="setChipFilter('#debut', this)">
+              <button class="chip" data-chip="#debut" aria-pressed="false" onclick="setChipFilter('#debut', this)">
                 Debut
               </button>
-              <button class="chip" onclick="setChipFilter('#1st', this)">
+              <button class="chip" data-chip="#1st" aria-pressed="false" onclick="setChipFilter('#1st', this)">
                 1st
               </button>
-              <button class="chip" onclick="setChipFilter('#2nd', this)">
+              <button class="chip" data-chip="#2nd" aria-pressed="false" onclick="setChipFilter('#2nd', this)">
                 2nd
               </button>
-              <button class="chip" onclick="setChipFilter('#buzz', this)">
+              <button class="chip" data-chip="#buzz" aria-pressed="false" onclick="setChipFilter('#buzz', this)">
                 Buzz
               </button>
             </div>
 
-            <div class="filter-chips">
+            <div class="filter-chips desktop-filter-chips">
               <span class="premium-label">Premium:</span>
-              <button class="chip" onclick="setChipFilter('_SR', this)">
+              <button class="chip" data-chip="_SR" aria-pressed="false" onclick="setChipFilter('_SR', this)">
                 SR
               </button>
-              <button class="chip" onclick="setChipFilter('_HR', this)">
+              <button class="chip" data-chip="_HR" aria-pressed="false" onclick="setChipFilter('_HR', this)">
                 HR
               </button>
-              <button class="chip" onclick="setChipFilter('_UR', this)">
+              <button class="chip" data-chip="_UR" aria-pressed="false" onclick="setChipFilter('_UR', this)">
                 UR
               </button>
-              <button class="chip" onclick="setChipFilter('_OUR', this)">
+              <button class="chip" data-chip="_OUR" aria-pressed="false" onclick="setChipFilter('_OUR', this)">
                 OUR
               </button>
-              <button class="chip" onclick="setChipFilter('_SEC', this)">
+              <button class="chip" data-chip="_SEC" aria-pressed="false" onclick="setChipFilter('_SEC', this)">
                 SEC
               </button>
             </div>
+
+            <div id="active-filters" class="active-filters" aria-live="polite"></div>
           </div>
 
           <div class="card-grid" id="scanned-pool">
@@ -324,17 +361,192 @@
         </p>
       </div>
     </div>
+    <!-- Filters & sorting: bottom sheet on phones, side panel on tablets -->
+    <div
+      id="filter-overlay"
+      class="filter-overlay"
+      onclick="closeFilterPanel()"
+    ></div>
+    <aside
+      id="filter-panel"
+      class="filter-panel"
+      role="dialog"
+      aria-modal="true"
+      aria-labelledby="filter-panel-title"
+      aria-hidden="true"
+    >
+      <div class="filter-panel-header">
+        <h3 id="filter-panel-title">
+          <i class="ti ti-filter" aria-hidden="true"></i>
+          Filters &amp; Sort
+        </h3>
+        <button
+          type="button"
+          class="btn-action icon-only filter-panel-close"
+          onclick="closeFilterPanel()"
+          aria-label="Close filters"
+        >
+          <i class="ti ti-x" aria-hidden="true"></i>
+        </button>
+      </div>
+
+      <div class="filter-panel-body">
+        <section class="filter-section">
+          <h4>Card Type &amp; Tag</h4>
+          <div class="filter-options">
+            <button type="button" class="chip active" data-chip="" aria-pressed="true" onclick="setChipFilter('', this)">All Cards</button>
+            <button type="button" class="chip" data-chip="support" aria-pressed="false" onclick="setChipFilter('support', this)">Support</button>
+            <button type="button" class="chip" data-chip="PC" aria-pressed="false" onclick="setChipFilter('PC', this)">PC</button>
+            <button type="button" class="chip" data-chip="oshi" aria-pressed="false" onclick="setChipFilter('oshi', this)">Oshi</button>
+            <button type="button" class="chip" data-chip="cheer" aria-pressed="false" onclick="setChipFilter('cheer', this)">Cheer</button>
+            <button type="button" class="chip" data-chip="#debut" aria-pressed="false" onclick="setChipFilter('#debut', this)">Debut</button>
+            <button type="button" class="chip" data-chip="#1st" aria-pressed="false" onclick="setChipFilter('#1st', this)">1st</button>
+            <button type="button" class="chip" data-chip="#2nd" aria-pressed="false" onclick="setChipFilter('#2nd', this)">2nd</button>
+            <button type="button" class="chip" data-chip="#buzz" aria-pressed="false" onclick="setChipFilter('#buzz', this)">Buzz</button>
+          </div>
+        </section>
+
+        <section class="filter-section">
+          <h4>Premium / Alternate Art</h4>
+          <div class="filter-options">
+            <button type="button" class="chip" data-chip="_SR" aria-pressed="false" onclick="setChipFilter('_SR', this)">SR</button>
+            <button type="button" class="chip" data-chip="_HR" aria-pressed="false" onclick="setChipFilter('_HR', this)">HR</button>
+            <button type="button" class="chip" data-chip="_UR" aria-pressed="false" onclick="setChipFilter('_UR', this)">UR</button>
+            <button type="button" class="chip" data-chip="_OUR" aria-pressed="false" onclick="setChipFilter('_OUR', this)">OUR</button>
+            <button type="button" class="chip" data-chip="_SEC" aria-pressed="false" onclick="setChipFilter('_SEC', this)">SEC</button>
+          </div>
+        </section>
+
+        <section class="filter-section filter-field">
+          <label for="filter-set-select">Set</label>
+          <select id="filter-set-select" class="select-control" aria-label="Filter by card set">
+            <option value="all">All Sets</option>
+          </select>
+        </section>
+
+        <section class="filter-section filter-field">
+          <label for="sort-select">Sort by</label>
+          <select id="sort-select" class="select-control">
+            <option value="default">Default (Card ID)</option>
+            <option value="name-asc">Name A–Z</option>
+            <option value="name-desc">Name Z–A</option>
+            <option value="set-newest">Newest set first</option>
+            <option value="set-oldest">Oldest set first</option>
+          </select>
+        </section>
+
+        <section class="filter-section filter-field">
+          <h4>View</h4>
+          <div class="segmented filter-view-toggle" role="group" aria-label="Database layout">
+            <button type="button" class="btn-action active" data-view="grid" aria-pressed="true" onclick="setView('grid')">
+              <i class="ti ti-layout-grid" aria-hidden="true"></i> Grid
+            </button>
+            <button type="button" class="btn-action" data-view="list" aria-pressed="false" onclick="setView('list')">
+              <i class="ti ti-layout-list" aria-hidden="true"></i> List
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <div class="filter-panel-footer">
+        <button type="button" class="btn-action" onclick="resetFilters()">
+          <i class="ti ti-refresh" aria-hidden="true"></i> Reset filters
+        </button>
+        <button type="button" class="btn-action primary" onclick="closeFilterPanel()">
+          Show <span id="filter-panel-count">…</span> cards
+        </button>
+      </div>
+    </aside>
+
     <div
       id="sheet-overlay"
       class="sheet-overlay"
       onclick="closeBottomSheet()"
     ></div>
-    <div id="mobile-bottom-sheet" class="bottom-sheet">
-      <div class="sheet-drag-area" id="sheet-drag-area">
-        <div class="sheet-handle"></div>
-      </div>
-      <div class="sheet-content" id="sheet-content"></div>
-    </div>
+    <section
+      id="mobile-bottom-sheet"
+      class="bottom-sheet reader-sheet"
+      role="dialog"
+      aria-modal="true"
+      aria-hidden="true"
+      aria-labelledby="reader-title"
+    >
+      <header class="reader-topbar">
+        <button
+          type="button"
+          id="reader-close"
+          class="reader-icon-btn"
+          onclick="closeBottomSheet()"
+          aria-label="Close card view"
+          title="Close card view"
+        >
+          <i class="ti ti-x" aria-hidden="true"></i>
+        </button>
+        <div class="reader-topbar-info">
+          <span class="reader-kicker">Card viewer</span>
+          <span class="reader-position" id="reader-position">—</span>
+        </div>
+        <button
+          type="button"
+          id="reader-bookmark"
+          class="reader-icon-btn reader-bookmark-btn"
+          onclick="toggleReaderBookmark()"
+          aria-label="Add bookmark"
+          aria-pressed="false"
+          title="Bookmark card"
+        >
+          <i class="ti ti-star" aria-hidden="true"></i>
+        </button>
+      </header>
+
+      <div class="reader-body" id="sheet-content"></div>
+
+      <footer class="reader-footer">
+        <div class="reader-controls-row">
+          <div class="reader-version-switch" role="group" aria-label="Card version">
+            <button
+              type="button"
+              id="reader-version-standard"
+              class="btn-action reader-version-btn active"
+              onclick="setReaderVersion('standard')"
+              aria-pressed="true"
+            >
+              Standard
+            </button>
+            <button
+              type="button"
+              id="reader-version-alt"
+              class="btn-action reader-version-btn"
+              onclick="setReaderVersion('alt')"
+              aria-pressed="false"
+            >
+              <span>Alt</span>
+              <span class="reader-alt-count" id="reader-alt-count" hidden></span>
+            </button>
+          </div>
+          <button
+            type="button"
+            id="reader-prev"
+            class="btn-action reader-nav-btn"
+            onclick="readerPrev()"
+            aria-label="Previous search result"
+            title="Previous card"
+          >
+            <i class="ti ti-chevron-right" aria-hidden="true"></i>
+          </button>
+          <button
+            type="button"
+            id="reader-next"
+            class="btn-action reader-nav-btn"
+            onclick="readerNext()"
+            aria-label="Next search result"
+            title="Next card"
+          >
+            <i class="ti ti-chevron-right" aria-hidden="true"></i>
+          </button>
+        </div>
+      </footer>
+    </section>
     <!-- Scroll to top button -->
     <button
       id="scroll-to-top"
@@ -344,9 +556,9 @@
     >
       <i class="ti ti-arrow-up"></i>
     </button>
-    <script type="module" src="js/index.js?v=1.11.1"></script>
-    <script src="js/version.js?v=1.11.1"></script>
-    <script src="js/main.js?v=1.11.1"></script>
+    <script type="module" src="js/index.js?v=1.11.4"></script>
+    <script src="js/version.js?v=1.11.4"></script>
+    <script src="js/main.js?v=1.11.4"></script>
     <script>
       // Keyboard-aware bottom sheet
       (function() {

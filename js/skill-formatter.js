@@ -181,9 +181,19 @@ export function buildCardHtml(card, isSaved) {
     : `images/${setPrefix}/${card.card_id}.webp`;
   const baseId = card.card_id.split("_")[0];
 
-  const hasAltArts = window.cardVariants[baseId] && window.cardVariants[baseId].length > 1;
+  const variantKey = String(baseId || "").toLowerCase();
+  const variantIds = window.cardVariants?.[variantKey];
+  const hasAltArts = Boolean(variantIds && variantIds.length > 1);
+  // Desktop grid keeps the in-place art switcher; phones/tablets show a
+  // non-interactive badge and switch versions inside the card reader.
   const altToggleHtml = hasAltArts
     ? `<button class="btn-alt-toggle" aria-label="Switch Art" onclick="event.stopPropagation(); window.toggleAltArt(this, '${escapeHtml(baseId)}')" title="Switch Art"><i class="ti ti-refresh"></i></button>`
+    : "";
+  const altBadgeHtml = hasAltArts
+    ? `<span class="alt-art-badge" title="Alternate art available"><i class="ti ti-cards" aria-hidden="true"></i> Alt art</span>`
+    : "";
+  const listAltBadgeHtml = hasAltArts
+    ? `<span class="list-alt-badge"><i class="ti ti-cards" aria-hidden="true"></i> Alt art</span>`
     : "";
 
   const { formattedTagsHtml, formattedSkillHtml, formattedArtsHtml } = formatSkillText(card);
@@ -199,8 +209,9 @@ export function buildCardHtml(card, isSaved) {
   return `
             <div class="card-item ${premiumClass}" tabindex="0" data-id="${safeId}" data-name="${safeName}" onclick="tapToggle(this)" onmouseleave="this.classList.remove('hide-translation')">
                 ${altToggleHtml}
+                ${altBadgeHtml}
                 <div class="card-face ${typeClass} grid-element">
-                    <img src="${imagePath}" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='${fallbackImage}'" />
+                    <img src="${imagePath}" width="500" height="700" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='${fallbackImage}'" />
                     <i class="ti ${iconClass}"></i>
                     <span class="face-label">${type.toUpperCase()}</span>
                 </div>
@@ -232,11 +243,11 @@ export function buildCardHtml(card, isSaved) {
 
                 <div class="list-header list-element" onclick="event.stopPropagation(); toggleAccordion(this)">
                     <div class="list-thumb ${typeClass}">
-                        <img src="${imagePath}" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='${fallbackImage}'" />
+                        <img src="${imagePath}" width="280" height="392" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='${fallbackImage}'" />
                     </div>
                     <div class="list-info">
                         <div class="list-name">${level}${safeName}</div>
-                        <div class="list-sub">${type.toUpperCase()} • ${safeId}</div>
+                        <div class="list-sub">${type.toUpperCase()} • <span class="list-card-id">${safeId}</span> ${listAltBadgeHtml}</div>
                     </div>
                     <div class="list-actions">
                         ${btnHtml}
@@ -247,7 +258,7 @@ export function buildCardHtml(card, isSaved) {
                 <div class="list-content list-element">
                     <div class="list-content-inner">
                         <div class="list-full-img">
-                            <img src="${imagePath}" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='${fallbackImage}'" />
+                            <img src="${imagePath}" width="500" height="700" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='${fallbackImage}'" />
                         </div>
                         <div class="list-details">
                             ${formattedTagsHtml}
