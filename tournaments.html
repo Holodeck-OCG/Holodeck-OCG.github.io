@@ -908,7 +908,7 @@
   <div id="toast-container" role="status" aria-live="polite" class="fixed bottom-5 right-5 z-50 space-y-2 pointer-events-none"></div>
 
   <script type="module">
-    import { loadCardDatabase, getImagePath } from './js/csv-loader.js';
+    import { loadCardDatabase, getImagePath, resolveOshiCard } from './js/csv-loader.js?v=1.11.5';
 
     const WORKER_BASE = "https://holodeck-api.swifterstar2.workers.dev";
     const ADMIN_KEY_STORAGE = "holodeck_admin_key";
@@ -1215,34 +1215,18 @@
       }
     }
 
-    function findOshiCardByName(name) {
-      if (!name) return null;
-      const q = String(name).toLowerCase().trim();
-      const oshiCards = cardPool.filter(c => c.card_type === 'Oshi');
-      const exact = oshiCards.find(c => (c.card_name || '').toLowerCase() === q);
-      if (exact) return exact;
-      const partial = oshiCards.find(c => {
-        const n = (c.card_name || '').toLowerCase();
-        return n.includes(q) || q.includes(n);
-      });
-      if (partial) return partial;
-      const tokens = q.split(/\s+/).filter(Boolean);
-      let best = null, bestScore = 0;
-      for (const c of oshiCards) {
-        const n = (c.card_name || '').toLowerCase();
-        const score = tokens.reduce((s, tok) => s + (n.includes(tok) ? 1 : 0), 0);
-        if (score > bestScore) { best = c; bestScore = score; }
-      }
-      return best;
+    function findOshiCardByName(name, deckCode) {
+      return resolveOshiCard(cardPool, name, deckCode);
     }
 
     function getOshiImage(t) {
       if (!t) return '';
       if (t.oshiBgUrl) return t.oshiBgUrl;
-      const key = String(t.oshi || '');
-      if (!key) return '';
+      const name = String(t.oshi || '');
+      if (!name) return '';
+      const key = `${name}|${t.deckCode || ''}`;
       if (oshiImageCache.has(key)) return oshiImageCache.get(key);
-      const card = findOshiCardByName(key);
+      const card = findOshiCardByName(name, t.deckCode);
       const url = card ? getImagePath(card.card_id) : '';
       oshiImageCache.set(key, url);
       return url;
@@ -1503,6 +1487,7 @@
       if (!deckCode || !cardPool.length) return [];
       try {
         const parts = atob(deckCode).split('|');
+        const poolById = new Map(cardPool.map(c => [String(c.card_id || '').trim().toLowerCase(), c]));
         const defs = [
           { title: 'Oshi', raw: parts[0], color: 'var(--sec-oshi-ink)' },
           { title: 'Main Deck', raw: parts[1], color: 'var(--sec-main-ink)' },
@@ -1513,7 +1498,7 @@
           const cards = sec.raw.split(',').map(pair => {
             const [id, qtyStr] = pair.split(':');
             if (!id) return null;
-            const card = cardPool.find(c => c.card_id === id);
+            const card = poolById.get(String(id).trim().toLowerCase());
             const qty = qtyStr ? (parseInt(qtyStr, 10) || 1) : 1;
             return { id, qty, card };
           }).filter(Boolean);

@@ -417,3 +417,85 @@ export function sortSetsNewestFirst(codes) {
     return diff !== 0 ? diff : String(b).localeCompare(String(a));
   });
 }
+
+/** Extract the Oshi card ID from a deck code ("<oshiId>|<main>|<cheer>"). */
+export function decodeDeckCodeOshiId(deckCode) {
+  if (!deckCode) return null;
+  try {
+    const first = String(atob(String(deckCode).trim()))
+      .split("|")[0]
+      .trim();
+    const oshiId = first.split(",")[0].split(":")[0].trim();
+    return oshiId || null;
+  } catch {
+    return null;
+  }
+}
+
+/**
+ * Resolve the Oshi card for a deck or tournament entry.
+ * Deck codes carry the exact printing's card ID, so they win when present.
+ * Without one, name matching prefers the newest set, then the base printing
+ * over alternate-art suffixes ("_OUR", "_SEC", ...).
+ */
+export function resolveOshiCard(cards, deckName, deckCode) {
+  const oshiCards = (cards || []).filter(
+    (c) => (c.card_type || "").toLowerCase() === "oshi",
+  );
+
+  const oshiId = decodeDeckCodeOshiId(deckCode);
+  if (oshiId) {
+    const fromCode = oshiCards.find(
+      (c) => String(c.card_id || "").toLowerCase() === oshiId.toLowerCase(),
+    );
+    if (fromCode) return fromCode;
+  }
+
+  if (!deckName) return null;
+  const q = String(deckName).toLowerCase().trim();
+  if (!q) return null;
+  const byName = (c) => String(c.card_name || "").toLowerCase();
+
+  let matches = oshiCards.filter((c) => byName(c) === q);
+  if (!matches.length) {
+    matches = oshiCards.filter(
+      (c) => byName(c).includes(q) || q.includes(byName(c)),
+    );
+  }
+  if (!matches.length) {
+    // Token fallback for deck names like "Koyori Summer" -> Hakui Koyori.
+    const tokens = q.split(/\s+/).filter(Boolean);
+    let bestScore = 0;
+    for (const card of oshiCards) {
+      const name = byName(card);
+      const score = tokens.reduce(
+        (sum, tok) => sum + (name.includes(tok) ? 1 : 0),
+        0,
+      );
+      if (score > bestScore) {
+        bestScore = score;
+        matches = [card];
+      } else if (score > 0 && score === bestScore) {
+        matches.push(card);
+      }
+    }
+  }
+  if (!matches.length) return null;
+
+  const rank = (c) => {
+    const id = String(c.card_id || "");
+    const setKey = setSortKey(normalizeSetPrefix(id));
+    const isBase = id.includes("_") ? 0 : 1;
+    const cardNum = parseInt(id.split("-")[1], 10) || 0;
+    return [setKey, isBase, cardNum];
+  };
+  matches.sort((a, b) => {
+    const ra = rank(a);
+    const rb = rank(b);
+    for (let i = 0; i < ra.length; i++) {
+      if (ra[i] !== rb[i]) return rb[i] - ra[i];
+    }
+    return String(a.card_id).localeCompare(String(b.card_id));
+  });
+  return matches[0] || null;
+}

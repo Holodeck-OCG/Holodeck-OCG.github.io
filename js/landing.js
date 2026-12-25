@@ -10,11 +10,12 @@ import {
   sortSetsNewestFirst,
   normalizeSetPrefix,
   getImagePath,
+  resolveOshiCard,
   escapeHtml,
   setStyle,
   setLabel,
   setLibraryValue,
-} from "./csv-loader.js?v=1.11.1";
+} from "./csv-loader.js?v=1.11.5";
 
 const WORKER_BASE = "https://holodeck-api.swifterstar2.workers.dev";
 
@@ -143,20 +144,6 @@ function initHeroRain() {
   }
 }
 
-function findOshiCardByName(deckName) {
-  if (!deckName) return null;
-  const q = String(deckName).toLowerCase().trim();
-  const oshiCards = masterCardPool.filter(
-    (c) => (c.card_type || "").toLowerCase() === "oshi",
-  );
-  return (
-    oshiCards.find((c) => (c.card_name || "").toLowerCase() === q) ||
-    oshiCards.find((c) => (c.card_name || "").toLowerCase().includes(q)) ||
-    oshiCards.find((c) => q.includes((c.card_name || "").toLowerCase())) ||
-    null
-  );
-}
-
 async function initWeeklyChampion() {
   try {
     const resp = await fetch(`${WORKER_BASE}/api/tournaments`);
@@ -175,7 +162,7 @@ async function initWeeklyChampion() {
       : [];
 
     // 1) Winning Oshi card art
-    const oshiCard = findOshiCardByName(deckName);
+    const oshiCard = resolveOshiCard(masterCardPool, deckName, winner.deckCode);
     const oshiImg = document.getElementById("wc-oshi-img");
     const oshiCap = document.getElementById("wc-oshi-cap");
     if (oshiImg && oshiCard) {
@@ -425,17 +412,29 @@ async function initSetsCarousel() {
     const label = setLabel(setCode);
     const value = setLibraryValue(setCode);
     const count = masterCardPool.filter(c => normalizeSetPrefix(c.card_id) === setCode).length;
-    
+
+    // Pick a random Oshi printing from this set (base, _OUR, _SEC, ...).
+    const setOshi = masterCardPool.filter(
+      (c) =>
+        (c.card_type || "").toLowerCase() === "oshi" &&
+        normalizeSetPrefix(c.card_id) === setCode,
+    );
+    const oshiCard = setOshi.length
+      ? setOshi[Math.floor(Math.random() * setOshi.length)]
+      : null;
+    const imageId = oshiCard ? oshiCard.card_id : value + "-001";
+    const imageAlt = oshiCard ? `${oshiCard.card_name} — ${label}` : label;
+
     const a = document.createElement('a');
     a.className = 'set-card scroll-reveal';
     a.href = `Modern-Library.html?set=${encodeURIComponent(value)}`;
     a.setAttribute('aria-label', `View ${label} (${setCode})`);
     a.style.setProperty('--set-color', style.color);
     a.style.transitionDelay = `${i * 70}ms`;
-    
+
     a.innerHTML = `
       <div class="set-card-image">
-        <img src="${escapeHtml(getImagePath(value + '-001'))}" alt="${escapeHtml(label)}" loading="lazy" decoding="async">
+        <img src="${escapeHtml(getImagePath(imageId))}" alt="${escapeHtml(imageAlt)}" loading="lazy" decoding="async">
         <div class="set-card-overlay"><i class="ti ti-arrow-right"></i></div>
       </div>
       <div class="set-card-content">
