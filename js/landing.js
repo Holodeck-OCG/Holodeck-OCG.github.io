@@ -15,7 +15,7 @@ import {
   setStyle,
   setLabel,
   setLibraryValue,
-} from "./csv-loader.js?v=1.11.5";
+} from "./csv-loader.js?v=1.11.10";
 
 const WORKER_BASE = "https://holodeck-api.swifterstar2.workers.dev";
 
@@ -115,6 +115,7 @@ function initHeroRain() {
     const scale = rand(0.75, 1.15).toFixed(2);
 
     cardEl.dataset.rainSpin = kind;
+    cardEl.dataset.cardId = card.card_id || '';
     cardEl.style.left = `${left.toFixed(2)}%`;
     cardEl.style.animationDelay = `${delay.toFixed(2)}s`;
     cardEl.style.setProperty('--rain-duration', `${duration.toFixed(2)}s`);
@@ -133,8 +134,22 @@ function initHeroRain() {
   // competes with the hero text, fonts and CSS for bandwidth.
   const loadArt = () => {
     artQueue.forEach(({ el, url }) => {
-      el.style.backgroundImage = `url('${url}')`;
-      el.classList.add('is-ready');
+      const candidates = (window.getCardImageCandidates && el.dataset.cardId)
+        ? window.getCardImageCandidates(el.dataset.cardId)
+        : [url];
+      let i = 0;
+      const tryOne = () => {
+        if (i >= candidates.length) return; // keep card-back
+        const probe = new Image();
+        const candidate = candidates[i++];
+        probe.onload = () => {
+          el.style.backgroundImage = `url('${candidate}')`;
+          el.classList.add('is-ready');
+        };
+        probe.onerror = tryOne;
+        probe.src = candidate;
+      };
+      tryOne();
     });
   };
   if ('requestIdleCallback' in window) {
@@ -434,7 +449,7 @@ async function initSetsCarousel() {
 
     a.innerHTML = `
       <div class="set-card-image">
-        <img src="${escapeHtml(getImagePath(imageId))}" alt="${escapeHtml(imageAlt)}" loading="lazy" decoding="async">
+        <img src="${escapeHtml(getImagePath(imageId))}" data-card-id="${escapeHtml(imageId || '')}" onerror="window.handleCardImageError&&window.handleCardImageError(this)" alt="${escapeHtml(imageAlt)}" loading="lazy" decoding="async">
         <div class="set-card-overlay"><i class="ti ti-arrow-right"></i></div>
       </div>
       <div class="set-card-content">

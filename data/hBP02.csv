@@ -1,4 +1,4 @@
-Setcode,"Card Name ""JP (EN)""",Image,Type,Rarity,Color,LIFE/HP,Tags,Text,Alternate Art,Rarity
+﻿Setcode,"Card Name ""JP (EN)""",Image,Type,Rarity,Color,LIFE/HP,Tags,Text,Alternate Art,Rarity
 hBP02-001,"白上フブキ
 (Shirakami Fubuki)",,Oshi holomem,OSR,White,5,,"Oshi Skill holo Power -2: Mascot Creation
 [1/Turn]Reveal 1 mascot from your deck, and add it to hand. Then, shuffle the deck.
@@ -1411,3 +1411,71 @@ Power: 10
 You may reattach 1 cheer from your stage to your holomem with #JP.
 
 Extra: You may include any number of this holomem in the deck",,
+hBP02-009_P,"白上フブキ
+(Shirakami Fubuki)",,Debut holomem,U,White,80,#JP #Gen 1 #GAMERS #Kemomimi #Painting,"Gift: Oha-Kon Kitsune!
+[Collab Position Only]All of your holomem with mascot attached get Arts+10.
+
+Arts: Otsukon
+Cost: 1 white
+Power: 20",,
+hBP02-019_P,"パヴォリア・レイネ
+(Pavolia Reine)",,Debut holomem,U,Green,60,#ID #ID Gen 2 #Bird #Painting,"Collab Effect: How to Turn Your Friends HALU
+You may send 1 cheer from your archive to your holomem.
+
+Arts: Very Easy!
+Cost: 1 any color
+Power: 20",,
+hBP02-029_P,"宝鐘マリン
+(Houshou Marine)",,Debut holomem,U,Red,70,#JP #Gen 3 #Painting #Sea #Alcohol,"Collab Effect: Drinking at Home with Marine
+Deal 20 special damage to your opponent's collab holomem.
+
+Arts: It's ""Captain"" Marine, Got it!?
+Cost: 1 red, 1 any color
+Power: 30",,
+hBP02-035_P,"沙花叉クロヱ
+(Sakamata Chloe)",,Debut holomem,C,Blue,110,#JP #holoX #Sea,"Arts: Chomp, Chomp, Chooomp!
+Cost: 1 any color
+Power: 30
+
+Extra: You may include any number of this holomem in the deck",,
+hBP02-042_P,"紫咲シオン
+(Murasaki Shion)",,Debut holomem,C,Purple,130,#JP #Gen 2,"Arts: Hey There~
+Cost: 1 any color
+Power: 20
+
+Extra: You may include any number of this holomem in the deck",,
+hBP02-043_P,"紫咲シオン
+(Murasaki Shion)",,Debut holomem,U,Purple,50,#JP #Gen 2,"Collab Effect: I'll Show You Some Magic
+You may roll a die once:If it is 4 or greater, reveal a card with #Magic from your deck, and add it to hand. Then, shuffle the deck.
+
+Arts: Let's Go Together
+Cost: 1 purple
+Power: 30",,
+hBP02-047_P,"紫咲シオン
+(Murasaki Shion)",,2nd holomem,RR,Purple,200,#JP #Gen 2,"Bloom Effect: Mischief Magic
+You may roll a die once:If it is 4 or greater, reattach 1 cheer from your opponent's stage to your opponent's holomem.
+
+Arts: Violet Magic
+Cost: 2 purple, 1 any color
+Power: 80, +50 vs green
+Deal 20 special damage for each of your opponent's center holomem's cheers to your opponent's center holomem and collab holomem.",,UR
+hBP02-048_P,"クレイジー・オリー
+(Kureiji Ollie)",,Debut holomem,C,Purple,120,#ID #ID Gen 2 #Language,"Arts: Zombanwa!
+Cost: 1 any color
+Power: 20
+
+Extra: You may include any number of this holomem in the deck",,
+hBP02-007_P,"森カリオペ
+(Mori Calliope)",,Oshi holomem,OSR,Purple,5,,"Oshi Skill holo Power -2: Sampling
+[1/Turn]By archiving 2 cards from your hand, return 2 holomem with #EN from archive to hand.
+
+SP Oshi Skill holo Power -2: Reaper's Rap
+[1/Game]Usable if your center holomem is <Mori Calliope>:During this turn, after 1 of your <Mori Calliope> used Arts, use the same Arts once more.",,OUR
+hBP02-023_P,"パヴォリア・レイネ
+(Pavolia Reine)",,2nd holomem,RR,Green,190,#ID #ID Gen 2 #Bird #Painting,"Bloom Effect: Kanjeng
+Reveal 1 cheer from your cheer deck, and send it to your holomem. Then, shuffle the cheer deck.
+
+Arts: Peafowl Dance
+Cost: 1 green, 3 any color
+Power: 100+, +50 vs white
+This Arts gets +20 for every cheer color on your stage.",,UR

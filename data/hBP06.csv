@@ -1,4 +1,4 @@
-Setcode,"Card Name ""JP (EN)""",Image,Type,Rarity,Color,LIFE/HP,Tags,Text,Alternate Art,Rarity
+﻿Setcode,"Card Name ""JP (EN)""",Image,Type,Rarity,Color,LIFE/HP,Tags,Text,Alternate Art,Rarity
 hBP06-001,"ラオーラ・パンテーラ
 (Raora Panthera)",,Oshi holomem,OSR,White,5,,"Oshi Skill holo Power -2: BIG CAT means...
 [1/Turn] If your center holomem is <Raora Panthera>, reveal 1 holomem from your deck with the same card name as your collab holomem, and add it to hand. Then, shuffle the deck.
@@ -1399,3 +1399,229 @@ SP Oshi Skill holo Power -1: I Absolutely Want to Win!!!!!!!
 [1/Game] If your center holomem is <Natsuiro Matsuri>, during this turn, the number of LIMITED support cards you can use becomes 2.
 
 [OUR is the same as SEC but without the signature]",,SEC
+hBP02-054_03_P,"森カリオペ
+(Mori Calliope)",,Debut holomem,C,Purple,90,#EN #Myth #Singing,"Arts: First Disciple of the Grim Reaper
+Cost: 1 any color
+Power: 30+
+If your archive has holomem, this Arts gets +10.
+
+Extra: You may include any number of this holomem in the deck",,HR
+hBP02-054_P,"森カリオペ
+(Mori Calliope)",,Debut holomem,C,Purple,90,#EN #Myth #Singing,"Arts: First Disciple of the Grim Reaper
+Cost: 1 any color
+Power: 30+
+If your archive has holomem, this Arts gets +10.
+
+Extra: You may include any number of this holomem in the deck",,HR
+hBP03-057_P,"ロボ子さん
+(Robocosan)",,Debut holomem,C,Purple,100,#JP #Gen 0 #Shooter,"Arts: Hellobo!
+Cost: 1 any color
+Power: 30
+
+Extra: You may include any number of this holomem in the deck",,
+hBP03-057_P_02,"ロボ子さん
+(Robocosan)",,Debut holomem,C,Purple,100,#JP #Gen 0 #Shooter,"Arts: Hellobo!
+Cost: 1 any color
+Power: 30
+
+Extra: You may include any number of this holomem in the deck",,
+hBP03-061_P,"戌神ころね
+(Inugami Korone)",,Debut holomem,C,Yellow,120,#JP #GAMERS #Kemomimi,"Arts: Ello!
+Cost: 1 any color
+Power: 20
+
+Arts: Fingers! Give me your Fingers!
+Cost: 3 any color
+Power: 60
+
+Extra: You may include any number of this holomem in the deck",,
+hBP03-105_P_02,"ルーナイト
+(Lu-knights)",,Support (Fan),U,,,,"During your opponent's turn, when the holomem this fan is attached to would take damage, you may archive this fan:The holomem this fan is attached to takes -30 damage.
+
+You may only attach this fan to your <Himemori Luna>, and you may attach any number of this fan per holomem.",,
+hBP04-016_P,"ラオーラ・パンテーラ
+(Raora Panthera)",,Debut holomem,C,White,100,#EN #Justice #Kemomimi #Painting,"Arts: Ciaora
+Cost: 1 any color
+Power: 10
+If your stage has 5 or less holomem, reveal 1 Spot holomem with #Justice from your deck, and you may place it on stage. Then, shuffle the deck.
+
+Extra: You may include any number of this holomem in the deck",,
+hBP06-010_P,"ラオーラ・パンテーラ
+(Raora Panthera)",,Debut holomem,U,White,110,#EN #Justice #Kemomimi #Painting,"Collab Effect: Best Team I Could Wish For
+If you went second and it is your first turn, reveal 1 [Debut holomem or Spot holomem] from your deck, and place it on stage. Then, shuffle the deck.
+
+Arts: Found Amazing Friends!
+Cost: 1 any color
+Power: 30",,
+hBP06-015_P,"響咲リオナ
+(Isaki Riona)",,Debut holomem,C,White,110,"#DEV_IS
+#FLOW GLOW","Arts: WB-Riona!
+Cost: 1 any color
+Power: 30
+
+Extra: You may include any number of this holomem in the deck",,HR
+hBP06-016_P,"響咲リオナ
+(Isaki Riona)",,Debut holomem,U,White,110,"#DEV_IS
+#FLOW GLOW","Collab Effect: Let's Fight Together
+If you went second and it is your first turn, reveal 1 [holomem with Collab Effect and #FLOW GLOW] from your deck, and add it to hand. Then, shuffle the deck.
+
+Arts: Cya-Riona!
+Cost: 1 any color
+Power: 20",,
+hBP06-018_P,"響咲リオナ
+(Isaki Riona)",,1st holomem,U,White,160,"#DEV_IS
+#FLOW GLOW","Collab Effect: The leader of FLOW GLOW
+During this turn, 1 of your holomem with #FLOW GLOW gets Arts+20.
+
+Arts: Brr! Brr!
+Cost: 1 any color
+Power: 30
+Archive the top card of your deck.",,
+hBP06-020_P_02,"響咲リオナ
+(Isaki Riona)",,2nd holomem,RR,White,200,"#DEV_IS
+#FLOW GLOW","Gift: Conductor of Will
+During your opponent's turn, when this holomem is downed, you may archive the top 2 cards of your deck. If you do, draw 1 card for each differently named holomem with #FLOW GLOW on your stage.
+
+Arts: Resonance Roar
+Cost: 1 white, 2 any color
+Power: 150+, +50 vs red
+Archive 1~3 cards from the top of your deck. This Arts gets +20 for each card archived.",,UR
+hBP06-022_P,"風真いろは
+(Kazama Iroha)",,Debut holomem,C,Green,140,#JP #holoX,"Arts: Handmade Charm
+Cost: 1 any color
+Power: 10",,
+hBP06-023_P,"風真いろは
+(Kazama Iroha)",,Debut holomem,U,Green,110,#JP #holoX,"Collab Effect: Hop Step Jump!
+If you went second and it is your first turn, reveal 1 Buzz <Kazama Iroha> from your deck, and add it to hand. Then, shuffle the deck.
+
+Arts: GOZAGOZA536
+Cost: 1 any color
+Power: 30",,
+hBP06-033_P,"儒烏風亭らでん
+(Juufuutei Raden)",,1st holomem,R,Green,160,#DEV_IS #ReGLOSS #Alcohol,"Bloom Effect: Tarnished Black Feathers
+If you used an event with #Mushroom this turn, draw 2 cards. You may only use Bloom Effect ""Tarnished Black Feathers"" once per turn.
+
+Arts: Kusabira
+Cost: 1 green
+Power: 40
+You may send 1 cheer from your archive to your holomem with #ReGLOSS.",,
+hBP06-034_P,"百鬼あやめ
+(Nakiri Ayame)",,Debut holomem,C,Red,130,#JP #Gen 2 #Shooter,"Arts: Exciting Date at the Summer Beach
+Cost: 1 any color
+Power: 10+
+You may archive 1 card from your hand: During this turn, your center holomem <Nakiri Ayame> gets Arts+30.",,
+hBP06-035_P,"百鬼あやめ
+(Nakiri Ayame)",,Debut holomem,U,Red,120,#JP #Gen 2 #Shooter,"Collab Effect: Kawayo
+If you went second and it is your first turn, reveal 1 [tool, mascot or fan] from your deck, and attach it to your <Nakiri Ayame>. Then, shuffle the deck.
+
+Arts: ...Back to Bed (:3_ヽ)_
+Cost: 1 any color
+Power: 20",,
+hBP06-039_P,"百鬼あやめ
+(Nakiri Ayame)",,2nd holomem,RR,Red,160,#JP #Gen 2 #Shooter,"Gift: I didn't hear anything
+[Center Position Only]If you have a collab holomem and your opponent does not have a collab holomem, all of your holomem do not take Arts damage from your opponent.
+
+Arts: Hundred Oni Dance -Hazy Moon-
+Cost: 2 red
+Power: 80+, +50 vs green
+If your Oshi holomem is <Nakiri Ayame>, you may archive 1~3 cards from the top of your cheer deck:This arts gets +40 for each card archived. This Arts may not be used from the collab position unless your life is 2 or less.",,UR
+hBP06-041_P,"ハコス・ベールズ
+(Hakos Baelz)",,Debut holomem,U,Red,110,#EN #Promise #Kemomimi,"Collab Effect: GYM RAT
+If you went second and it is your first turn, draw 3 cards, and archive 2 cards from hand.
+
+Arts: Brat Wellness
+Cost: 1 any color
+Power: 30",,
+hBP06-043_P,"ハコス・ベールズ
+(Hakos Baelz)",,1st holomem,U,Red,160,#EN #Promise #Kemomimi,"Collab Effect: Once a Peasant,
+You may archive 1 holomem with #Promise from your hand: Deal 30 special damage to your opponent's center holomem or collab holomem.
+
+Arts: ALWAYS A PEASANT.
+Cost: 1 red
+Power: 30",,
+hBP06-049_P,"ムーナ・ホシノヴァ
+(Moona Hoshinova)",,Debut holomem,U,Blue,110,#ID #ID Gen 1 #Singing,"Collab Effect: Blue Amber
+If you went second and it is your first turn, reveal 1 blue cheer from your cheer deck and send it to your <Moona Hoshinova>. Then, shuffle the cheer deck.
+
+Arts: Dance of Stars
+Cost: 1 any color
+Power: 20",,
+hBP06-057_P,"森カリオペ
+(Mori Calliope)",,Debut holomem,C,Blue,110,#EN #Myth #Singing,"Arts: Mori's Underground Live
+Cost: 1 any color
+Power: 20
+Draw 1 card, and archive 1 card from hand.",,
+hBP06-062_P,"ロボ子さん
+(Robocosan)",,Debut holomem,U,Purple,110,#JP #Gen 0 #Shooter,"Collab Effect: Come Play with Roboco
+If you went second and it is your first turn, reveal 2 <Roboser> from your deck, and add them to hand. Then, shuffle the deck.
+
+Arts: You're Not Alone
+Cost: 1 any color
+Power: 30",,
+hBP06-067_P,"戌神ころね
+(Inugami Korone)",,Debut holomem,C,Purple,100,#JP #GAMERS #Kemomimi,"Collab Effect: Mad Dog of hololive
+You may archive 1 holomem with #GAMERS from your hand: Draw 1 card.
+
+Arts: Hand Over a Finger!
+Cost: 1 any color
+Power: 20",,
+hBP06-072_P,"夏色まつり
+(Natsuiro Matsuri)",,Debut holomem,C,Yellow,100,#JP #Gen 1 #Shooter,"Gift: Did You Think That You'd Win?
+This holomem takes -30 Arts damage from your opponent's 1st holomem.
+
+Arts: Too Bad
+Cost: 1 any color
+Power: 20",,
+hBP06-073_P,"夏色まつり
+(Natsuiro Matsuri)",,Debut holomem,U,Yellow,110,#JP #Gen 1 #Shooter,"Collab effect: Will you stay with me...?
+If you went second, it is your first turn, and your Oshi holomem is <Natsuiro Matsuri>, reveal 1 Limited support card from your deck and add it to hand. Then, shuffle the deck.
+
+Arts: Thank you
+Cost: 1 any color
+Power: 10",,
+hBP06-090_P,"ブルームステージ
+(Bloom Stage)",,Support (Event),U,,,,"LIMITED: Only one can be used per turn.
+
+Draw 2 cards. Then, if your life is 4 or less, you may bloom 1 of your 1st holomem that bloomed from Debut holomem this turn once more using a holomem from your hand.",,
+hBP06-093_P,"山田ルイ54世
+(Yamada Lui the 54th)",,Support (Event),U,,,,"LIMITED: Only one can be used per turn.
+
+This card can only be used if all holomem on your stage are holomem with #holoX.
+
+Reveal 2 holomem with #holoX from your deck, and add them to hand. Then, shuffle the deck. If the number of cheers on your stage is less than your opponent's, you may send the top card of your cheer deck to your holomem.",,
+hBP06-095_P,IDENTIFY -AREA 15-,,Support (Event),U,,,,"LIMITED: Only one can be used per turn.
+
+This card can only be used if all holomem on your stage are holomem with #ID Gen 1.
+
+Reveal 2 holomem with #ID Gen 1 from your deck, and add them to hand. Then, shuffle the deck. If your cheer deck has no cards, during this turn, if your holomem with #ID Gen 1 downed your opponent's center holomem, your opponent gets life-1.",,
+hBP06-096_P,"2人あわせてラムダック！
+(2 of Us Form LAMBDUCK!)",,Support (Event),U,,,,"LIMITED: Only one can be used per turn.
+
+Choose 1 each of your [<Tsunomaki Watame> and <Oozora Subaru>]. Send 1 cheer from your archive to each chosen holomem. During this turn, the chosen holomem get Arts+20.",,
+hBP06-013_P,"ラオーラ・パンテーラ
+(Raora Panthera)",,1st Buzz holomem,R,White,250,#EN #Justice #Kemomimi #Painting,"Bloom Effect: CATCH ALL CHATTINI AROUND THE WORLD!!!
+Reveal 1 <Chattino> from your deck, and add it to hand. Then, shuffle the deck.
+
+Arts: Together We Will Conquer the World!
+Cost: 1 white
+Power: 30
+[Center Position Only] During this turn, your collab holomem with #Painting gets Arts+20.
+
+Extra: If this holomem is downed, you get life-2",,
+hBP06-041_P_02,"ハコス・ベールズ
+(Hakos Baelz)",,Debut holomem,U,Red,110,#EN #Promise #Kemomimi,"Collab Effect: GYM RAT
+If you went second and it is your first turn, draw 3 cards, and archive 2 cards from hand.
+
+Arts: Brat Wellness
+Cost: 1 any color
+Power: 30",,
+hBP06-060_P,"森カリオペ
+(Mori Calliope)",,2nd holomem,RR,Blue,210,#EN #Myth #Singing,"Arts: Bull's-Eye!!!!
+Cost: 1 any color
+Power: 60, +50 vs red
+If your Oshi holomem is <Mori Calliope>, you may archive the top 2 cards of your deck. If archived, send the top card of your cheer deck to your holomem.
+
+Arts: Memento Mori.
+Cost: 4 any color
+Power: 200+, +50 vs red
+During this turn, 1 holomem with #Myth on your stage gets Arts+20. Then, if your Oshi holomem is <Mori Calliope>, and your archive has 8 or more holomem, draw 1 card.",,UR

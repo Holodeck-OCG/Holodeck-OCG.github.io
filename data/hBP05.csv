@@ -1,4 +1,4 @@
-Setcode,"Card Name ""JP (EN)""",Image,Type,Rarity,Color,LIFE/HP,Tags,Text,Alternate Art,Rarity,Alternate Art 2,Rarity
+﻿Setcode,"Card Name ""JP (EN)""",Image,Type,Rarity,Color,LIFE/HP,Tags,Text,Alternate Art,Rarity,Alternate Art 2,Rarity
 hBP05-001,"白銀ノエル
 (Shirogane Noel)",,Oshi holomem,OSR,White,5,,"Oshi Skill holo Power -2: Knights of Shirogane
 [1/Turn]Usable if your holomem downed your opponent's holomem: Reveal 1 holomem with #Gen 3 from your deck, and add it to hand. Then, shuffle your deck.
@@ -1329,3 +1329,149 @@ Arts: Why Not Try Falling for Me?
 Cost: 2 blue, 1 any color
 Power: 120, +50 vs white
 Deal 20 special damage to 1 of your opponent's holomem. You may send 1 cheer from your archive to your back holomem with #GAMERS.",,UR,,
+hBP01-052_P,"アイラニ・イオフィフティーン
+(Airani Iofifteen)",,Debut holomem,C,Green,70,#ID #ID Gen 1 #Painting,"Arts: Selamat Pagi!
+Cost: 1 any color
+Power: 10
+You may reattach 1 cheer from your stage to your holomem with #ID.
+
+Extra: You may include any number of this holomem in the deck",,,,
+hBP01-068_P,"尾丸ポルカ
+(Omaru Polka)",,Debut holomem,C,Red,70,#JP #Gen 5 #Kemomimi,"Arts: Is Polka on the Dot? Yes she is!
+Cost: 1 any color
+Power: 20
+
+Extra: You may include any number of this holomem in the deck",,HR,,
+hBP01-076_P,"星街すいせい
+(Hoshimachi Suisei)",,Debut holomem,C,Blue,90,#JP #Gen 0 #Singing,"Arts: The Unpolished Star
+Cost: 1 any color
+Power: 20
+Deal 10 special damage to 1 of your opponent's back holomem. However, your opponent's life does not reduce even if downed.
+
+Extra: You may include any number of this holomem in the deck",,HR,,
+hBP01-076_P_2,"星街すいせい
+(Hoshimachi Suisei)",,Debut holomem,C,Blue,90,#JP #Gen 0 #Singing,"Arts: The Unpolished Star
+Cost: 1 any color
+Power: 20
+Deal 10 special damage to 1 of your opponent's back holomem. However, your opponent's life does not reduce even if downed.
+
+Extra: You may include any number of this holomem in the deck",,HR,,
+hBP01-082_P,"こぼ・かなえる
+(Kobo Kanaeru)",,Debut holomem,C,Blue,100,#ID #ID Gen 3,"Arts: Boko Boko Boko Bo
+Cost: 1 blue
+Power: 30
+
+Extra: You may include any number of this holomem in the deck",,,,
+hBP01-114_P,"石の斧
+(Stone Axe)",,Support (Tool),C,,,,"■The holomem this tool is attached to gets Arts+20.
+■When the holomem this tool is attached to uses Arts, deal 10 Special Damage to this holomem.
+
+◆Additional ability if attached to a 1st or greater <Aki Rosenthal>
+[1/Turn]When this holomem is restored by your ability, draw 1 card from the deck.
+
+Only 1 tool can be attached to each of your holomem.",,,,
+hBP01-126_P_02,"座員
+(Troupe Member)",,Support (Fan),C,,,,"■If the holomem this fan is attached to would use Arts, this fan is also regarded as a red cheer.
+■The holomem this fan is attached to takes +10 Damage.
+
+You may only attach this fan to your <Omaru Polka>, and you may attach any number of this fan per holomem.",,,,
+hBP02-008_P,"白上フブキ
+(Shirakami Fubuki)",,Debut holomem,C,White,100,#JP #Gen 1 #GAMERS #Kemomimi #Painting,"Arts: Kon-Kon Kitsune!
+Cost: 1 any color
+Power: 30
+
+Extra: You may include any number of this holomem in the deck",,,,
+hBP02-008_P_2,"白上フブキ
+(Shirakami Fubuki)",,Debut holomem,C,White,100,#JP #Gen 1 #GAMERS #Kemomimi #Painting,"Arts: Kon-Kon Kitsune!
+Cost: 1 any color
+Power: 30
+
+Extra: You may include any number of this holomem in the deck",,,,
+hBP05-009_P,"白銀ノエル
+(Shirogane Noel)",,Debut holomem,C,White,90,#JP #Gen 3 #Alcohol,"Collab Effect: End of Summer
+If you went second and it is your first turn, reveal 1 1st holomem <Shirogane Noel> from your deck, and add it to hand. Then, shuffle the deck.
+
+Arts: Memories of Summer
+Cost: 1 any color
+Power: 30",,,,
+hBP05-010_P,"白銀ノエル
+(Shirogane Noel)",,1st holomem,U,White,140,#JP #Gen 3 #Alcohol,"Gift: Fighting Commander
+[Collab Position Only]While you have a center holomem with #Gen 3, your opponent's holomem's Arts can only target your collab holomem. However, it excludes special damage.
+
+Arts: The Power to Survive
+Cost: 2 any color
+Power: 20+
+If you have used <Beef Bowl> this turn, this Arts gets +30.",,,,
+hBP05-011_P,"白銀ノエル
+(Shirogane Noel)",,1st holomem,R,White,150,#JP #Gen 3 #Alcohol,"Bloom Effect: With Everyone Here
+During this turn, your [center holomem and collab holomem] with #Gen 3 get Arts+10.
+
+Arts: Noel Is Pleased
+Cost: 1 white, 1 any color
+Power: 40+
+This Arts gets +10 for each differently named holomem with #Gen 3 on your stage.",,,,
+hBP05-014_P,"兎田ぺこら
+(Usada Pekora)",,Debut holomem,C,White,110,#JP #Gen 3 #Kemomimi,"Arts: Am I Cute, Peko?
+Cost: 1 any color
+Power: 20
+You may roll a die once: If it is even, draw 1 card.",,,,
+hBP05-031_P_02,"尾丸ポルカ
+(Omaru Polka)",,Debut holomem,C,Red,90,#JP #Gen 5 #Kemomimi,"Arts: Ah, It's a Wonderful Idol Life
+Cost: 1 any color
+Power: 30
+If you went second and it is your first turn, reveal 1 <Troupe Member> from your deck, and add it to hand. Then, shuffle the deck.",,,,
+hBP05-036_P,"星街すいせい
+(Hoshimachi Suisei)",,Debut holomem,C,Red,110,#JP #Gen 0 #Singing,"Arts: Resounding Reactions!
+Cost: 1 any color
+Power: 20+
+If your opponent's back holomem's HP is reduced, this Arts gets +20.",,,,
+hBP05-037_P,"星街すいせい
+(Hoshimachi Suisei)",,2nd holomem,RR,Red,210,#JP #Gen 0 #Singing,"Arts: Non-Limit Boost
+Cost: 1 any color
+Power: 50, +50 vs purple
+If a red cheer and a blue cheer are attached to this holomem, you may send 2 cheers from your archive to this holomem. If only one of those colors is attached, you may send 1 cheer from your archive to this holomem.
+
+Arts: Shout in Crisis
+Cost: 4 any color
+Power: 220, +50 vs purple
+Archive all of this holomem's cheers.",,UR,,
+hBP05-040_P,miComet,,1st holomem,U,Red/Blue,150,#JP #Gen 0 #Baby #Singing,"Collab Effect: Business Friends
+If your life is 3 or less, you may bloom your [<Sakura Miko> or <Hoshimachi Suisei>] center holomem that bloomed this turn once more using a holomem from your hand.
+
+Arts: Business Partners
+Cost: 3 any color
+Power: 90
+You may reattach 1 cheer from this holomem to your back holomem.
+
+Extra: This holomem is also regarded as <Sakura Miko> <Hoshimachi Suisei>",,,,
+hBP05-044_P,"猫又おかゆ
+(Nekomata Okayu)",,1st holomem,R,Blue,130,#JP #GAMERS #Kemomimi,"Bloom Effect: Can We Eat Yet...?
+Deal 10 special damage to your opponent's center holomem and 1 of their back holomem. You may only use Bloom Effect ""Can We Eat Yet...?"" once per turn.
+
+Arts: Don't Stop Gaming!
+Cost: 1 blue, 1 any color
+Power: 40
+Deal 10 special damage to 1 of your opponent's holomem.",,,,
+hBP05-048_P,"こぼ・かなえる
+(Kobo Kanaeru)",,1st holomem,U,Blue,140,#ID #ID Gen 3,"Collab Effect: Childhood Friends Make Good Lap Pillows
+Deal 10 special damage to 2 of your opponent's back holomem.
+
+Arts: Hope This Makes You Feel Better
+Cost: 1 blue, 1 any color
+Power: 40
+Deal 10 special damage to 2 of your opponent's back holomem.",,,,
+hBP05-068_P,"白上フブキ
+(Shirakami Fubuki)",,Debut holomem,C,Yellow,110,#JP #Gen 1 #GAMERS #Kemomimi #Painting,"Collab Effect: A Leisurely Day Off
+If a mascot is attached to this holomem, look at the top card of your deck. Return that card to the top or bottom of the deck.
+
+Arts: Snacks & Games - A Winning Combination!
+Cost: 1 any color
+Power: 20",,,,
+hBP05-079_01_P,"み俺恥
+(DIYMiko)",,Support (Event),U,,,,"LIMITED: Only one can be used per turn.
+
+Draw 2 cards. If your holomem was downed during your opponent's previous turn, and your life is less than your opponent's life, send 1 cheer from your archive to your holomem.",,,,
+hBP05-079_02_P,"み俺恥
+(DIYMiko)",,Support (Event),U,,,,"LIMITED: Only one can be used per turn.
+
+Draw 2 cards. If your holomem was downed during your opponent's previous turn, and your life is less than your opponent's life, send 1 cheer from your archive to your holomem.",,,,

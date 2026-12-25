@@ -1,4 +1,4 @@
-Setcode,"Card Name ""JP (EN)""",Image,Type,Rarity,Color,LIFE/HP,Tags,Text,Alternate Art,Rarity
+﻿Setcode,"Card Name ""JP (EN)""",Image,Type,Rarity,Color,LIFE/HP,Tags,Text,Alternate Art,Rarity
 hBP04-001,"博衣こより
 (Hakui Koyori)",,Oshi holomem,OSR,White,5,,"Oshi Skill holo Power -2: Koyori Experimenting
 [1/Turn]During this turn, 1 of your <Hakui Koyori> that has a support card with #KOYO LABO attached gets Arts+30.
@@ -1344,3 +1344,94 @@ Cost: 1 any color
 Power: 10
 
 Extra: You may include any number of this holomem in the deck",,
+hBP04-002_P,"儒烏風亭らでん
+(Juufuutei Raden)",,Oshi holomem,OSR,Green,6,,"Oshi Skill holo Power -2: ReGLOSS's Elegant Girl
+[1/Turn]Send 1 cheer from your archive to your holomem with #ReGLOSS.
+
+SP Oshi Skill holo Power -2: With the Extra Time, Round and Round
+[1/Game]Return 1~4 events with #Mushroom from your archive to hand. Then, draw 1 card for every 2 cards returned to hand.",,OUR
+hBP04-003_P,"一条莉々華
+(Ichijou Ririka)",,Oshi holomem,OSR,Red,5,,"Oshi Skill holo Power -3: Reach the Top!
+[1/Turn]If your center holomem has #ReGLOSS, deal 50 special damage to your opponent's collab holomem.
+
+SP Oshi Skill holo Power -1: Cute! Positive! Genius!
+[1/Game]Usable when your <Ichijou Ririka> is downed during the opponent's turn:Reveal 1 [<Ichijou Ririka> and/or <Struggle Meal>] each from your deck, and add them to hand. Then, shuffle the deck.",,OUR
+hBP04-009_P_02,"博衣こより
+(Hakui Koyori)",,Debut holomem,U,White,100,#JP #holoX #Kemomimi,"Arts: Oh, You Poor Souls Lost within an Eternal Cycle
+Cost: 1 any color
+Power: 20
+Look at the top 3 cards of your deck. Reveal 1 [Debut holomem with #holoX or support card with #KOYO LABO] from among them, and add it to hand. Then, return the remaining cards to the bottom of the deck in any order.",,
+hBP04-013_P,"博衣こより
+(Hakui Koyori)",,2nd holomem,RR,White,200,#JP #holoX #Kemomimi,"Gift: I'll Never Give Up!
+When this holomem downed your opponent's holomem, put the top card of your deck as holo Power. Look at your holo Power. Reveal 1 card from among them, and add it to hand. Then, shuffle the holo Power.
+
+Arts: Koyori's Awakening
+Cost: 1 white, 2 any color
+Power: 160, +50 vs Green
+If a support card with #KOYO LABO is attached to this holomem, reveal 1 support card with #KOYO LABO from your deck, and add it to hand. Then, shuffle the deck.",,UR
+hBP04-044_P,"雪花ラミィ
+(Yukihana Lamy)",,Debut holomem,U,Blue,80,#JP #Gen 5 #Half-Elf #Alcohol,"Collab Effect: Snow Flower
+If you do not have a <Yukihana Lamy> with <Yukimin> attached, reveal 1 <Yukimin> from your deck, and attach it to your <Yukihana Lamy>. Then, shuffle the deck.
+
+Arts: Ugh...
+Cost: 1 any color
+Power: 30",,
+hBP04-048_P,"雪花ラミィ
+(Yukihana Lamy)",,2nd holomem,RR,Blue,190,#JP #Gen 5 #Half-Elf #Alcohol,"Bloom Effect: Lady of Unylia
+Send the top card of your cheer deck to your <Yukihana Lamy> with <Yukimin> attached.
+
+Arts: May Today Be a Blessed Day
+Cost: 1 blue, 2 any color
+Power: 130, +50 vs red
+You may archive 1 cheer from this holomem:Deal 30 special damage to 1 of your opponent's center holomem or back holomem.",,UR
+hBP04-058_P,"ラプラス・ダークネス
+(La+ Darknesss)",,1st holomem,R,Purple,140,#JP #holoX #Shooter,"Collab Effect: Shall We Test Your Fate?
+You may roll a die 3 times:Deal 10 special damage to your opponent's center holomem for each odd result rolled.
+
+Arts: You Dare Challenge Me?
+Cost: 1 purple
+Power: 30",,
+hBP04-062_P,"森カリオペ
+(Mori Calliope)",,1st Buzz holomem,R,Purple,240,#EN #Myth #Singing,"Gift: Eternal Rest
+[Center Position・Collab Position Only]While this holomem has <Mori Calliope's Scythe> or <Death-sensei> attached, your center holomem with #Myth gets Arts+30.
+
+Arts: One Final Drink
+Cost: 1 purple, 1 any color
+Power: 50
+Look at the top 2 cards of your deck. Archive 1 card from among them. Then, return the rest to the top of the deck.
+
+Extra: If this holomem is downed, you get life-2",,
+hBP04-068_P,"大空スバル
+(Oozora Subaru)",,Debut holomem,U,Yellow,100,#JP #Gen 2 #Bird,"Gift: Oozora Subaru Special Combo Set
+[Center Position・Collab Position Only]This holomem takes -20 damage from your opponent's 1st holomem.
+
+Arts: From Subaru to You!
+Cost: 1 any color
+Power: 20",,
+hBP04-073_P,"アーニャ・メルフィッサ
+(Anya Melfissa)",,Debut holomem,C,Yellow,100,#ID #ID Gen 2 #Language,"Arts: Good Day!
+Cost: 1 any color
+Power: 30
+
+Extra: You may include any number of this holomem in the deck",,
+hBP04-074_P,"アーニャ・メルフィッサ
+(Anya Melfissa)",,Debut holomem,U,Yellow,120,#ID #ID Gen 2 #Language,"Gift: A Day at the Café
+[Center Position Only]This holomem and your collab holomem take -10 damage.
+
+Arts: Do You Want to Sit Beside Me?
+Cost: 1 yellow
+Power: 20",,
+hBP04-074_P_02,"アーニャ・メルフィッサ
+(Anya Melfissa)",,Debut holomem,U,Yellow,120,#ID #ID Gen 2 #Language,"Gift: A Day at the Café
+[Center Position Only]This holomem and your collab holomem take -10 damage.
+
+Arts: Do You Want to Sit Beside Me?
+Cost: 1 yellow
+Power: 20",,
+hBP04-081_P,"夏色まつり
+(Natsuiro Matsuri)",,1st holomem,U,Yellow,120,#JP #Gen 1 #Shooter,"Bloom Effect: So That It Reaches the One I Love
+Reveal 1 yellow cheer from your cheer deck, and send it to this holomem. Then, shuffle the cheer deck.
+
+Arts: Sing with All My Heart!!
+Cost: 1 yellow
+Power: 20",,

@@ -1,4 +1,4 @@
-Setcode,"Card Name ""JP (EN)""",Image,Type,Rarity,Color,LIFE/HP,Tags,Text,Alternate Art,Rarity
+﻿Setcode,"Card Name ""JP (EN)""",Image,Type,Rarity,Color,LIFE/HP,Tags,Text,Alternate Art,Rarity
 hBP03-001,"姫森ルーナ
 (Himemori Luna)",,Oshi holomem,OSR,White,5,,"Oshi Skill holo Power -2: I Know How to Use a Computew!
 [1/Turn]Reveal 1 item with ""PC"" in its card name from your deck, and add it to hand. Then, shuffle the deck.
@@ -1447,3 +1447,89 @@ Cost: 1 any color
 Power: 30
 
 Extra: You may include any number of this holomem in the deck",,
+hBP03-006_P,"戌神ころね
+(Inugami Korone)",,Oshi holomem,OSR,Yellow,6,,"Oshi Skill holo Power -2: Infinite Stamina
+[1/Turn]Set 1 of your resting <Inugami Korone> to active.
+
+SP Oshi Skill holo Power -3: Wow Wow Wow Wow
+[1/Game]Usable when your yellow holomem is downed:Reattach 1 of that holomem's cheers to your other holomem, and return 1 card from among the stacked holomem including that downed holomem to hand.",,OUR
+hBP03-014_P,"姫森ルーナ
+(Himemori Luna)",,2nd holomem,RR,White,180,#JP #Gen 4 #Baby,"Bloom Effect: Follow Luna~
+If your Oshi holomem is <Himemori Luna>, you may attach 1 <Lu-knights> from your archive to your <Himemori Luna>.
+
+Arts: Good Work Today
+Cost: 2 white, 1 any color
+Power: 100+, +50 vs purple
+If <Lu-knights> is attached to this holomem, this Arts gets +50.",,UR
+hBP03-020_P,"獅白ぼたん
+(Shishiro Botan)",,1st holomem,R,Green,110,#JP #Gen 5 #Kemomimi #Shooter,"Bloom Effect: SSSSR
+Send the top card of your cheer deck to your back holomem <Shishiro Botan>.
+
+Arts: Arrived in a Shopping Cart
+Cost: 1 green, 1 any color
+Power: 50",,
+hBP03-020_P_02,"獅白ぼたん
+(Shishiro Botan)",,1st holomem,R,Green,110,#JP #Gen 5 #Kemomimi #Shooter,"Bloom Effect: SSSSR
+Send the top card of your cheer deck to your back holomem <Shishiro Botan>.
+
+Arts: Arrived in a Shopping Cart
+Cost: 1 green, 1 any color
+Power: 50",,
+hBP03-026_P,"さくらみこ
+(Sakura Miko)",,Debut holomem,U,Red,80,#JP #Gen 0 #Baby,"Collab Effect: Our Rendezvous
+You may roll a die once:If it is 2, 4 or 6, deal 10 special damage to your opponent's center holomem. If it is 3 or 5, draw 1 card from your deck, and deal 10 special damage to your opponent's center holomem.
+
+Arts: Cherry Blossom Season
+Cost: 1 red, 1 any color
+Power: 30",,
+hBP03-030_P,"さくらみこ
+(Sakura Miko)",,2nd holomem,RR,Red,200,#JP #Gen 0 #Baby,"Gift: Elite Gamble
+[Center Position Only][1/Turn]During your main phase, if <35P> is attached to this holomem, you may roll a die once:If it is 3 or 5, during this turn, this holomem gets Arts+50.
+
+Arts: Elite Shrine Maiden
+Cost: 1 red, 2 any color
+Power: 120+, +50 vs green
+This Arts gets +20 for each <35P> attached to this holomem.",,UR
+hBP03-038_P,"モココ・アビスガード
+(Mococo Abyssgard)",,1st holomem,C,Red,130,#EN #Advent #Kemomimi,"Bloom Effect: It's playtime!
+When bloomed from Debut, reveal 1 1st holomem <Fuwawa Abyssgard> from your deck, and add it to hand. Then, shuffle the deck.
+
+Arts: Donut Cooking with Mococo
+Cost: 1 any color
+Power: 30",,
+hBP03-046_P,"火威青
+(Hiodoshi Ao)",,Debut holomem,C,Blue,100,#DEV_IS #ReGLOSS #Painting,"Arts: Did you Mistake me for some Cutesy Girl?
+Cost: 1 any color
+Power: 10
+
+Arts: Too bad! It was me, Ao-kun!
+Cost: 2 any color
+Power: 40
+
+Extra: You may include any number of this holomem in the deck",,
+hBP03-054_P,"常闇トワ
+(Tokoyami Towa)",,1st holomem,U,Purple,140,#JP #Gen 4 #Singing #Shooter,"Collab Effect: A Color Unique to Towa
+Deal 20 special damage to your opponent's center holomem or collab holomem.
+
+Arts: I'm gonna make a huge explosion!
+Cost: 1 any color
+Power: 30
+You may archive 4 purple cheer from this holomem:Return 1 cheer from your opponent's stage to the bottom of the cheer deck.",,
+hBP03-076_P,"アユンダ・リス
+(Ayunda Risu)",,1st holomem,U,Yellow,150,#ID #ID Gen 1 #Kemomimi #Singing,"Bloom Effect: Heeeyyy! Is everyone having fun?
+Reveal 1 [green cheer or yellow cheer] from your cheer deck, and send it to your holomem. Then, shuffle the cheer deck.
+
+Arts: Puru Puru, Otsu-Risu!!!
+Cost: 1 any color
+Power: 20",,
+hBP03-092_P,"ホロライブ0期生
+(hololive Gen 0)",,Support (Event),U,,,,"LIMITED: Only one can be used per turn.
+
+This card can only be used if you have 6 or less cards in hand excluding this card.
+
+Look at the top 4 cards of your deck. Reveal any number of holomem with #Gen 0 from among them, and add the revealed holomem to hand. Then, return the remaining cards to the bottom of the deck in any order.",,
+hBP03-004_02_P,FUWAMOCO,,Oshi holomem,OSR,Blue,5,,"Oshi Skill holo Power -3: Moco-chan!
+[1/Turn]Send the top card of your cheer deck to your 1st holomem <Mococo Abyssgard>.
+
+SP Oshi Skill holo Power -2: BAU BAU!
+[1/Game]Choose 1 of your holomem with #Advent. During this turn, you may also target your opponent's back holomem with the chosen holomem's Arts.",,OUR

@@ -3,7 +3,7 @@
  * Used by: index.js, card-library.js, deckbuilder.js, quiz.js, tournaments.js
  */
 
-import { escapeHtml, fallbackImage } from "./utils.js";
+import { escapeHtml, fallbackImage } from "./utils.js?v=1.11.10";
 
 /**
  * Format skill text into structured HTML components
@@ -179,6 +179,7 @@ export function buildCardHtml(card, isSaved) {
   const imagePath = card.thumbnail
     ? card.thumbnail
     : `images/${setPrefix}/${card.card_id}.webp`;
+
   const baseId = card.card_id.split("_")[0];
 
   const variantKey = String(baseId || "").toLowerCase();
@@ -211,7 +212,7 @@ export function buildCardHtml(card, isSaved) {
                 ${altToggleHtml}
                 ${altBadgeHtml}
                 <div class="card-face ${typeClass} grid-element">
-                    <img src="${imagePath}" width="500" height="700" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='${fallbackImage}'" />
+                    <img src="${imagePath}" data-card-id="${safeId}" width="500" height="700" loading="lazy" decoding="async" onerror="window.handleCardImageError?window.handleCardImageError(this):(this.onerror=null,this.src='${fallbackImage}')" />
                     <i class="ti ${iconClass}"></i>
                     <span class="face-label">${type.toUpperCase()}</span>
                 </div>
@@ -243,7 +244,7 @@ export function buildCardHtml(card, isSaved) {
 
                 <div class="list-header list-element" onclick="event.stopPropagation(); toggleAccordion(this)">
                     <div class="list-thumb ${typeClass}">
-                        <img src="${imagePath}" width="280" height="392" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='${fallbackImage}'" />
+                        <img src="${imagePath}" data-card-id="${safeId}" width="280" height="392" loading="lazy" decoding="async" onerror="window.handleCardImageError?window.handleCardImageError(this):(this.onerror=null,this.src='${fallbackImage}')" />
                     </div>
                     <div class="list-info">
                         <div class="list-name">${level}${safeName}</div>
@@ -258,7 +259,7 @@ export function buildCardHtml(card, isSaved) {
                 <div class="list-content list-element">
                     <div class="list-content-inner">
                         <div class="list-full-img">
-                            <img src="${imagePath}" width="500" height="700" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='${fallbackImage}'" />
+                            <img src="${imagePath}" data-card-id="${safeId}" width="500" height="700" loading="lazy" decoding="async" onerror="window.handleCardImageError?window.handleCardImageError(this):(this.onerror=null,this.src='${fallbackImage}')" />
                         </div>
                         <div class="list-details">
                             ${formattedTagsHtml}

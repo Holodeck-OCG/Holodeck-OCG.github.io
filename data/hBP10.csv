@@ -1,4 +1,4 @@
-Setcode,"Card Name ""JP (EN)""",Image,Type,Rarity,Color,LIFE/HP,Tags,Baton Pass,Text,Alternate Art,Rarity,Alternate Art 2,Rarity
+﻿Setcode,"Card Name ""JP (EN)""",Image,Type,Rarity,Color,LIFE/HP,Tags,Baton Pass,Text,Alternate Art,Rarity,Alternate Art 2,Rarity
 hBP10-001,"獅白ぼたん
 (Shishiro Botan)",,Oshi holomem,OSR,White,5,,,"Oshi Stage Skill: Meter Buildup
 When your third Arts in 1 turn is used by <Shishiro Botan>, draw 1 card. When your fourth Arts in 1 turn is used by <Shishiro Botan>, that Arts gets +30.
@@ -1380,3 +1380,70 @@ This card can only be used if all holomem on your stage have #ReGLOSS.
 Reveal 2 holomem with #ReGLOSS from your deck, and add them to hand. Then, shuffle the deck. If you have fewer holomem on stage than your opponent, draw 1 card, and archive 1 card from your hand.
 
 [only available as SR, no new base rarity printed in this set]",,,,
+hBP01-032_P,"アキ・ローゼンタール
+(Aki Rosenthal)",,Debut holomem,C,Green,100,#JP #Gen 1 #Half-Elf #Alcohol,1,"Arts: Alo~na!
+Cost: 1 any color
+Power: 30
+
+Extra: You may include any number of this holomem in the deck",,,,
+hBP01-038_P,"兎田ぺこら
+(Usada Pekora)",,Debut holomem,C,Green,90,#JP #Gen 3 #Kemomimi,1,"Arts: Konpeko~!
+Cost: 1 green
+Power: 20+
+You may roll a die once:If it is even, this Arts gets +20.
+
+Extra: You may include any number of this holomem in the deck",,,,
+hBP03-009_P,"姫森ルーナ
+(Himemori Luna)",,Debut holomem,C,White,90,#JP #Gen 4 #Baby,1,"Arts: Are you there, Everyone?
+Cost: 1 any color
+Power: 10
+If you do not have a holomem with <Lu-knights> attached, reveal 1 <Lu-knights> from your deck, and attach it to your holomem. Then, shuffle the deck.
+
+Extra: You may include any number of this holomem in the deck",,,,
+hBP03-016_P,"獅白ぼたん
+(Shishiro Botan)",,Debut holomem,C,Green,100,#JP #Gen 5 #Kemomimi #Shooter,1,"Arts: La-lion♪
+Cost: 1 any color
+Power: 30
+
+Extra: You may include any number of this holomem in the deck",,HR,,
+hBP03-016_P_02,"獅白ぼたん
+(Shishiro Botan)",,Debut holomem,C,Green,100,#JP #Gen 5 #Kemomimi #Shooter,1,"Arts: La-lion♪
+Cost: 1 any color
+Power: 30
+
+Extra: You may include any number of this holomem in the deck",,HR,,
+hBP03-073_P,"アユンダ・リス
+(Ayunda Risu)",,Debut holomem,C,Yellow,110,#ID #ID Gen 1 #Kemomimi #Singing,1,"Arts: Kon-Risu
+Cost: 1 any color
+Power: 20
+
+Arts: Puru Puru~
+Cost: 3 any color
+Power: 60
+You may reattach 1 cheer from this holomem to your <Inugami Korone>.
+
+Extra: You may include any number of this holomem in the deck",,,,
+hBP04-020_P,"儒烏風亭らでん
+(Juufuutei Raden)",,Debut holomem,C,Green,110,#DEV_IS #ReGLOSS #Alcohol,1,"Arts: The Juufuutei Group's curtain raiser and apprentice!
+Cost: 1 any color
+Power: 20
+
+Arts: I am Juufuutei Raden!
+Cost: 1 Green, 1 any color
+Power: 40
+
+Extra: You may include any number of this holomem in the deck",,HR,,
+hBP04-032_P,"一条莉々華
+(Ichijou Ririka)",,Debut holomem,C,Red,100,#DEV_IS #ReGLOSS #Cooking #Language,1,"Arts: Kon-Riri
+Cost: 1 any color
+Power: 30
+
+Extra: You may include any number of this holomem in the deck",,HR,,
+hBP10-062_P,"一条莉々華
+(Ichijou Ririka)",,1st holomem,U,Purple,150,#DEV_IS #ReGLOSS #Cooking #Language,1,"Bloom Effect: Relaxed CEO
+Reveal 1 <You'll Eat What Ririka Cooked, Right?> from your deck, and add it to your hand. Shuffle your deck.
+
+Arts: Tekoyafu
+Cost: 1 purple, 1 any color
+Power: 50+
+This Arts gets +10 for each <Struggle Meal> in your archive.",,,,

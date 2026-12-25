@@ -1,4 +1,4 @@
-Setcode,"Card Name ""JP (EN)""",Image,Type,Rarity,Color,LIFE/HP,Tags,Baton Pass,Text,Alternate Art,Rarity,Alternate Art 2,Rarity
+﻿Setcode,"Card Name ""JP (EN)""",Image,Type,Rarity,Color,LIFE/HP,Tags,Baton Pass,Text,Alternate Art,Rarity,Alternate Art 2,Rarity
 hBP09-001,"大空スバル
 (Oozora Subaru)",,Oshi holomem,OSR,White,5,,,"Oshi Stage Skill: Police Chief Protecting the Order
 All of your <Oozora Subaru> require -1 white for their Arts.
@@ -1778,3 +1778,292 @@ Cost: 1 any color
 Power: 30
 
 Extra: You may include any number of this holomem in the deck",,HR,,
+hBP01-072_P,"ハコス・ベールズ
+(Hakos Baelz)",,Debut holomem,C,Red,80,#EN #Promise #Kemomimi,1,"Arts: WAZZUP!!
+Cost: 1 any color
+Power: 20
+If a red cheer is attached to this holomem, you may roll a die once: If it is odd, deal 20 special damage to your opponent's collab holomem.
+
+Extra: You may include any number of this holomem in the deck",,HR,,
+hBP01-088_P,"ムーナ・ホシノヴァ
+(Moona Hoshinova)",,Debut holomem,C,Blue,90,#ID #ID Gen 1 #Singing,1,"Arts: Moon Moon, It's Moona!
+Cost: 1 blue
+Power: 10
+You may roll a die once: If it is even, deal 20 special damage to 1 of your opponent's back holomem. However, your opponent's life does not reduce even if downed.
+
+Extra: You may include any number of this holomem in the deck",,HR,,
+hBP02-014_P,"白銀ノエル
+(Shirogane Noel)",,Debut holomem,C,White,130,#JP #Gen 3 #Alcohol,1,"Arts: Kon-Muscle~!
+Cost: 1 any color
+Power: 20
+
+Extra: You may include any number of this holomem in the deck",,,,
+hBP02-024_P,"大神ミオ
+(Ookami Mio)",,Debut holomem,C,Green,90,#JP #GAMERS #Kemomimi #Cooking,2,"Arts: Hey hey, it's me~ Ookami Mio~
+Cost: 1 any color
+Power: 10
+You may reattach 1 cheer from your stage to your holomem with #JP.
+
+Extra: You may include any number of this holomem in the deck",,HR,,
+hBP02-024_P_02,"大神ミオ
+(Ookami Mio)",,Debut holomem,C,Green,90,#JP #GAMERS #Kemomimi #Cooking,2,"Arts: Hey hey, it's me~ Ookami Mio~
+Cost: 1 any color
+Power: 10
+You may reattach 1 cheer from your stage to your holomem with #JP.
+
+Extra: You may include any number of this holomem in the deck",,HR,,
+hBP02-065_P,"ネリッサ・レイヴンクロフト
+(Nerissa Ravencroft)",,Debut holomem,C,Purple,90,#EN #Advent #Singing #Bird,1,"Arts: Hiya darlings!
+Cost: 1 any color
+Power: 30+
+If a red cheer is attached to this holomem, this Arts gets +10.
+
+Extra: You may include any number of this holomem in the deck",,,,
+hBP03-051_P,"常闇トワ
+(Tokoyami Towa)",,Debut holomem,C,Purple,110,#JP #Gen 4 #Singing #Shooter,1,"Arts: Suppies!
+Cost: 1 any color
+Power: 30
+
+Extra: You may include any number of this holomem in the deck",,HR,,
+hBP03-051_P_02,"常闇トワ
+(Tokoyami Towa)",,Debut holomem,C,Purple,110,#JP #Gen 4 #Singing #Shooter,1,"Arts: Suppies!
+Cost: 1 any color
+Power: 30
+
+Extra: You may include any number of this holomem in the deck",,HR,,
+hBP04-039_P,"カエラ・コヴァルスキア
+(Kaela Kovalskia)",,Debut holomem,C,Red,120,#ID #ID Gen 3,1,"Arts: Oha-Ela
+Cost: 1 any color
+Power: 20
+
+Extra: You may include any number of this holomem in the deck",,,,
+hBP04-043_P,"雪花ラミィ
+(Yukihana Lamy)",,Debut holomem,C,Blue,90,#JP #Gen 5 #Half-Elf #Alcohol,1,"Arts: Lamyoohoo
+Cost: 1 any color
+Power: 20
+Deal 10 special damage to 1 of your opponent's holomem. However, your opponent's life does not reduce even if downed.
+
+Extra: You may include any number of this holomem in the deck",,,,
+hBP04-067_P,"大空スバル
+(Oozora Subaru)",,Debut holomem,C,Yellow,130,#JP #Gen 2 #Bird,1,"Arts: Ajimaru! Ajimaru!
+Cost: 1 yellow
+Power: 20
+
+Arts: Sup! I'm Oozora Subaru from hololive 2nd Generation!!
+Cost: 1 yellow, 2 any color
+Power: 60
+
+Extra: You may include any number of this holomem in the deck",,,,
+hBP04-079_P,"夏色まつり
+(Natsuiro Matsuri)",,Debut holomem,C,Yellow,120,#JP #Gen 1 #Shooter,1,"Gift: Wasshoi!
+During your opponent's turn, when this holomem is downed, you may reattach 1 of this holomem's cheers to your other holomem.
+
+Arts: hololive's Symbol of Purity
+Cost: 1 any color
+Power: 10
+
+Extra: You may include any number of this holomem in the deck",,HR,,
+hBP05-075_P,"牛丼
+(Beef Bowl)",,Support (Event),C,,,#Food,,"Choose 1 of your holomem. During this turn, the chosen holomem requires -2 colorless for its baton pass. Restore 20 HP to the chosen holomem.",,,,
+hBP09-001_P,"大空スバル
+(Oozora Subaru)",,Oshi holomem,OSR,White,5,,,"Oshi Stage Skill: Police Chief Protecting the Order
+All of your <Oozora Subaru> require -1 white for their Arts.
+
+Oshi Skill holo Power -2: Oozora Police Dispatched!
+[1/Turn] Choose 1 holomem on your opponent's stage. Reveal 1 holomem <Oozora Subaru> from your deck with the same bloom level as the chosen holomem, and place it on stage. Then, shuffle the deck. ",,OUR,,
+hBP09-001_P_02,"大空スバル
+(Oozora Subaru)",,Oshi holomem,OSR,White,5,,,"Oshi Stage Skill: Police Chief Protecting the Order
+All of your <Oozora Subaru> require -1 white for their Arts.
+
+Oshi Skill holo Power -2: Oozora Police Dispatched!
+[1/Turn] Choose 1 holomem on your opponent's stage. Reveal 1 holomem <Oozora Subaru> from your deck with the same bloom level as the chosen holomem, and place it on stage. Then, shuffle the deck. ",,OUR,,
+hBP09-001_P_03,"大空スバル
+(Oozora Subaru)",,Oshi holomem,OSR,White,5,,,"Oshi Stage Skill: Police Chief Protecting the Order
+All of your <Oozora Subaru> require -1 white for their Arts.
+
+Oshi Skill holo Power -2: Oozora Police Dispatched!
+[1/Turn] Choose 1 holomem on your opponent's stage. Reveal 1 holomem <Oozora Subaru> from your deck with the same bloom level as the chosen holomem, and place it on stage. Then, shuffle the deck. ",,OUR,,
+hBP09-001_P_04,"大空スバル
+(Oozora Subaru)",,Oshi holomem,OSR,White,5,,,"Oshi Stage Skill: Police Chief Protecting the Order
+All of your <Oozora Subaru> require -1 white for their Arts.
+
+Oshi Skill holo Power -2: Oozora Police Dispatched!
+[1/Turn] Choose 1 holomem on your opponent's stage. Reveal 1 holomem <Oozora Subaru> from your deck with the same bloom level as the chosen holomem, and place it on stage. Then, shuffle the deck. ",,OUR,,
+hBP09-001_P_05,"大空スバル
+(Oozora Subaru)",,Oshi holomem,OSR,White,5,,,"Oshi Stage Skill: Police Chief Protecting the Order
+All of your <Oozora Subaru> require -1 white for their Arts.
+
+Oshi Skill holo Power -2: Oozora Police Dispatched!
+[1/Turn] Choose 1 holomem on your opponent's stage. Reveal 1 holomem <Oozora Subaru> from your deck with the same bloom level as the chosen holomem, and place it on stage. Then, shuffle the deck. ",,OUR,,
+hBP09-003_P,"白銀ノエル
+(Shirogane Noel)",,Oshi holomem,OSR,Green,5,,,"Oshi Stage Skill: Demon of the Iron Stomach
+[1/Turn] When you use <Beef Bowl>, send the top card of your cheer deck to your <Shirogane Noel>. Additionally, if a 2nd holomem is on your stage, draw 1 card.
+
+Oshi Skill holo Power -2: Overflowing Love for Beef Bowl
+[1/Turn] Send 1 cheer from your archive to your <Shirogane Noel>. If you have 3 or more <Beef Bowl> in your archive, send 1~2 cheers from your archive divided as you choose to your <Shirogane Noel> instead.",,OUR,,SEC
+hBP09-005_P,"常闇トワ
+(Tokoyami Towa)",,Oshi holomem,OSR,Blue,5,,,"Oshi Stage Skill: Magic Bullet Shooter
+[1/Turn] After your center <Tokoyami Towa> uses Arts, you may use another differently-named Arts from that holomem.
+
+Oshi Skill holo Power -2: Extreme Overshot
+[1/Turn] Usable at the end of your performance phase: Draw 1 card for each time your holomem with #Singing used Arts this turn.",,OUR,,
+hBP09-007_P,"雪花ラミィ
+(Yukihana Lamy)",,Oshi holomem,OSR,Yellow,5,,,"Oshi Stage Skill: A Moment of Bliss
+All <Yukihana Lamy> on your stage get Arts+20. While you have 5 or more support card with #Lamy's Alcohol in your archive, all <Yukihana Lamy> on your stage get Arts+50 instead.
+
+Oshi Skill holo Power -2: Surrounded By Things I Love
+[1/Turn] Reveal 1~2 support cards with #Lamy's Alcohol from your deck, and add them to your hand. Then, shuffle the deck.",,OUR,,
+hBP09-008_P,"大空スバル
+(Oozora Subaru)",,Debut holomem,C,White,110,#JP #Gen 2 #Bird,1,"Gift: Casual Subaru
+[1/Turn] During your opponent's turn, when this holomem takes 40 or more Arts damage at once, deal 30 special damage to your opponent's center holomem.
+
+Arts: Do You Think Long Hair Suits Me?
+Cost: 1 white
+Power: 30",,,,
+hBP09-009_P,"大空スバル
+(Oozora Subaru)",,Debut holomem,U,White,130,#JP #Gen 2 #Bird,1,"Collab Effect: Girly Subaru
+If you went second and it is your first turn, during your opponent's next turn, all of your <Oozora Subaru> take -100 Arts damage from your opponent's 1st holomem.
+
+Arts: Soft Sunlight
+Cost: 1 any color
+Power: 20",,,,
+hBP09-010_P,"大空スバル
+(Oozora Subaru)",,1st holomem,C,White,170,#JP #Gen 2 #Bird,1,"Collab Effect: Increasing Tension
+Draw 2 cards, and return 2 cards from your hand to the bottom of your deck in any order.
+
+Arts: Things Are Going to Get Exciting from Here!
+Cost: 1 white, 1 any color
+Power: 30
+Archive 1 tool on your opponent's stage.",,,,
+hBP09-016_P,"轟はじめ
+(Todoroki Hajime)",,Debut holomem,U,White,110,#DEV_IS #ReGLOSS #Baby,0,"Collab Effect: Hajime's Competitive Spirit
+If you went second and it is your first turn, reveal 2 <Todoroki Hajime> that each require 1 colorless for their baton pass from your deck, and add them to your hand. Then, shuffle your deck.
+
+Arts: Take the Lead!
+Cost: 1 any color
+Power: 30",,,,
+hBP09-025_P,"白銀ノエル
+(Shirogane Noel)",,Debut holomem,C,Green,130,#JP #Gen 3 #Alcohol,1,"Gift: Casual Noel
+If your Oshi holomem has an Oshi Stage Skill, this holomem gets +20 HP.
+
+Arts: Today is Private!
+Cost: 1 any color
+Power: 20",,,,
+hBP09-026_P,"白銀ノエル
+(Shirogane Noel)",,Debut holomem,U,Green,140,#JP #Gen 3 #Alcohol,1,"Collab Effect: Muscle Grace
+If you went second and it is your first turn, reveal 1 [Debut holomem <Shirogane Noel> and/or <Beef Bowl>] each from your deck, and add them to your hand. Then, shuffle your deck.
+
+Arts: Hammer of Mercy
+Cost: 1 green
+Power: 20",,,,
+hBP09-031_P,"白銀ノエル
+(Shirogane Noel)",,2nd holomem,RR,Green,220,#JP #Gen 3 #Alcohol,3,"Gift: Road to the Ultimate Beef Bowl
+[1/Turn] This holomem restores +100 HP from the ability of <Beef Bowl>.
+
+Arts: Beef Bowl is a Drink!
+Cost: 3 green, 1 any color
+Power: 10+, +50 vs blue
+If your Oshi holomem is <Shirogane Noel> and this holomem has 200 or more HP remaining, this Arts gets +200.",,UR,,
+hBP09-032_P,"大神ミオ
+(Ookami Mio)",,Debut holomem,C,Green,100,#JP #GAMERS #Kemomimi #Cooking,1,"Collab Effect: Black-Haired Girl with Animal Ears
+You may reveal 1 [Mascot or Fan] from your hand and return it to the top of your deck: Send the top card of your cheer deck to your holomem with #GAMERS.
+
+Arts: Let's Mio-go!
+Cost: 1 green
+Power: 20",,,,
+hBP09-039_P,"カエラ・コヴァルスキア
+(Kaela Kovalskia)",,Debut holomem,U,Red,130,#ID #ID Gen 3,1,"Collab Effect: Workaholic!
+If you went second and it is your first turn, reveal 2 tools from your deck, and add them to your hand. Shuffle your deck.
+
+Arts: Leave the Material Gathering to Me!
+Cost: 1 any color
+Power: 20",,,,
+hBP09-047_P,"ハコス・ベールズ
+(Hakos Baelz)",,Debut holomem,C,Red,100,#EN #Promise #Kemomimi,0,"Collab Effect: FUNNY RAT
+If your center is <Oozora Subaru>, draw 1 card.
+
+Arts: How About Some Balloons?
+Cost: 1 any color
+Power: 20+
+If <Oozora Subaru> is on your stage, this Arts gets +20.",,,,
+hBP09-052_P,"常闇トワ
+(Tokoyami Towa)",,Debut holomem,U,Blue,130,#JP #Gen 4 #Singing #Shooter,1,"Collab Effect: That Moment at the End of the Stream
+If you went second and it is your first turn, send the top card of your cheer deck to your <Tokoyami Towa>.
+
+Arts: What Should We Do Next?
+Cost: 1 any color
+Power: 30",,,,
+hBP09-060_P,"ムーナ・ホシノヴァ
+(Moona Hoshinova)",,1st holomem,U,Blue,140,#ID #ID Gen 1 #Singing,1,"Bloom Effect: Mature College Student
+Look at the top 3 cards of your deck. Reveal 1 holomem with #ID Gen 1 from among them, and add it to your hand. Then, return the remaining cards to the bottom of your deck in any order.
+
+Arts: Today I'm in Big Sis Mode
+Cost: 2 blue
+Power: 50
+Deal 10 special damage to your opponent's center holomem and collab holomem.",,,,
+hBP09-065_P,"綺々羅々ヴィヴィ
+(Kikirara Vivi)",,Debut holomem,U,Purple,120,#DEV_IS #FLOW GLOW,1,"Collab Effect: Sparkling Present
+If you went second and it is your first turn, reveal 2 <Kikirara Vivi> from your deck, and add them to your hand. Shuffle your deck. Your opponent draws 1 card.
+
+Arts: Vivi Will Be Happy If You Like It!
+Cost: 1 any color
+Power: 20",,,,
+hBP09-070_P,"綺々羅々ヴィヴィ
+(Kikirara Vivi)",,2nd holomem,RR,Purple,200,#DEV_IS #FLOW GLOW,2,"Gift: Strong Communicator
+[Center Position Only] While your opponent has 7 or more cards in their hand, this holomem's Arts require -2 colorless.
+
+Arts: Vivacious Vision
+Cost: 1 purple, 2 any color
+Power: 120+, +50 vs yellow
+If your opponent has 7 or more cards in their hand, this Arts gets +70. If your opponent has 10 or more cards in their hand, this Arts gets +100 instead.",,UR,,
+hBP09-077_P,"雪花ラミィ
+(Yukihana Lamy)",,Debut holomem,C,Yellow,130,#JP #Gen 5 #Half-Elf #Alcohol,1,"Collab Effect: Casual Lamy
+Roll a die once. If it is 6, during this turn, this holomem gets Arts+20. If it is 1, rest this holomem.
+
+Arts: Were You Waiting?
+Cost: 1 yellow
+Power: 30",,,,
+hBP09-078_P,"雪花ラミィ
+(Yukihana Lamy)",,Debut holomem,U,Yellow,130,#JP #Gen 5 #Half-Elf #Alcohol,1,"Collab Effect: Eyes Filled with Passion
+If you went second and it is your first turn, draw 3 cards and archive 1 card from your hand. If the archived card does not have #Lamy's Alcohol, archive 1 more card from your hand.
+
+Arts: An Invitation to Evening Drinks
+Cost: 1 any color
+Power: 10",,,,
+hBP09-081_P,"雪花ラミィ
+(Yukihana Lamy)",,1st holomem,R,Yellow,170,#JP #Gen 5 #Half-Elf #Alcohol,1,"Gift: BIG3 Gathering side L
+While you have 1 or less support cards with #Lamy's Alcohol in your archive, this holomem's Arts require +1 colorless.
+
+Arts: Mmm! Delicious!
+Cost: 2 yellow
+Power: 60
+You may archive 2 cheers from this holomem: Deal 40 special damage to 1 of your opponent's holomem other than Debut.",,,,
+hBP09-086_P,"夏色まつり
+(Natsuiro Matsuri)",,1st holomem,R,Yellow,170,#JP #Gen 1 #Shooter,1,"Bloom Effect: Festival Commotion
+If your Oshi holomem is <Natsuiro Matsuri>, look at the top 5 cards of your deck. Reveal 1 Limited support card from among them, and add it to your hand. Return the remaining cards to the bottom of your deck in any order.
+
+Arts: Let's Cheer with the Drums!
+Cost: 1 yellow
+Power: 40",,,,
+hBP09-094_P,"大空警察
+(Oozora Police)",,Support (Event),U,,,,,"LIMITED: Only one can be used per turn.
+
+This card can only be used if your Oshi holomem is <Oozora Subaru>, and your holomem was downed during your opponent's previous turn.
+
+Choose 1 of your opponent's back holomem. Rest the chosen holomem. The chosen holomem does not become active during your opponent's next reset phase.",,,,
+hBP09-094_P_02,"大空警察
+(Oozora Police)",,Support (Event),U,,,,,"LIMITED: Only one can be used per turn.
+
+This card can only be used if your Oshi holomem is <Oozora Subaru>, and your holomem was downed during your opponent's previous turn.
+
+Choose 1 of your opponent's back holomem. Rest the chosen holomem. The chosen holomem does not become active during your opponent's next reset phase.",,,,
+hBP09-105_P,BIG3,,Support (Event),U,,,,,"LIMITED: Only one can be used per turn.
+
+This card can only be used if your Oshi holomem is <Oozora Subaru>, <Shirogane Noel> or <Yukihana Lamy>.
+
+Draw 2 cards. Look at the top 3 cards of your deck. Reveal 1 holomem with the same name as your Oshi holomem from among them, and add it to your hand. Return the remaining cards to the bottom of your deck in any order.",,,,
+hBP09-110_P,"雪夜月
+(Yuki-Yo-Zuki)",,Support (Tool),U,,,#Lamy's Alcohol,,"◆Additional ability if attached to <Yukihana Lamy>
+At the end of your performance phase, if this holomem used Arts this turn, archive 1 <Yuki-Yo-Zuki> attached to this holomem and draw 1 card.
+
+Only 1 tool can be attached to each of your holomem.",,,,

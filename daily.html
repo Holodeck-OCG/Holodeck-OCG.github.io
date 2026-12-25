@@ -351,7 +351,7 @@
         if (currentQuizMode === 'visual') {
             const setPrefix = correctCard.card_id.split('-')[0];
             const imagePath = `images/${setPrefix}/${correctCard.card_id}.webp`;
-            displayArea.innerHTML = `<img id="quiz-art" src="${imagePath}" decoding="async" class="quiz-image silhouette-mode" onerror="this.src=''; this.alt='Image not found'; this.classList.remove('silhouette-mode');" />`;
+            displayArea.innerHTML = `<img id="quiz-art" src="${imagePath}" decoding="async" class="quiz-image silhouette-mode" onerror="window.handleCardImageError&&window.handleCardImageError(this)" />`;
         } else {
             let hiddenText = correctCard.skills_text;
             let allNames = [...new Set(masterCardPool.map(c => c.card_name))].filter(n => n.length > 2).sort((a, b) => b.length - a.length);
@@ -461,7 +461,7 @@
         if (mode === 'visual') {
             const setPrefix = correctCard.card_id.split('-')[0];
             const imagePath = `images/${setPrefix}/${correctCard.card_id}.webp`;
-            displayArea.innerHTML = `<img id="quiz-art" src="${imagePath}" decoding="async" class="quiz-image silhouette-mode" onerror="this.src=''; this.alt='Image not found'; this.classList.remove('silhouette-mode');" />`;
+            displayArea.innerHTML = `<img id="quiz-art" src="${imagePath}" decoding="async" class="quiz-image silhouette-mode" onerror="window.handleCardImageError&&window.handleCardImageError(this)" />`;
         } else {
             let hiddenText = correctCard.skills_text;
 

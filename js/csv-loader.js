@@ -3,7 +3,15 @@
  * Used by: index.js, card-library.js, deckbuilder.js, quiz.js, tournaments.js, daily.html
  */
 
+import { handleCardImageError, getCardImageCandidates } from "./utils.js?v=1.11.10";
+
+export { handleCardImageError, getCardImageCandidates };
+
 export const csvFilesToLoad = [
+  "data/PR_Birthday Cards.csv",
+  "data/Promo Art 2024-2025.csv",
+  "data/Promo Art 2026.csv",
+  "data/Promo Art 2027.csv",
   "data/hBP01.csv",
   "data/hBP02.csv",
   "data/hBP03.csv",
@@ -320,7 +328,7 @@ export function escapeHtml(str) {
  * SVG Fallback for missing low-res images
  */
 export const fallbackImage =
-  "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 336'%3E%3Crect width='240' height='336' fill='%2315202B' rx='12'/%3E%3Crect x='10' y='10' width='220' height='316' fill='none' stroke='%2341C3E3' stroke-width='2' stroke-dasharray='6 6' rx='8'/%3E%3Ctext x='50%25' y='50%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='28' font-weight='bold' fill='%2341C3E3' opacity='0.3'%3EhOCG%3C/text%3E%3C/svg%3E";
+  "data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 240 336%22%3E%3Crect width=%22240%22 height=%22336%22 fill=%22%2315202B%22 rx=%2212%22/%3E%3Crect x=%2210%22 y=%2210%22 width=%22220%22 height=%22316%22 fill=%22none%22 stroke=%22%2341C3E3%22 stroke-width=%222%22 stroke-dasharray=%226 6%22 rx=%228%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22sans-serif%22 font-size=%2228%22 font-weight=%22bold%22 fill=%22%2341C3E3%22 opacity=%220.3%22%3EhOCG%3C/text%3E%3C/svg%3E";
 
 /**
  * Get image path for a card
@@ -344,11 +352,12 @@ const SET_FAMILY_STYLES = {
   HSD: { color: "#fdba74", icon: "ti ti-box" },
   HY: { color: "#c4b5fd", icon: "ti ti-calendar-event" },
   HPR: { color: "#86efac", icon: "ti ti-sparkles" },
+  HBD: { color: "#f9a8d4", icon: "ti ti-cake" },
 };
 
 // Release slots that break the "higher volume = newer" pattern.
 // hEB01 shipped after Bloom Vol.8 and before Bloom Vol.9.
-const SET_RELEASE_SLOTS = { HEB01: 85 };
+const SET_RELEASE_SLOTS = { HEB01: 185 };
 
 /** Collapse a card id into its set code ("hSD03-005_SR" -> "HSD"). */
 export function normalizeSetPrefix(cardId) {
@@ -364,11 +373,26 @@ export function setSortKey(setId) {
   const code = String(setId || "").toUpperCase();
   if (SET_RELEASE_SLOTS[code] != null) return SET_RELEASE_SLOTS[code];
   const match = code.match(/^([A-Z]+)(\d+)$/);
-  if (!match) return 0; // starter decks, year promos, promos
+
+  // Requested release-family order (oldest -> newest):
+  // HBD -> HSD -> hY -> HPR -> HBP/HEB...
+  if (!match) {
+    if (code === "HBD") return 10;
+    if (code === "HSD") return 20;
+    if (code === "HY") return 30;
+    if (code === "HPR") return 40;
+    return 0;
+  }
+
+  const family = match[1];
   const num = Number(match[2]);
-  // Extra boosters default to just after the matching main volume.
-  if (match[1] === "HEB") return num * 10 + 5;
-  return num * 10;
+  if (family === "HBD") return 10 + num;
+  if (family === "HSD") return 20 + num;
+  if (family === "HY") return 30 + num;
+  if (family === "HPR") return 40 + num;
+  if (family === "HBP") return 100 + num * 10;
+  if (family === "HEB") return 100 + num * 10 + 5;
+  return 100 + num * 10;
 }
 
 /** Human label for a set code, e.g. "HBP09" -> "Bloom Vol.9". */
@@ -379,11 +403,13 @@ export function setLabel(setId) {
     if (code === "HSD") return "Starter Decks";
     if (code === "HY") return "Year Promos";
     if (code === "HPR") return "Promo Cards";
+    if (code === "HBD") return "Birthday Cards";
     return code;
   }
   const num = Number(match[2]);
   if (match[1] === "HBP") return `Bloom Vol.${num}`;
   if (match[1] === "HEB") return `Extra Booster ${num}`;
+  if (match[1] === "HBD") return `Birthday ${String(num).padStart(2, "0")}`;
   return code;
 }
 

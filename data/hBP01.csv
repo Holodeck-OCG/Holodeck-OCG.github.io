@@ -1,4 +1,4 @@
-Setcode,"Card Name ""JP (EN)""",Image,Type,Rarity,Color,LIFE/HP,Tags,Text,Alternate Art,Rarity
+﻿Setcode,"Card Name ""JP (EN)""",Image,Type,Rarity,Color,LIFE/HP,Tags,Text,Alternate Art,Rarity
 hBP01-001,"天音かなた
 (Amane Kanata)",,Oshi holomem,OSR,White,5,,"Oshi Skill holo Power -3: Squish Squish
 [1/Turn]Set the opponent's center holomem's remaining HP to 50.
@@ -1366,3 +1366,214 @@ Power: 10
 You may roll a die once:If it is even, deal 20 Special Damage to 1 of your opponent's back holomem. However, your opponent's Life does not reduce even if downed.
 
 Extra: You may include any number of this holomem in the deck",,
+hBP01-004_P,"兎田ぺこら
+(Usada Pekora)",,Oshi holomem,OSR,Green,6,,"Oshi Skill holo Power -2: Little Wild Rabbits~
+[1/Turn]Usable if your holomem is downed during the opponent's turn:Reattach all green cheers from 1 of your downed holomem divided as you choose to your other holomems.
+
+SP Oshi Skill holo Power -3: Lucky Rabbit
+[1/Game]During this turn, regard all numbers on the faces of your dice as 6.",,OUR
+hBP01-007_P_01,"星街すいせい
+(Hoshimachi Suisei)",,Oshi holomem,OSR,Blue,5,,"Oshi Skill holo Power -2: Comet
+[1/Turn]Usable when this Oshi holomem or your blue holomem deals Damage to your opponent's back holomem:Deal 50 Special Damage to that back holomem.
+
+SP Oshi Skill holo Power -2: Shooting Star
+[1/Game]Usable when your blue holomem deals Damage to your opponent's center holomem or collab holomem:Deal the same amount of Special Damage to 1 of your opponent's back holomem.
+
+[there is also a SEC version available, which is a signed version of the OUR]",,OUR
+hBP01-007_P_02,"星街すいせい
+(Hoshimachi Suisei)",,Oshi holomem,OSR,Blue,5,,"Oshi Skill holo Power -2: Comet
+[1/Turn]Usable when this Oshi holomem or your blue holomem deals Damage to your opponent's back holomem:Deal 50 Special Damage to that back holomem.
+
+SP Oshi Skill holo Power -2: Shooting Star
+[1/Game]Usable when your blue holomem deals Damage to your opponent's center holomem or collab holomem:Deal the same amount of Special Damage to 1 of your opponent's back holomem.
+
+[there is also a SEC version available, which is a signed version of the OUR]",,OUR
+hBP01-007_P_03,"星街すいせい
+(Hoshimachi Suisei)",,Oshi holomem,OSR,Blue,5,,"Oshi Skill holo Power -2: Comet
+[1/Turn]Usable when this Oshi holomem or your blue holomem deals Damage to your opponent's back holomem:Deal 50 Special Damage to that back holomem.
+
+SP Oshi Skill holo Power -2: Shooting Star
+[1/Game]Usable when your blue holomem deals Damage to your opponent's center holomem or collab holomem:Deal the same amount of Special Damage to 1 of your opponent's back holomem.
+
+[there is also a SEC version available, which is a signed version of the OUR]",,OUR
+hBP01-007_P_04,"星街すいせい
+(Hoshimachi Suisei)",,Oshi holomem,OSR,Blue,5,,"Oshi Skill holo Power -2: Comet
+[1/Turn]Usable when this Oshi holomem or your blue holomem deals Damage to your opponent's back holomem:Deal 50 Special Damage to that back holomem.
+
+SP Oshi Skill holo Power -2: Shooting Star
+[1/Game]Usable when your blue holomem deals Damage to your opponent's center holomem or collab holomem:Deal the same amount of Special Damage to 1 of your opponent's back holomem.
+
+[there is also a SEC version available, which is a signed version of the OUR]",,OUR
+hBP01-012_P,"天音かなた
+(Amane Kanata)",,1st holomem,U,White,120,#JP #Gen 4 #Singing,"Bloom Effect: Idol Kanataso
+You may roll a die once:If it is 3 or less, reveal 1 mascot from your deck, and attach it to your holomem. Then, shuffle the deck.
+
+Arts: Give Me All Your Support!
+Cost: 1 any color
+Power: 40",,
+hBP01-015_P,"七詩ムメイ
+(Nanashi Mumei)",,Debut holomem,C,White,90,#EN #Promise #Bird #Painting,"Arts: Oh,Hi
+Cost: 1 white
+Power: 10+
+If you have used a Support Card this turn, this Arts gets +20.
+
+Extra: You may include any number of this holomem in the deck",,
+hBP01-019_P,"七詩ムメイ
+(Nanashi Mumei)",,1st holomem,U,White,100,#EN #Promise #Bird #Painting,"Bloom Effect: I Want to Sing and Dance with Everyone!
+If Bloomed from Debut, reveal 1 [Debut holomem or 1st holomem] other than Buzz from your deck with #Promise, and add it to hand. Then, shuffle the deck.
+
+Arts: Thank you for always supporting me!
+Cost: 1 any color
+Power: 30",,
+hBP01-020_P,"七詩ムメイ
+(Nanashi Mumei)",,2nd holomem,R,White,190,#EN #Promise #Bird #Painting,"Collab Effect: The Promise from That Day
+Reveal 1 holomem with #Promise from your deck, and add it to hand. Then, shuffle the deck.
+
+Arts: Everyone Together
+Cost: 1 white, 2 any color
+Power: 70+, +50 vs purple
+During this turn, your center holomem and collab holomem get Arts+10 for each of your back holomem.",,
+hBP01-022_02_P,"ときのそら
+(Tokino Sora)",,1st holomem,U,White,110,#JP #Gen 0 #Singing,"Bloom Effect: Are You Ready to Have Fun!?
+Draw 1 card from your deck.
+
+Arts: Let's make it the best day ever♪
+Cost: 1 any color
+Power: 40",,
+hBP01-022_P,"ときのそら
+(Tokino Sora)",,1st holomem,U,White,110,#JP #Gen 0 #Singing,"Bloom Effect: Are You Ready to Have Fun!?
+Draw 1 card from your deck.
+
+Arts: Let's make it the best day ever♪
+Cost: 1 any color
+Power: 40",,
+hBP01-030_P,IRyS,,1st holomem,U,White,110,#EN #Promise #Singing,"Bloom Effect: Let's Fill the Stage with Hope!
+During this turn, your [center holomem and collab holomem] with #Promise get Arts+30.
+
+Arts: I'll sing with all my heart, so watch me!
+Cost: 1 any color
+Power: 40",,
+hBP01-035_P,"アキ・ローゼンタール
+(Aki Rosenthal)",,1st holomem,C,Green,120,#JP #Gen 1 #Half-Elf #Alcohol,"Bloom Effect: Bremen Music Festival
+You may attach 1 tool from your archive to your holomem.
+
+Arts: AkiRose Fantasia
+Cost: 1 green
+Power: 40
+If a tool is attached to this holomem, send the top card of your cheer deck to your holomem.",,
+hBP01-036_P,"アキ・ローゼンタール
+(Aki Rosenthal)",,1st holomem,U,Green,100,#JP #Gen 1 #Half-Elf #Alcohol,"Collab Effect: Rose Knights, Cheer for Me!
+Restore 20 HP to 1 of your holomem.
+
+Arts: We've aRose & Ready to Slay Today!
+Cost: 1 any color
+Power: 30",,
+hBP01-037_P,"アキ・ローゼンタール
+(Aki Rosenthal)",,2nd holomem,R,Green,190,#JP #Gen 1 #Half-Elf #Alcohol,"Bloom Effect: Gothic Doll
+Send the top card of your cheer deck to your holomem. If a tool is attached to this holomem, restore 40 HP to this holomem.
+
+Arts: Secret Shared Key
+Cost: 3 green
+Power: 70+, +50 vs white
+If a tool is attached to this holomem, this Arts gets +50.",,
+hBP01-042_P,"兎田ぺこら
+(Usada Pekora)",,1st holomem,R,Green,120,#JP #Gen 3 #Kemomimi,"Arts: White Sand Beach and the Bunny Girl
+Cost: 1 green
+Power: 40
+
+Arts: It's Heweree
+Cost: 2 green
+Power: 50+
+You may roll a die once:This Arts gets +10x the number rolled.",,
+hBP01-046_P,AZKi,,1st holomem,C,Green,100,#JP #Gen 0 #Singing,"Bloom Effect: Because All the Pioneers Were There
+You may choose 1~3 cheers from your stage, and reattach them to your holomem as you choose.
+
+Arts: I’ve Made It to Such a Wonderful World!
+Cost: 1 any color
+Power: 30",,
+hBP01-066_P,"小鳥遊キアラ
+(Takanashi Kiara)",,1st holomem,R,Red,120,#EN #Myth #Bird,"Arts: Phoenix Sword Princess
+Cost: 1 red
+Power: 50
+
+Arts: Kneel Before Me.
+Cost: 2 red
+Power: 40
+You may archive 1 holomem that is stacked to this holomem:Deal 40 Special Damage to your opponent's collab holomem.",,
+hBP01-075_P,"ハコス・ベールズ
+(Hakos Baelz)",,2nd holomem,R,Red,180,#EN #Promise #Kemomimi,"Collab Effect: Chaos Shuffle
+Each player returns all cards from their hand to the bottom of their deck in any order. Next, each player draws 1 card from their deck for each card returned to the deck.
+
+Arts: Disorder
+Cost: 1 red, 1 any color
+Power: 100, +50 vs green",,
+hBP01-077_P,"星街すいせい
+(Hoshimachi Suisei)",,Debut holomem,U,Blue,70,#JP #Gen 0 #Singing,"Collab Effect: Sparkling Wardrobe
+If your Oshi holomem is <Hoshimachi Suisei>, you may archive 1 blue cheer from this holomem:Draw 2 cards from your deck.
+
+Arts: New Outfit
+Cost: 1 blue
+Power: 30",,
+hBP01-079_P,"星街すいせい
+(Hoshimachi Suisei)",,1st holomem,U,Blue,120,#JP #Gen 0 #Singing,"Bloom Effect: I'll Wow You, so Don't Blink!
+Deal 20 Special Damage to 1 of your opponent's back holomem. However, your opponent's Life does not reduce even if downed.
+
+Arts: Sui-chan is as Cute as Always!!
+Cost: 2 any color
+Power: 50",,
+hBP01-080_P,"星街すいせい
+(Hoshimachi Suisei)",,1st holomem,R,Blue,110,#JP #Gen 0 #Singing,"Collab Effect: Memories of the Snowy Mountain
+You may roll a die once:If it is odd, down 1 of your opponent's back holomem whose HP is reduced by 40 or more. However, your opponent's Life does not reduce even if downed.
+
+Arts: Maid Fighter
+Cost: 2 blue
+Power: 70",,
+hBP01-086_P,"こぼ・かなえる
+(Kobo Kanaeru)",,1st holomem,U,Blue,110,#ID #ID Gen 3,"Bloom Effect: Virtual Marketing
+You may archive 1 cheer from your holomem with #ID:Deal 10 Special Damage to all of your opponent's back holomem. However, your opponent's Life does not reduce even if downed.
+
+Arts: OnAeru
+Cost: 1 any color
+Power: 40",,
+hBP01-087_P,"こぼ・かなえる
+(Kobo Kanaeru)",,2nd holomem,R,Blue,200,#ID #ID Gen 3,"Arts: Rain Mantra
+Cost: 1 blue, 1 any color
+Power: 40, +50 vs purple
+You may archive 1 cheer from this holomem:Deal 20 Special Damage to all of your opponent's back holomem. However, your opponent's Life does not reduce even if downed.
+
+Arts: Wave Mantra
+Cost: 2 blue, 1 any color
+Power: 40, +50 vs purple
+You may archive 2 cheers from this holomem:Deal the same amount of Special Damage to the opponent's center holomem as the total amount of Damage taken by all of your opponent's back holomem.",,
+hBP01-095_P,"オーロ・クロニー
+(Ouro Kronii)",,2nd holomem,R,Blue,200,#EN #Promise,"Collab Effect: Rewind
+Return 1 of your opponent's back holomem to Debut holomem (After removing Damage, 1 Debut holomem and all of the cheers remain, and return all other cards to hand).
+
+Arts: Fast Forward
+Cost: 1 blue, 2 any color
+Power: 60, +50 vs red
+You may Bloom a 1st holomem from your hand on 1 of your Debut back holomem placed this turn.",,
+hBP01-102_P,"アイドルマイク
+(Idol Microphone)",,Support (Item),U,,,,"LIMITED: Only one can be used per turn.
+
+This card can only be used if you have 6 or less cards in hand excluding this card.
+
+Look at the top 4 cards of your deck. Reveal any number of holomem with #Singing from among them, and add the revealed holomem to hand. Then, return the remaining cards to the bottom of the deck in any order.",,
+hBP01-113_P,Promise,,Support (Event),U,,,,"LIMITED: Only one can be used per turn.
+
+This card can only be used if you have 6 or less cards in hand excluding this card.
+
+Look at the top 4 cards of your deck. Reveal any number of holomem with #Promise from among them, and add the revealed holomem to hand. Then, return the remaining cards to the bottom of the deck in any order.",,
+hBP01-115_P,"星街すいせいのマイク
+(Hoshimachi Suisei's Microphone)",,Support (Tool),U,,,,"The holomem this tool is attached to gets Arts+10.
+
+◆Additional ability if attached to a 1st or greater <Hoshimachi Suisei>
+If the holomem this tool is attached to downed your opponent's holomem, send 1 card from the top of your cheer deck to this holomem.
+
+Only 1 tool can be attached to each of your holomem.",,
+hBP01-030_P_02,IRyS,,1st holomem,U,White,110,#EN #Promise #Singing,"Bloom Effect: Let's Fill the Stage with Hope!
+During this turn, your [center holomem and collab holomem] with #Promise get Arts+30.
+
+Arts: I'll sing with all my heart, so watch me!
+Cost: 1 any color
+Power: 40",,

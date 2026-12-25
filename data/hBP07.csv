@@ -1,4 +1,4 @@
-Setcode,"Card Name ""JP (EN)""",Image,Type,Rarity,Color,LIFE/HP,Tags,Text,Alternate Art,Rarity
+﻿Setcode,"Card Name ""JP (EN)""",Image,Type,Rarity,Color,LIFE/HP,Tags,Text,Alternate Art,Rarity
 hBP07-001,"角巻わため
 (Tsunomaki Watame)",,Oshi holomem,OSR,White,5,,"Oshi Stage Skill: Do-do-drive
 When your <Tsunomaki Watame> uses Arts, put the top card of your deck as holo Power.
@@ -1405,3 +1405,299 @@ SP Oshi Skill holo Power -1: Nenechi's Great Rampage!
 [1/Game]Reveal 1~4 Debut holomem <Momosuzu Nene> from your deck, and place them on stage. Then, shuffle the deck.
 
 [OUR is the same as SEC but without the signature]",,SEC
+hBP01-024_P,"ベスティア・ゼータ
+(Vestia Zeta)",,Debut holomem,C,White,100,#ID #ID Gen 3,"Arts: Mission Start
+Cost: 1 any color
+Power: 30
+
+Extra: You may include any number of this holomem in the deck",,HR
+hBP01-092_P,"オーロ・クロニー
+(Ouro Kronii)",,Debut holomem,C,Blue,70,#EN #Promise,"Arts: Kronii-chiwa~
+Cost: 1 blue
+Power: 10
+You may reattach 1 cheer from this holomem to your other holomem with #Promise.
+
+Extra: You may include any number of this holomem in the deck",,HR
+hBP03-025_P,"さくらみこ
+(Sakura Miko)",,Debut holomem,HR,Red,100,#JP #Gen 0 #Baby,"Arts: Nya-hello~
+Cost: 1 any color
+Power: 30
+
+Extra: You may include any number of this holomem in the deck
+
+[only available as HR, no new C rarity printed in this set]",,
+hBP03-031_P,"赤井はあと
+(Akai Haato)",,Debut holomem,C,Red,100,#JP #Gen 1 #Cooking,"Arts: Good Morning-Rouge!
+Cost: 1 any color
+Power: 30
+
+Extra: You may include any number of this holomem in the deck",,
+hBP03-067_P,"角巻わため
+(Tsunomaki Watame)",,Debut holomem,C,Yellow,110,#JP #Gen 4 #Kemomimi #Singing,"Arts: Hoof, hoof, helloof!
+Cost: 1 any color
+Power: 30
+
+Extra: You may include any number of this holomem in the deck",,HR
+hBP03-112_P_02,"わためいと
+(Watamates)",,Support (Fan),U,,,,"During your opponent's turn, when the holomem this fan is attached to is downed, you may reattach 1-2 yellow cheers from this holomem to your other <Tsunomaki Watame>.
+
+You may only attach this fan to your <Tsunomaki Watame>, and you may attach any number of this fan per holomem.",,
+hBP04-054_P,"ラプラス・ダークネス
+(La+ Darknesss)",,Debut holomem,C,Purple,100,#JP #holoX #Shooter,"Arts: See Me, Hear Me, All of You!!
+Cost: 1 any color
+Power: 30
+
+Extra: You may include any number of this holomem in the deck",,HR
+hBP04-054_P_02,"ラプラス・ダークネス
+(La+ Darknesss)",,Debut holomem,C,Purple,100,#JP #holoX #Shooter,"Arts: See Me, Hear Me, All of You!!
+Cost: 1 any color
+Power: 30
+
+Extra: You may include any number of this holomem in the deck",,HR
+hBP04-083_P,"桃鈴ねね
+(Momosuzu Nene)",,Debut holomem,C,Yellow,90,#JP #Gen 5 #Singing #Painting,"Arts: Kon-Nene~
+Cost: 1 any color
+Power: 10
+If your stage has 5 or less holomem, reveal 1 Debut holomem with #Gen 5 from your deck, and you may place it on stage. Then, shuffle the deck.
+
+Extra: You may include any number of this holomem in the deck",,
+hBP04-083_P_02,"桃鈴ねね
+(Momosuzu Nene)",,Debut holomem,C,Yellow,90,#JP #Gen 5 #Singing #Painting,"Arts: Kon-Nene~
+Cost: 1 any color
+Power: 10
+If your stage has 5 or less holomem, reveal 1 Debut holomem with #Gen 5 from your deck, and you may place it on stage. Then, shuffle the deck.
+
+Extra: You may include any number of this holomem in the deck",,
+hBP07-001_P,"角巻わため
+(Tsunomaki Watame)",,Oshi holomem,OSR,White,5,,"Oshi Stage Skill: Do-do-drive
+When your <Tsunomaki Watame> uses Arts, put the top card of your deck as holo Power.
+
+Oshi Skill holo Power -6: Shall I do a Horn Drill?
+[1/Turn]During this turn, all <Tsunomaki Watame> on your stage get Arts+100.",,OUR
+hBP07-008_P,"角巻わため
+(Tsunomaki Watame)",,Debut holomem,C,White,120,#JP #Gen 4 #Kemomimi #Singing,"Collab Effect: Once More
+If you went second and it is your first turn, choose 1 of your <Tsunomaki Watame>. During this turn, after the chosen holomem used Arts, use the same Arts once more.
+
+Arts: Spring Sheep
+Cost: 1 any color
+Power: 20",,
+hBP07-009_P,"角巻わため
+(Tsunomaki Watame)",,Debut holomem,U,White,130,#JP #Gen 4 #Kemomimi #Singing,"Arts: Gabu gabu!
+Cost: 1 white
+Power: 20+
+[Center Position Only]This Arts gets +20.",,
+hBP07-010_P,"角巻わため
+(Tsunomaki Watame)",,1st holomem,C,White,170,#JP #Gen 4 #Kemomimi #Singing,"Collab Effect: Everyone! Let's Have Fun!!!!
+Put the top card of your deck as holo Power. Look at your holo Power, and add 1 card from among them to hand. Then, shuffle your holo Power.
+
+Arts: I Wonder If I Can Hear Everyone's Voices???????
+Cost: 1 white
+Power: 40",,
+hBP07-019_P,"ベスティア・ゼータ
+(Vestia Zeta)",,1st Buzz holomem,R,White,230,#ID #ID Gen 3,"Bloom Effect: All set!
+Reveal 1 [<BAZO> or <Zecretary>] from your deck, and attach it to your <Vestia Zeta>. Then, shuffle the deck.
+
+Arts: hololive ID's first Dance Queen
+Cost: 1 white, 1 any color
+Power: 50
+If this holomem has a mascot or fan attached, draw 1 card.
+
+Extra: If this holomem is downed, you get life-2",,
+hBP07-023_P,"大神ミオ
+(Ookami Mio)",,Debut holomem,C,Green,120,#JP #GAMERS #Kemomimi #Cooking,"Collab Effect: Fortune telling power injection!
+If you went second and it is your first turn, look at the top 3 cards of your deck. Add 1 card from among them to hand. Then, return the remaining cards to the top of the deck in any order.
+
+Arts: MIOON!
+Cost: 1 any color
+Power: 30",,
+hBP07-023_P_02,"大神ミオ
+(Ookami Mio)",,Debut holomem,C,Green,120,#JP #GAMERS #Kemomimi #Cooking,"Collab Effect: Fortune telling power injection!
+If you went second and it is your first turn, look at the top 3 cards of your deck. Add 1 card from among them to hand. Then, return the remaining cards to the top of the deck in any order.
+
+Arts: MIOON!
+Cost: 1 any color
+Power: 30",,
+hBP07-028_P,"大神ミオ
+(Ookami Mio)",,2nd holomem,U,Green,200,#JP #GAMERS #Kemomimi #Cooking,"Collab Effect: Golden-eyed Star
+Look at the top 2 cards of your deck. Add 1 card from among them to hand. Then, return the remaining card to the top of the deck.
+
+Arts: May everyone's wishes reach the heavens
+Cost: 1 green, 1 any color
+Power: 90+, +50 vs blue
+You may archive the top card of your deck. If the archived card is a support card, this Arts gets +50.",,
+hBP07-032_P,"輪堂千速
+(Rindo Chihaya)",,Debut holomem,C,Green,130,"#DEV_IS
+#FLOW GLOW","Collab Effect: Let's go for a drive
+If you went second and it is your first turn, reveal 1 [1st holomem <Rindo Chihaya> and/or <Fugutaro>] each from your deck, and add them to hand. Then, shuffle the deck.
+
+Arts: A gust of night wind
+Cost: 1 any color
+Power: 10",,
+hBP07-036_P,"赤井はあと
+(Akai Haato)",,Debut holomem,C,Red,110,#JP #Gen 1 #Cooking,"Collab Effect: AKAI HAATO VS HAACHAMA
+If you went second and it is your first turn, reveal 2 Debut holomem <Akai Haato> from your deck, and place them on stage. Then, shuffle the deck.
+
+Arts: Which do you prefer?♡
+Cost: 1 any color
+Power: 30",,
+hBP07-037_P,"赤井はあと
+(Akai Haato)",,Debut holomem,U,Red,100,#JP #Gen 1 #Cooking,"Collab Effect: Travel with Chama!
+If your center holomem is <Akai Haato>, draw 1 card.
+
+Arts: The journey has only just begun.
+Cost: 1 any color
+Power: 20",,
+hBP07-043_P_01,"さくらみこ
+(Sakura Miko)",,2nd holomem,R,Red,210,#JP #Gen 0 #Baby,"Collab Effect: holoRêve -Miko-
+Choose the number 3 or 5. During this turn, when you roll a die using the ability of your Oshi holomem <Sakura Miko> or any <Sakura Miko> on your stage, regard all numbers on the faces of that die as the chosen number.
+
+Arts: Revelation of cherry blossoms
+Cost: 3 red, 1 any color
+Power: 70+, +50 vs purple
+For each <35P> attached to this holomem, this Arts gets +70 and you draw 1 card.",,
+hBP07-043_P_02,"さくらみこ
+(Sakura Miko)",,2nd holomem,R,Red,210,#JP #Gen 0 #Baby,"Collab Effect: holoRêve -Miko-
+Choose the number 3 or 5. During this turn, when you roll a die using the ability of your Oshi holomem <Sakura Miko> or any <Sakura Miko> on your stage, regard all numbers on the faces of that die as the chosen number.
+
+Arts: Revelation of cherry blossoms
+Cost: 3 red, 1 any color
+Power: 70+, +50 vs purple
+For each <35P> attached to this holomem, this Arts gets +70 and you draw 1 card.",,
+hBP07-046_P,"エリザベス・ローズ
+ブラッドフレイム
+(Elizabeth Rose Bloodflame)",,Debut holomem,C,Red,130,#EN #Justice #Singing,"Collab Effect: Taking Back the Initiative!
+If you went second and it is your first turn, reveal 1 [1st holomem <Elizabeth Rose Bloodflame> and/or <Thorn>] each from your deck, and add them to hand. Then, shuffle the deck.
+
+Arts: Onwards and Upwards!
+Cost: 1 any color
+Power: 30",,
+hBP07-050_P,"オーロ・クロニー
+(Ouro Kronii)",,Debut holomem,C,Blue,130,#EN #Promise,"Collab Effect: Today's the day!
+If you went second and it is your first turn, you may bloom your center holomem <Ouro Kronii> using a 1st holomem in your hand. This ability allows you to bloom on your first turn.
+
+Arts: Golden Lure
+Cost: 1 any color
+Power: 10",,
+hBP07-055_P,"オーロ・クロニー
+(Ouro Kronii)",,2nd holomem,U,Blue,190,#EN #Promise,"Bloom Effect: Toward a Promised Future
+Choose 1 holomem with #Promise on your stage. During this turn, the chosen holomem gets Arts+50.
+
+Arts: Life Goes On
+Cost: 1 blue, 1 any color
+Power: 90, +50 vs white",,
+hBP07-059_P,"シオリ・ノヴェラ
+(Shiori Novella)",,Debut holomem,C,Blue,120,#EN #Advent,"Collab Effect: It's Time to Play Dress-up!
+If you went second and it is your first turn, return 1 support card from your archive to hand.
+
+Arts: A Cozy, Spooky Night Together
+Cost: 1 any color
+Power: 10
+Deal 10 special damage to 1 of your opponent's holomem.",,
+hBP07-063_P,AZKi,,Debut holomem,C,Purple,120,#JP #Gen 0 #Singing,"Collab Effect: Exciting night camp
+If you went second, it is your first turn, and your Oshi holomem is <AZKi>, return 1 cheer from your opponent's stage to the bottom of the cheer deck.
+
+Arts: A space that is close to you
+Cost: 1 any color
+Power: 30",,
+hBP07-067_P,AZKi,,1st holomem,R,Purple,150,#JP #Gen 0 #Singing,"Bloom Effect: ROMANTiC NiGHT
+Look at the top 4 cards of your deck. Reveal 1 <AZKi> from among them, and add it to hand. Then, return the remaining cards to the bottom of the deck in any order.
+
+Arts: A night alone with you
+Cost: 1 purple, 1 any color
+Power: 40
+You may archive 1 card from your hand:Deal 20 special damage to your opponent's center holomem or collab holomem.",,
+hBP07-067_P_02,AZKi,,1st holomem,R,Purple,150,#JP #Gen 0 #Singing,"Bloom Effect: ROMANTiC NiGHT
+Look at the top 4 cards of your deck. Reveal 1 <AZKi> from among them, and add it to hand. Then, return the remaining cards to the bottom of the deck in any order.
+
+Arts: A night alone with you
+Cost: 1 purple, 1 any color
+Power: 40
+You may archive 1 card from your hand:Deal 20 special damage to your opponent's center holomem or collab holomem.",,
+hBP07-068_P,AZKi,,2nd holomem,U,Purple,210,#JP #Gen 0 #Singing,"Collab Effect: The path we've walked together
+During this turn, this holomem gets Arts+20 for each differently named holomem with #Gen 0 on your stage.
+
+Arts: I'm waiting for your White Day gift
+Cost: 2 any color
+Power: 100, +50 vs yellow",,
+hBP07-070_P,"癒月ちょこ
+(Yuzuki Choco)",,1st holomem,R,Purple,150,#JP #Gen 2 #Cooking,"Bloom Effect: What would you like for dinner today?
+Look at the top 3 cards of your deck. Reveal 1 holomem with #Cooking from among them, and add it to hand. Then, return the remaining cards to the bottom of the deck in any order.
+
+Arts: I'll do my best to make something delicious♡
+Cost: 1 purple
+Power: 30
+Choose 1 of your holomem with #Cooking. During this turn, for each event with #Food you used this turn, the chosen holomem requires -1 colorless for its Arts.",,
+hBP07-071_P,"ラプラス・ダークネス
+(La+ Darknesss)",,Debut holomem,C,Purple,120,#JP #holoX #Shooter,"Collab Effect: Hey, you
+Look at the top 5 cards of your deck. Reveal 1 purple Debut holomem from among them, and add it to hand. Then, return the remaining cards to the bottom of the deck in any order.
+
+Arts: I want a homemade breakfast
+Cost: 1 purple
+Power: 30",,
+hBP07-073_P,"ラプラス・ダークネス
+(La+ Darknesss)",,1st holomem,R,Purple,170,#JP #holoX #Shooter #Singing,"Collab Effect: I'm Live!!!!!!!!!
+During this turn, this holomem requires -2 colorless for its Arts.
+
+Arts: Is there anyone who will listen to my singing!?!?
+Cost: 2 any color
+Power: 30
+Reveal 1 <La+ Darknesss> from your deck, and add it to hand. Then, shuffle the deck.",,
+hBP07-077_P,"桃鈴ねね
+(Momosuzu Nene)",,Debut holomem,C,Yellow,130,#JP #Gen 5 #Singing #Painting,"Collab Effect: apapa
+If you went second and it is your first turn, reveal 1 2nd holomem with #Gen 5 from your deck, and add it to hand. Then, shuffle the deck.
+
+Arts: Nene is drunk
+Cost: 1 any color
+Power: 10",,
+hBP07-081_P,"桃鈴ねね
+(Momosuzu Nene)",,1st holomem,R,Yellow,180,#JP #Gen 5 #Singing #Painting,"Collab Effect: Momosuzu Nene, insect expert!
+If you have 4 or more holo Power and your opponent has no collab holomem, your opponent moves 1 of their back holomem to the collab position (Moving is not regarded as collab).
+
+Arts: Bullock your heart!
+Cost: 2 yellow
+Power: 30
+If this holomem has <Giraffe Stag Beetle> attached, this Arts damage is dealt to your opponent's center holomem and collab holomem, instead of only the holomem targeted by this Arts.",,
+hBP07-087_P,"虎金妃笑虎
+(Koganei Niko)",,Debut holomem,C,Yellow,120,"#DEV_IS
+#FLOW GLOW","Collab Effect: Niko-tan dispatched!
+If you went second and it is your first turn, you may archive the top 2 cards of your cheer deck:Choose 1 holomem with #FLOW GLOW on your stage. During this turn, the chosen holomem gets Arts+20.
+
+Arts: The criminal was caught red-handed
+Cost: 1 any color
+Power: 20",,
+hBP07-094_P,"ギリわるロボ
+(GiriWaru Robo)",,Support (Event),U,,,,"LIMITED: Only one can be used per turn.
+
+Return all of the cards in your hand to the deck and shuffle it. Then, draw 4 cards. If your life is 3 or less, instead both players return all of the cards in their hands to their decks and shuffle them. Then, both players draw 4 cards.",,
+hBP07-094_P_02,"ギリわるロボ
+(GiriWaru Robo)",,Support (Event),U,,,,"LIMITED: Only one can be used per turn.
+
+Return all of the cards in your hand to the deck and shuffle it. Then, draw 4 cards. If your life is 3 or less, instead both players return all of the cards in their hands to their decks and shuffle them. Then, both players draw 4 cards.",,
+hBP07-097_P,"時の支配者 -Promise-
+(Ruler of Time -Promise-)",,Support (Event),U,,,,"LIMITED: Only one can be used per turn.
+
+This card can only be used if all holomem on your stage have #Promise.
+
+Reveal 2 holomem with #Promise from your deck, and add them to hand. Then, shuffle the deck. If your life is less than your opponent's, choose 1 holomem on your stage. During this turn, the chosen holomem gets Arts+20.",,
+hBP07-100_P,"フロンティアスピリット
+(Frontier Spirit)",,Support (Event),U,,,,"Return 1 <AZKi> from your archive to hand. Send 1 cheer from your archive to 1 of your <AZKi> for each <Frontier Spirit> in your archive.
+You may only use the card <Frontier Spirit> once per turn.",,
+hBP07-048_P,"エリザベス・ローズ
+ブラッドフレイム
+(Elizabeth Rose Bloodflame)",,1st Buzz holomem,R,Red,260,#EN #Justice #Singing,"Gift: Queen of Impersonation
+This holomem may use the Arts of any holomem on your stage with #EN (correct cheer is required to use those Arts).
+
+Arts: Because I love people's voices
+Cost: 1 red, 1 any color
+Power: 60
+Return 1 holomem with #EN from your archive to hand.
+
+Extra: If this holomem is downed, you get life-2",,
+hBP07-056_P,"オーロ・クロニー
+(Ouro Kronii)",,2nd holomem,RR,Blue,200,#EN #Promise,"Gift: Commander of Time
+[Center Position Only]At the start of your performance phase, you may bloom 1 of your other <Ouro Kronii> using a holomem that is stacked to this holomem.
+
+Arts: You're not ready for me.
+Cost: 2 blue, 2 any color
+Power: 80+, +50 vs red
+You may reattach 1 cheer from this holomem to your other holomem with #Promise. If your Oshi holomem is <Ouro Kronii>, this Arts gets +100.",,UR

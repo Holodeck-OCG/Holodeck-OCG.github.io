@@ -1,4 +1,4 @@
-Setcode,"Card Name ""JP (EN)""",Image,Type,Rarity,Color,LIFE/HP,Tags,Baton Pass,Text,Alternate Art,Rarity
+﻿Setcode,"Card Name ""JP (EN)""",Image,Type,Rarity,Color,LIFE/HP,Tags,Baton Pass,Text,Alternate Art,Rarity
 hEB01-001,"ときのそら
 (Tokino Sora)",,Oshi holomem,OSR,Red,5,,,"Oshi Stage Skill: Seaside Venus
 At the end of your turn, if your center holomem and collab holomem are <Tokino Sora>, put the top card of your deck as holo Power. Additionally, if you have a 2nd holomem on your stage, draw 1 card.
@@ -936,3 +936,268 @@ Oshi Skill holo Power -2: Analysis Complete! Private Area for Two
 [1/Turn] Reveal cards from the top of your deck equal to the number of cheers on your stage. If there are 3 or more holomem among the revealed cards, during this turn, all <Hakui Koyori> on your stage get Arts+30. Add all revealed holomem other than Debut to your hand, and archive the remaining cards.
 
 [OUR is expected to be the same as SEC but without the written message]",,SEC
+hBP01-026_P,"ベスティア・ゼータ
+(Vestia Zeta)",,1st holomem,U,White,110,#ID #ID Gen 3,1,"Bloom Effect: A New Destiny
+If bloomed from Debut, reveal 1 [Debut holomem or 1st holomem] with #ID Gen 3 other than Buzz from your deck, and add it to your hand. Shuffle your deck.
+
+Arts: The Stages Are All ""Mine""
+Cost: 1 any color
+Power: 30",,
+hBP01-031_P,IRyS,,2nd holomem,R,White,200,#EN #Promise #Singing,2,"Collab Effect: The Garden of Hope
+Look at your holo Power. Reveal 1 card from among them, and add it to your hand. Put the top card of your deck as holo Power.
+
+Arts: Power of Promise
+Cost: 1 white, 2 any color
+Power: 50+, +50 vs red
+This Arts gets +20 for each holomem with #Promise on your stage.",,
+hBP01-039_P,"兎田ぺこら
+(Usada Pekora)",,Debut holomem,U,Green,60,#JP #Gen 3 #Kemomimi,1,"Collab Effect: Galaxy Idol
+If your Oshi holomem is <Usada Pekora>, you may roll a die once. If it is even, send the top card of your cheer deck to your holomem.
+
+Arts: Zero-Gravity Jump!
+Cost: 1 any color
+Power: 30",,
+hBP01-041_P,"兎田ぺこら
+(Usada Pekora)",,1st holomem,U,Green,90,#JP #Gen 3 #Kemomimi,1,"Bloom Effect: Usada Pekora Has Improved
+Send the top card of your cheer deck to your center holomem or collab holomem.
+
+Arts: Don't You Dare Miss It, Peko!
+Cost: 1 any color
+Power: 30",,
+hBP01-054_P,"アイラニ・イオフィフティーン
+(Airani Iofifteen)",,1st holomem,U,Green,120,#ID #ID Gen 1 #Painting,1,"Bloom Effect: The Sea of Green Light
+Send the top card of your cheer deck to your holomem with #ID other than <Airani Iofifteen>.
+
+Arts: I'm Looking Forward to It!
+Cost: 1 any color
+Power: 30",,
+hBP01-055_P,"アイラニ・イオフィフティーン
+(Airani Iofifteen)",,2nd holomem,R,Green,180,#ID #ID Gen 1 #Painting,1,"Collab Effect: AREA 15
+You may send 1 cheer each from your archive to 1~3 of your holomem with #ID.
+
+Arts: Relation Sky
+Cost: 1 green, 2 any color
+Power: 100+, +50 vs blue
+If your stage has a holomem with #ID other than <Airani Iofifteen>, this Arts gets +50.",,
+hBP01-060_P,"鷹嶺ルイ
+(Takane Lui)",,1st holomem,U,Red,100,#JP #holoX #Bird #Alcohol,1,"Bloom Effect: It's All Thanks to You Guys!!
+If bloomed from Debut, you may archive 1 card from your hand: Draw 2 cards.
+
+Arts: Make Sure to Keep Up with Me!
+Cost: 1 any color
+Power: 40",,
+hBP01-061_P,"鷹嶺ルイ
+(Takane Lui)",,2nd holomem,R,Red,190,#JP #holoX #Bird #Alcohol,2,"Bloom Effect: Organization Command Center
+You may return 1~2 holomem with #holoX from your archive to your hand.
+
+Arts: Hawk Rave
+Cost: 2 red, 1 any color
+Power: 60, +50 vs yellow
+You may archive 1~5 cards from your hand: Deal 20 special damage to your opponent's center holomem or collab holomem for each card archived this way.",,
+hBP01-065_P,"小鳥遊キアラ
+(Takanashi Kiara)",,1st holomem,U,Red,110,#EN #Myth #Bird,1,"Bloom Effect: Let's Do This!!!!
+Look at the top 3 cards of your deck. Reveal 1 holomem from among them, and add it to your hand. Archive the remaining cards.
+
+Arts: Gonna Hype Things Up!
+Cost: 1 any color
+Power: 40",,
+hBP01-070_P_01,"尾丸ポルカ
+(Omaru Polka)",,1st holomem,U,Red,110,#JP #Gen 5 #Kemomimi,1,"Bloom Effect: The Feast Begins!
+Reveal 1 fan from your deck, and add it to your hand. Shuffle your deck.
+
+Arts: Codependency
+Cost: 1 red, 1 any color
+Power: 70
+This Arts can only be used if a <Troupe Member> is attached to this holomem.",,
+hBP01-070_P_02,"尾丸ポルカ
+(Omaru Polka)",,1st holomem,U,Red,110,#JP #Gen 5 #Kemomimi,1,"Bloom Effect: The Feast Begins!
+Reveal 1 fan from your deck, and add it to your hand. Shuffle your deck.
+
+Arts: Codependency
+Cost: 1 red, 1 any color
+Power: 70
+This Arts can only be used if a <Troupe Member> is attached to this holomem.",,
+hBP01-074_P,"ハコス・ベールズ
+(Hakos Baelz)",,1st holomem,U,Red,90,#EN #Promise #Kemomimi,1,"Bloom Effect: The Rat Idol Finally Appears!
+If bloomed from Debut, you may return 1 [Debut holomem or 1st holomem] from your archive to your hand: If the returned card has #EN, deal 20 special damage to your opponent's collab holomem.
+
+Arts: The Fun Times Begin!
+Cost: 1 any color
+Power: 30",,
+hBP01-090_P,"ムーナ・ホシノヴァ
+(Moona Hoshinova)",,1st holomem,U,Blue,110,#ID #ID Gen 1 #Singing,1,"Bloom Effect: Lapis Lazuli
+Search 1 [green cheer or blue cheer] from your cheer deck, and send it to your holomem. Shuffle your cheer deck.
+
+Arts: Look Forward to It!!
+Cost: 1 any color
+Power: 20",,
+hBP01-090_P_02,"ムーナ・ホシノヴァ
+(Moona Hoshinova)",,1st holomem,U,Blue,110,#ID #ID Gen 1 #Singing,1,"Bloom Effect: Lapis Lazuli
+Search 1 [green cheer or blue cheer] from your cheer deck, and send it to your holomem. Shuffle your cheer deck.
+
+Arts: Look Forward to It!!
+Cost: 1 any color
+Power: 20",,
+hBP01-094_P,"オーロ・クロニー
+(Ouro Kronii)",,1st holomem,U,Blue,120,#EN #Promise,1,"Bloom Effect: Kronii-Chiwa!
+Search 1 cheer from your cheer deck with the same color as 1 holomem with #Promise on your stage, and send it to your holomem with #Promise. Shuffle your cheer deck.
+
+Arts: Let’s Make It an Unforgettable fes!
+Cost: 1 any color
+Power: 40",,
+hBP01-107_P,"アンコール
+(Encore)",,Support (Event),C,,,,,Return 1~3 cheers from your archive to your cheer deck. Shuffle your cheer deck.,,
+hBP01-118_P,"あん肝
+(Ankimo)",,Support (Mascot),C,,,,,"The holomem this mascot is attached to gets +10 HP.
+
+◆Additional ability if attached to <Tokino Sora>
+If this holomem would use Arts, this mascot is also regarded as a white cheer.
+
+Only 1 mascot can be attached to each of your holomem.",,
+hBP02-011_P_02,"白上フブキ
+(Shirakami Fubuki)",,1st holomem,U,White,120,#JP #Gen 1 #GAMERS #Kemomimi #Painting,1,"Bloom Effect: You Can't Look Away from Shirakami
+Reveal 1 card with #Shirakami's Character from your deck, and add it to your hand. Shuffle the deck.
+
+Arts: Nope, No Can Do!
+Cost: 1 any color
+Power: 40",,
+hBP02-011_P_03,"白上フブキ
+(Shirakami Fubuki)",,1st holomem,U,White,120,#JP #Gen 1 #GAMERS #Kemomimi #Painting,1,"Bloom Effect: You Can't Look Away from Shirakami
+Reveal 1 card with #Shirakami's Character from your deck, and add it to your hand. Shuffle the deck.
+
+Arts: Nope, No Can Do!
+Cost: 1 any color
+Power: 40",,
+hBP02-067_P,"ネリッサ・レイヴンクロフト
+(Nerissa Ravencroft)",,1st holomem,U,Purple,120,#EN #Advent #Singing #Bird,1,"Bloom Effect: Tea Time with Nerissa
+Look at the top 3 cards of your deck. Reveal 1 holomem with #Singing from among them, and add it to your hand. Return the remaining cards to the bottom of your deck in any order.
+
+Arts: Tea Over Coffee
+Cost: 1 any color
+Power: 20",,
+hBP02-079_P,"爆発の魔法
+(Explosion Magic)",,Support (Event),U,,,#Magic,,"Deal 20 special damage to your opponent's center holomem or collab holomem. However, your opponent's Life does not reduce even if downed.
+Only 1 of your event with #Magic can be used each turn.",,
+hBP03-036_P,"小鳥遊キアラ
+(Takanashi Kiara)",,1st holomem,R,Red,140,#EN #Myth #Bird,1,"Bloom Effect: Happy Time
+Reveal 1~4 <Takanashi Kiara> from your deck, and you may archive them. Then, shuffle the deck.
+
+Arts: Wings of Steel
+Cost: 1 red, 1 any color
+Power: 50",,
+hBP03-050_P_03,FUWAMOCO,,1st holomem,R,Red/Blue,150,#EN #Advent #Kemomimi,1,"Arts: Twin Demonic Guard Dogs
+Cost: 2 any color
+Power: 40
+Search 1 [red cheer or blue cheer] from your cheer deck, and send it to your holomem with #Advent. Shuffle your cheer deck.
+
+Arts: Together, we're FUWAMOCO!
+Cost: 1 blue, 1 red
+Power: 60
+
+Extra: This holomem is also regarded as <Fuwawa Abyssgard> <Mococo Abyssgard>",,
+hBP03-059_P,"ロボ子さん
+(Robocosan)",,1st holomem,U,Purple,130,#JP #Gen 0 #Shooter,1,"Bloom Effect: If I make a PON then
+Look at the top 3 cards of your deck. Reveal 1 holomem with #Gen 0 from among them, and add it to your hand. Return the remaining cards to the bottom of your deck in any order.
+
+Arts: Give me a Smile
+Cost: 1 any color
+Power: 40",,
+hBP03-059_P_02,"ロボ子さん
+(Robocosan)",,1st holomem,U,Purple,130,#JP #Gen 0 #Shooter,1,"Bloom Effect: If I make a PON then
+Look at the top 3 cards of your deck. Reveal 1 holomem with #Gen 0 from among them, and add it to your hand. Return the remaining cards to the bottom of your deck in any order.
+
+Arts: Give me a Smile
+Cost: 1 any color
+Power: 40",,
+hBP04-008_P,"博衣こより
+(Hakui Koyori)",,Debut holomem,C,White,100,#JP #holoX #Kemomimi,1,"Arts: Konkoyo~
+Cost: 1 any color
+Power: 30
+
+Extra: You may include any number of this holomem in the deck",,HR
+hBP04-008_P_02,"博衣こより
+(Hakui Koyori)",,Debut holomem,C,White,100,#JP #holoX #Kemomimi,1,"Arts: Konkoyo~
+Cost: 1 any color
+Power: 30
+
+Extra: You may include any number of this holomem in the deck",,HR
+hBP04-012_P,"博衣こより
+(Hakui Koyori)",,1st holomem,R,White,140,#JP #holoX #Kemomimi,1,"Bloom Effect: Yes! Yes! Yes! Yes!
+Reveal 1 support card with #KOYO LABO from your deck, and add it to hand. Then, shuffle the deck.
+
+Arts: Koyo and Her Assistants Will Always Be Together!
+Cost: 1 white
+Power: 30
+If <Koyori's Assistants> is attached to this holomem, draw 1 card.",,
+hBP04-072_P_02,"大空スバル
+(Oozora Subaru)",,2nd holomem,RR,Yellow,190,#JP #Gen 2 #Singing #Bird,2,"Bloom Effect: Sunlight Stage
+You may send 1 yellow cheer from your archive to your holomem.
+
+Arts: Sunshine Girl
+Cost: 2 yellow, 1 any color
+Power: 100+, +50 vs White
+This Arts gets +10 for each cheer on both players' stage. However, only up to 8 cheers are counted.",,UR
+hBP05-080_P,"SorAZセレブレーション
+(SorAZ Celebration)",,Support (Event),U,,,,,"LIMITED: Only one can be used per turn.
+
+Draw 2 cards. Look at the top 5 cards of your deck. Reveal 1 1st holomem from among them, and add it to your hand. Return the remaining cards to the bottom of your deck in any order.",,
+hEB01-012_P,"宝鐘マリン
+(Houshou Marine)",,Debut holomem,U,Blue,120,#JP #Gen 3 #Painting #Sea #Summer,1,"Collab Effect: You Want to Set Sail with Senchou?
+If you went second and it is your first turn, reveal 1 <Houshou Marine> with Bloom Effect from your deck, and add it to hand. Then, shuffle the deck.
+
+Arts: Senchou's Showing Off Her Swimsuit♡
+Cost: 1 any color
+Power: 30",,
+hEB01-013_P,"宝鐘マリン
+(Houshou Marine)",,1st holomem,C,Blue,160,#JP #Gen 3 #Painting #Sea #Summer,1,"Collab Effect: I'm Leaving Myself Open Here, You Know?
+You may archive 1 holomem that is stacked to this holomem: Send the top card of your cheer deck to your holomem.
+
+Arts: Breaking Away From the Crowd......Will We Be Alone?
+Cost: 2 any color
+Power: 50",,
+hEB01-025_P,"サマーパソコン
+(Summer PC)",,Support (Item),C,,,,,"If your life is 2 or more, search 1 Debut holomem with #Summer from your deck, and place it on your stage. Shuffle your deck. If your life is 1, reveal 1 holomem with #Summer from your deck, and add it to your hand. Shuffle your deck.",,
+hEB01-026_P,"クマリン
+(Bearine)",,Support (Event),U,,,,,"LIMITED: Only one can be used per turn.
+
+This card can only be used if your Oshi holomem is <Houshou Marine>.
+
+Draw 2 cards. Then, you may reveal 1 <Houshou Marine> from your hand, and return it to the bottom of the deck. If returned, draw 2 cards.",,
+hEB01-027_P,"サマーライブ
+(Summer Live)",,Support (Event),C,,,,,"LIMITED: Only one can be used per turn.
+
+During this turn, all holomem on your stage with #Summer get Arts+30. Then, send 1 cheer from your archive to your holomem.",,
+hEB01-028_P,"スイカ割り
+(Watermelon Smashing)",,Support (Event),C,,,,,"LIMITED: Only one can be used per turn.
+
+Choose 1 2nd holomem on your stage. During this turn, the chosen holomem gets Arts+30, and if that holomem downs your opponent's holomem using Arts damage, draw 2 cards.",,
+hEB01-029_P,"スプラッシュシュート
+(Splash Shoot)",,Support (Event),C,,,,,"This card can only be used if your center holomem and collab holomem are holomem with #Summer.
+
+Deal 30 special damage to your opponent's center holomem or collab holomem.
+
+You may only use <Splash Shoot> once per turn.",,
+hEB01-030_P,"ホロライブ・サマー
+(hololive Summer)",,Support (Event),U,,,,,"LIMITED: Only one can be used per turn.
+
+Draw 2 cards. Then, if there are 3 or more holomem with #Summer on your stage, look at the top 2 cards of your deck. Add 1 of them to hand. Then, archive the remaining cards.",,
+hEB01-031_P,"水遊び
+(Water Play)",,Support (Event),C,,,,,Send 1 cheer from your archive to your holomem with #Summer.,,
+hEB01-032_P,STAR STAR☆T,,Support (Event),U,,,,,"LIMITED: Only one can be used per turn.
+
+If your Oshi holomem is <Tokino Sora>, this card can be used if you went first and it is your first turn.
+
+Draw 3 cards, and return 1 card from your hand to the bottom of the deck.",,
+hEB01-033_P,"ビーチボール
+(Beach Ball)",,Support (Tool),C,,,,,"The holomem with #Summer this tool is attached to gets Arts+10.
+
+When this holomem this tool is attached to uses Arts, you may reattach this tool to your [center holomem or collab holomem] with #Summer.
+
+Only 1 tool can be attached to each of your holomem.",,
+hEB01-034_P,"なんでも爆解!
+(Anything Can Be Exploded!)",,Support (Tool),U,,,#KOYO LABO,,"The holomem this tool is attached to gets Arts+10.
+
+◆Additional ability if attached to 2nd <Hakui Koyori>
+[Center Position・Collab Position Only] At the end of your performance phase, you may archive 1 <Anything Can Be Exploded!> attached to this holomem: Deal 30 special damage to your opponent's center holomem.
+
+Only 1 tool can be attached to each of your holomem.",,

@@ -441,7 +441,7 @@ function loadNextChunk() {
 
     const imagePath = getImagePath(card.card_id);
 
-    const imgTag = `<img src="${imagePath}" loading="lazy" decoding="async" class="card-thumb" onerror="this.onerror=null; this.src='${fallbackImage}';"/>`;
+    const imgTag = `<img src="${imagePath}" loading="lazy" decoding="async" class="card-thumb" onerror="window.handleCardImageError?window.handleCardImageError(this):(this.onerror=null,this.src='${fallbackImage}');"/>`;
 
     const { formattedTagsHtml, formattedSkillHtml, formattedArtsHtml } =
       formatSkillText(card);
@@ -509,7 +509,7 @@ function renderDeck() {
     const level = card.bloom_level ? `[${card.bloom_level}] ` : "";
     const typeColor = getTypeColor(type);
     const imagePath = getImagePath(card.card_id);
-    const imgTag = `<img src="${imagePath}" loading="lazy" decoding="async" class="card-thumb" onerror="this.onerror=null; this.src='${fallbackImage}';"/>`;
+    const imgTag = `<img src="${imagePath}" loading="lazy" decoding="async" class="card-thumb" onerror="window.handleCardImageError?window.handleCardImageError(this):(this.onerror=null,this.src='${fallbackImage}');"/>`;
     const { formattedTagsHtml, formattedSkillHtml, formattedArtsHtml } =
       formatSkillText(card);
 

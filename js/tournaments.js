@@ -886,7 +886,10 @@ async function uploadImageToWorker(file) {
           img.onclick = () => window.openDeckImage(url);
           img.onmouseover = () => (img.style.transform = "scale(1.02)");
           img.onmouseout = () => (img.style.transform = "scale(1)");
-          img.onerror = () => img.remove(); // broken links disappear silently
+          img.onerror = () => {
+            img.onerror = null;
+            img.style.display = 'none';
+          };
           grid.appendChild(img);
         });
         section.appendChild(header);

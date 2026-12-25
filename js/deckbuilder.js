@@ -832,7 +832,7 @@ import {
               <div class="card-item ${premiumClass}" tabindex="0" data-id="${card.card_id}" data-name="${card.card_name}" onclick="addCardToDeck('${card.card_id}')">
                   
                   <div class="card-face ${typeClass} grid-element">
-                      <img src="${imagePath}" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='${fallbackImage}'" />
+                      <img src="${imagePath}" loading="lazy" decoding="async" onerror="window.handleCardImageError?window.handleCardImageError(this):(this.onerror=null,this.src='${fallbackImage}')" />
                       <i class="${iconClass}"></i>
                       <span class="face-label">${type.toUpperCase()}</span>
                   </div>
@@ -859,7 +859,7 @@ import {
 
                   <div class="list-header list-element" onclick="event.stopPropagation(); toggleAccordion(this)">
                       <div class="list-thumb ${typeClass}">
-                          <img src="${imagePath}" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='${fallbackImage}'" />
+                          <img src="${imagePath}" loading="lazy" decoding="async" onerror="window.handleCardImageError?window.handleCardImageError(this):(this.onerror=null,this.src='${fallbackImage}')" />
                       </div>
                       <div class="list-info">
                           <div class="list-name">${level}${card.card_name}</div>
@@ -873,7 +873,7 @@ import {
                   <div class="list-content list-element">
                       <div class="list-content-inner">
                           <div class="list-full-img">
-                              <img src="${imagePath}" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='${fallbackImage}'" />
+                              <img src="${imagePath}" loading="lazy" decoding="async" onerror="window.handleCardImageError?window.handleCardImageError(this):(this.onerror=null,this.src='${fallbackImage}')" />
                           </div>
                           <div class="list-details">
                               ${formattedTagsHtml}
@@ -1010,7 +1010,7 @@ import {
 
         sheetContent.innerHTML = `
           <div style="display: flex; gap: 16px; margin-bottom: 20px;">
-              <img src="${imagePath}" style="width: 110px; border-radius: 8px; border: 1px solid var(--border-dim); object-fit: cover;" onerror="this.onerror=null; this.src='${fallbackImage}'"/>
+              <img src="${imagePath}" style="width: 110px; border-radius: 8px; border: 1px solid var(--border-dim); object-fit: cover;" onerror="window.handleCardImageError?window.handleCardImageError(this):(this.onerror=null,this.src='${fallbackImage}')"/>
               <div style="flex: 1;">
                   <div class="tl-header" style="margin-bottom: 8px; justify-content: flex-start; gap: 12px;">
                       <span class="tl-type badge ${typeClass}">${type.toUpperCase()}</span>
@@ -1095,7 +1095,7 @@ import {
               <div class="card-item ${premiumClass}" tabindex="0" data-id="${card.card_id}" data-name="${card.card_name}" onclick="addCardToDeck('${card.card_id}')">
                   
                   <div class="card-face ${typeClass} grid-element">
-                      <img src="${imagePath}" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='${fallbackImage}'" />
+                      <img src="${imagePath}" loading="lazy" decoding="async" onerror="window.handleCardImageError?window.handleCardImageError(this):(this.onerror=null,this.src='${fallbackImage}')" />
                       <i class="${iconClass}"></i>
                       <span class="face-label">${type.toUpperCase()}</span>
                   </div>
@@ -1121,7 +1121,7 @@ import {
 
                   <div class="list-header list-element" onclick="event.stopPropagation(); toggleAccordion(this)">
                       <div class="list-thumb ${typeClass}">
-                          <img src="${imagePath}" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='${fallbackImage}'" />
+                          <img src="${imagePath}" loading="lazy" decoding="async" onerror="window.handleCardImageError?window.handleCardImageError(this):(this.onerror=null,this.src='${fallbackImage}')" />
                       </div>
                       <div class="list-info">
                           <div class="list-name">${level}${card.card_name}</div>
@@ -1134,7 +1134,7 @@ import {
                   <div class="list-content list-element">
                       <div class="list-content-inner">
                           <div class="list-full-img">
-                              <img src="${imagePath}" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='${fallbackImage}'" />
+                              <img src="${imagePath}" loading="lazy" decoding="async" onerror="window.handleCardImageError?window.handleCardImageError(this):(this.onerror=null,this.src='${fallbackImage}')" />
                           </div>
                           <div class="list-details">
                               ${formattedTagsHtml}
@@ -1486,7 +1486,7 @@ import {
         return `
       <div class="flex items-center justify-between gap-2.5 rounded-xl border border-slate-200/80 dark:border-slate-800 bg-slate-50/80 dark:bg-[#0a0f1a]/60 p-2 theme-transition">
           <div class="w-9 h-12 shrink-0 rounded-md overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 dark:bg-slate-800">
-              <img src="${imagePath}" alt="${card.card_name}" class="w-full h-full object-cover object-top" onerror="this.onerror=null; this.src='${fallbackImage}'"/>
+              <img src="${imagePath}" alt="${card.card_name}" class="w-full h-full object-cover object-top" onerror="window.handleCardImageError?window.handleCardImageError(this):(this.onerror=null,this.src='${fallbackImage}')"/>
           </div>
           <div class="flex-1 min-w-0">
               <div class="truncate text-xs font-semibold text-slate-900 dark:text-white">${level}${card.card_name}</div>
@@ -1664,7 +1664,7 @@ import {
             <div class="card-item fade-in ${premiumClass}">
                 ${qtyBadge}
                 <div class="card-face ${typeClass} grid-element">
-                    <img src="${imagePath}" loading="lazy" decoding="async" onerror="this.onerror=null; this.src='${fallbackImage}'" />
+                    <img src="${imagePath}" loading="lazy" decoding="async" onerror="window.handleCardImageError?window.handleCardImageError(this):(this.onerror=null,this.src='${fallbackImage}')" />
                     <i class="${iconClass}"></i>
                     <span class="face-label">${card.card_type.toUpperCase()}</span>
                 </div>

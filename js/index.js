@@ -16,8 +16,8 @@ import {
   sortSetsNewestFirst,
   normalizeSetPrefix,
   setSortKey,
-} from "./csv-loader.js?v=1.11.4";
-import { formatSkillText, buildCardHtml } from "./skill-formatter.js?v=1.11.4";
+} from "./csv-loader.js?v=1.11.10";
+import { formatSkillText, buildCardHtml } from "./skill-formatter.js?v=1.11.10";
 
 let masterCardPool = [];
 let cardById = new Map();
@@ -40,8 +40,6 @@ let readerVariantIndex = 0;
 let readerOpener = null;
 let readerScrollY = 0;
 let readerHistoryActive = false;
-let readerLastTap = 0;
-let readerLastTapPos = { x: 0, y: 0 };
 let readerZoom = { scale: 1, tx: 0, ty: 0 };
 
 const synergyDictionary = {
@@ -306,6 +304,7 @@ const CHIP_LABELS = {
   _UR: "Premium UR",
   _OUR: "Premium OUR",
   _SEC: "Premium SEC",
+  _P: "Promo",
 };
 
 const SORT_LABELS = {
@@ -770,7 +769,7 @@ function createCardMatcher(searchQuery) {
   if (rawQuery) {
     queryWords.push(
       ...rawQuery.split(/\s+/).map((word) => {
-        if (["sr", "hr", "ur", "our", "sec"].includes(word)) return "_" + word;
+        if (["sr", "hr", "ur", "our", "sec", "p"].includes(word)) return "_" + word;
         return word;
       }),
     );
@@ -910,7 +909,10 @@ function sortCardPool(pool) {
     (a.card_name || "").localeCompare(b.card_name || "", undefined, {
       sensitivity: "base",
     }) || a.card_id.localeCompare(b.card_id);
-  const bySetKey = (card) => setSortKey(normalizeSetPrefix(card.card_id));
+  const bySetKey = (card) => {
+    const raw = String(card?.card_id || "").split("-")[0].toUpperCase();
+    return setSortKey(raw);
+  };
 
   if (currentSort === "name-asc") sorted.sort(byName);
   else if (currentSort === "name-desc") sorted.sort((a, b) => byName(b, a));
@@ -1093,185 +1095,37 @@ function getReaderVariantIds(baseId) {
   return ordered.filter((id) => cardById.has(id));
 }
 
-function resetReaderZoomState() {
-  readerZoom = { scale: 1, tx: 0, ty: 0 };
-}
-
-function clampReaderZoom() {
-  const stage = document.getElementById("reader-image-stage");
-  if (!stage) return;
-  const rect = stage.getBoundingClientRect();
-  const scale = readerZoom.scale;
-  if (scale <= 1) {
-    readerZoom = { scale: 1, tx: 0, ty: 0 };
-    return;
-  }
-  const minTx = -(scale - 1) * rect.width;
-  const minTy = -(scale - 1) * rect.height;
-  readerZoom.tx = Math.min(0, Math.max(minTx, readerZoom.tx));
-  readerZoom.ty = Math.min(0, Math.max(minTy, readerZoom.ty));
-}
-
-function applyReaderZoom() {
-  const stage = document.getElementById("reader-image-stage");
-  const layer = document.getElementById("reader-image-layer");
-  const level = document.getElementById("reader-zoom-level");
-  if (layer) {
-    layer.style.transform = `translate3d(${readerZoom.tx}px, ${readerZoom.ty}px, 0) scale(${readerZoom.scale})`;
-  }
-  if (stage) stage.classList.toggle("zoomed", readerZoom.scale > 1.01);
-  if (level) level.textContent = `${Math.round(readerZoom.scale * 100)}%`;
-}
-
 function resetReaderZoom() {
-  resetReaderZoomState();
-  applyReaderZoom();
-}
-
-function zoomReaderAt(newScale, pointX, pointY) {
-  const scale = Math.min(4, Math.max(1, newScale));
-  const previousScale = readerZoom.scale;
-  if (Math.abs(scale - previousScale) < 0.001) return;
-  const ratio = scale / previousScale;
-  readerZoom.scale = scale;
-  readerZoom.tx = pointX - (pointX - readerZoom.tx) * ratio;
-  readerZoom.ty = pointY - (pointY - readerZoom.ty) * ratio;
-  if (scale <= 1) resetReaderZoomState();
-  else clampReaderZoom();
-  applyReaderZoom();
+  readerZoom = { scale: 1, tx: 0, ty: 0 };
+  const layer = document.getElementById("reader-image-layer");
+  if (layer) layer.style.transform = "";
 }
 
 function initReaderInteractions(stage) {
   if (!stage) return;
-  const pointers = new Map();
   let gesture = null;
-
-  const zoomButtons = [
-    ["reader-zoom-out", -0.5],
-    ["reader-zoom-in", 0.5],
-  ];
-  zoomButtons.forEach(([id, delta]) => {
-    document.getElementById(id)?.addEventListener("click", () => {
-      const rect = stage.getBoundingClientRect();
-      zoomReaderAt(readerZoom.scale + delta, rect.width / 2, rect.height / 2);
-    });
-  });
-  document.getElementById("reader-zoom-reset")?.addEventListener("click", () => {
-    resetReaderZoom();
-  });
 
   stage.addEventListener("pointerdown", (e) => {
     if (e.pointerType === "mouse" && e.button !== 0) return;
-    try {
-      stage.setPointerCapture(e.pointerId);
-    } catch {
-      /* ignore */
-    }
-    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (pointers.size === 1) {
-      gesture = {
-        type: readerZoom.scale > 1.01 ? "pan" : "swipe",
-        startX: e.clientX,
-        startY: e.clientY,
-        startTx: readerZoom.tx,
-        startTy: readerZoom.ty,
-        startTime: Date.now(),
-      };
-    } else if (pointers.size === 2) {
-      const pts = [...pointers.values()];
-      const rect = stage.getBoundingClientRect();
-      const dist =
-        Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) || 1;
-      gesture = {
-        type: "pinch",
-        startDist: dist,
-        startScale: readerZoom.scale,
-        startTx: readerZoom.tx,
-        startTy: readerZoom.ty,
-        midStart: {
-          x: (pts[0].x + pts[1].x) / 2 - rect.left,
-          y: (pts[0].y + pts[1].y) / 2 - rect.top,
-        },
-      };
-    }
-  });
-
-  stage.addEventListener("pointermove", (e) => {
-    if (!pointers.has(e.pointerId) || !gesture) return;
-    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-
-    if (gesture.type === "pinch" && pointers.size >= 2) {
-      const pts = [...pointers.values()];
-      const rect = stage.getBoundingClientRect();
-      const dist =
-        Math.hypot(pts[0].x - pts[1].x, pts[0].y - pts[1].y) || 1;
-      const mid = {
-        x: (pts[0].x + pts[1].x) / 2 - rect.left,
-        y: (pts[0].y + pts[1].y) / 2 - rect.top,
-      };
-      const target = Math.min(
-        4,
-        Math.max(1, gesture.startScale * (dist / gesture.startDist)),
-      );
-      const ratio = target / gesture.startScale;
-      readerZoom.scale = target;
-      readerZoom.tx =
-        gesture.midStart.x -
-        (gesture.midStart.x - gesture.startTx) * ratio +
-        (mid.x - gesture.midStart.x);
-      readerZoom.ty =
-        gesture.midStart.y -
-        (gesture.midStart.y - gesture.startTy) * ratio +
-        (mid.y - gesture.midStart.y);
-      if (target <= 1.001) resetReaderZoomState();
-      else clampReaderZoom();
-      applyReaderZoom();
-      return;
-    }
-
-    if (gesture.type === "pan" && pointers.size === 1) {
-      readerZoom.tx = gesture.startTx + (e.clientX - gesture.startX);
-      readerZoom.ty = gesture.startTy + (e.clientY - gesture.startY);
-      clampReaderZoom();
-      applyReaderZoom();
-    }
+    gesture = {
+      id: e.pointerId,
+      startX: e.clientX,
+      startY: e.clientY,
+      startTime: Date.now(),
+    };
   });
 
   const finishPointer = (e, cancelled) => {
-    if (!pointers.has(e.pointerId)) return;
+    if (!gesture || gesture.id !== e.pointerId) return;
     const finishedGesture = gesture;
-    const pointersBefore = pointers.size;
-    pointers.delete(e.pointerId);
-
-    if (pointers.size === 1) {
-      const remaining = [...pointers.values()][0];
-      gesture = {
-        type: readerZoom.scale > 1.01 ? "pan" : "swipe",
-        startX: remaining.x,
-        startY: remaining.y,
-        startTx: readerZoom.tx,
-        startTy: readerZoom.ty,
-        startTime: Date.now(),
-      };
-      return;
-    }
-    if (pointers.size > 0) return;
-
     gesture = null;
-    if (
-      cancelled ||
-      !finishedGesture ||
-      finishedGesture.type !== "swipe" ||
-      pointersBefore !== 1
-    ) {
-      return;
-    }
+    if (cancelled) return;
 
     const dx = e.clientX - finishedGesture.startX;
     const dy = e.clientY - finishedGesture.startY;
     const elapsed = Date.now() - finishedGesture.startTime;
 
-    // Horizontal swipe navigates between results while the art is not zoomed.
+    // Horizontal swipe navigates between results.
     if (
       Math.abs(dx) >= 56 &&
       Math.abs(dx) > Math.abs(dy) * 1.4 &&
@@ -1279,30 +1133,6 @@ function initReaderInteractions(stage) {
     ) {
       if (dx < 0) window.readerNext();
       else window.readerPrev();
-      return;
-    }
-
-    // Double-tap toggles zoom at the tapped point.
-    if (Math.abs(dx) < 12 && Math.abs(dy) < 12 && elapsed < 350) {
-      const now = Date.now();
-      const isDoubleTap =
-        now - readerLastTap < 320 &&
-        Math.hypot(
-          e.clientX - readerLastTapPos.x,
-          e.clientY - readerLastTapPos.y,
-        ) < 42;
-      if (isDoubleTap) {
-        readerLastTap = 0;
-        if (readerZoom.scale > 1.01) {
-          resetReaderZoom();
-        } else {
-          const rect = stage.getBoundingClientRect();
-          zoomReaderAt(2.4, e.clientX - rect.left, e.clientY - rect.top);
-        }
-      } else {
-        readerLastTap = now;
-        readerLastTapPos = { x: e.clientX, y: e.clientY };
-      }
     }
   };
 
@@ -1327,6 +1157,7 @@ function buildReaderContentHtml(card) {
   const imagePath = card.thumbnail
     ? card.thumbnail
     : `images/${setPrefix}/${card.card_id}.webp`;
+
   const versionLabel = isAlt
     ? `Alt art${altCount > 1 ? ` ${altNumber}/${altCount}` : ""}`
     : "Standard art";
@@ -1336,18 +1167,11 @@ function buildReaderContentHtml(card) {
 
   return `<article class="reader-card" data-card-id="${safeId}">
     <div class="reader-media">
-      <div class="reader-image-stage" id="reader-image-stage" aria-label="Card image. Pinch or double-tap to zoom.">
+      <div class="reader-image-stage" id="reader-image-stage" aria-label="Card image">
         <div class="reader-image-layer" id="reader-image-layer">
-          <img id="sheet-card-img" src="${imagePath}" width="800" height="1120" alt="${safeName}" draggable="false" loading="eager" decoding="async" onerror="this.onerror=null; this.src='${fallbackImage}'" />
+          <img id="sheet-card-img" src="${imagePath}" data-card-id="${safeId}" width="800" height="1120" alt="${safeName}" draggable="false" loading="eager" decoding="async" onerror="window.handleCardImageError?window.handleCardImageError(this):(this.onerror=null,this.src='${fallbackImage}')" />
         </div>
       </div>
-      <div class="reader-zoom-controls" role="group" aria-label="Image zoom">
-        <button type="button" class="reader-zoom-btn" id="reader-zoom-out" aria-label="Zoom out">−</button>
-        <span class="reader-zoom-level" id="reader-zoom-level" aria-live="polite">100%</span>
-        <button type="button" class="reader-zoom-btn" id="reader-zoom-in" aria-label="Zoom in">+</button>
-        <button type="button" class="reader-zoom-btn" id="reader-zoom-reset" aria-label="Reset zoom" title="Reset zoom"><i class="ti ti-refresh" aria-hidden="true"></i></button>
-      </div>
-      <p class="reader-zoom-hint">Pinch or double-tap to zoom · Swipe left/right for prev/next</p>
     </div>
     <div class="reader-info">
       <div class="reader-card-head">
@@ -1371,11 +1195,11 @@ function renderReaderContent({ scroll = "top" } = {}) {
   const container = document.getElementById("sheet-content");
   if (!card || !container) return;
   const previousScroll = container.scrollTop;
-  resetReaderZoomState();
+  resetReaderZoom();
   container.innerHTML = buildReaderContentHtml(card);
   container.scrollTop = scroll === "preserve" ? previousScroll : 0;
   initReaderInteractions(document.getElementById("reader-image-stage"));
-  applyReaderZoom();
+  resetReaderZoom();
 }
 
 function updateReaderBookmarkButton() {

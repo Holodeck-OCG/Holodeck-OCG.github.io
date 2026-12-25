@@ -1,4 +1,4 @@
-Setcode,"Card Name ""JP (EN)""",Image,Type,Rarity,Color,LIFE/HP,Tags,Baton Pass,Text,Alternate Art,Rarity,Alternate Art 2,Rarity
+﻿Setcode,"Card Name ""JP (EN)""",Image,Type,Rarity,Color,LIFE/HP,Tags,Baton Pass,Text,Alternate Art,Rarity,Alternate Art 2,Rarity
 hBP08-001,IRyS,,Oshi holomem,OSR,White,5,,,"Oshi Skill holo Power -2: Nephilim's Blessing
 [1/Turn] Choose 1 holomem on your stage. During this turn, the chosen holomem gets Arts+20. If the chosen holomem has purple cheer attached, it gets Arts+50 instead.
 
@@ -1379,3 +1379,229 @@ Arts: Relation Fantasy
 Cost: 2 yellow, 1 any color
 Power: 140+, +50 vs white
 [Collab Position Only] If your center holomem is a holomem with #Gen 3, this Arts gets +30.",,,,
+hBP01-028_P,IRyS,,Debut holomem,C,White,100,#EN #Promise #Singing,1,"Arts: HiRyS!
+Cost: 1 any color
+Power: 30
+
+Extra: You may include any number of this holomem in the deck",,HR,,
+hBP01-056_P,"鷹嶺ルイ
+(Takane Lui)",,Debut holomem,C,Red,100,#JP #holoX #Bird #Alcohol,1,"Arts: Did I Luive you waiting?
+Cost: 1 any color
+Power: 30
+
+Extra: You may include any number of this holomem in the deck",,HR,,
+hBP01-062_P,"小鳥遊キアラ
+(Takanashi Kiara)",,Debut holomem,C,Red,90,#EN #Myth #Bird,1,"Arts: Kikkeriki!
+Cost: 1 any color
+Power: 20+
+You may archive 1 card from your hand:This Arts gets +20.
+
+Extra: You may include any number of this holomem in the deck",,,,
+hBP02-018_P,"パヴォリア・レイネ
+(Pavolia Reine)",,Debut holomem,C,Green,100,#ID #ID Gen 2 #Bird #Painting,1,"Arts: Perhatian!
+Cost: 1 any color
+Power: 30
+
+Extra: You may include any number of this holomem in the deck",,HR,,
+hBP02-061_P,"一伊那尓栖
+(Ninomae Ina'nis)",,Debut holomem,C,Purple,140,#EN #Myth #Painting #Sea,1,"Arts: WAH!
+Cost: 1 any color
+Power: 10
+
+Extra: You may include any number of this holomem in the deck",,HR,,
+hBP03-037_P,"モココ・アビスガード
+(Mococo Abyssgard)",,Debut holomem,C,Red,80,#EN #Advent #Kemomimi,0,"Arts: I'm not Fuwawa, I'm Mococo
+Cost: 1 any color
+Power: 20
+If your center holomem is <Fuwawa Abyssgard>, this Arts requires -1 colorless.
+
+Extra: You may include any number of this holomem in the deck",,,,
+hBP03-040_P,"フワワ・アビスガード
+(Fuwawa Abyssgard)",,Debut holomem,C,Blue,100,#EN #Advent #Kemomimi,1,"Arts: I'm not a Chihuahua, I'm Fuwawa!
+Cost: 1 any color
+Power: 30
+
+Extra: You may include any number of this holomem in the deck",,,,
+hBP03-080_P,"音乃瀬奏
+(Otonose Kanade)",,Debut holomem,C,Yellow,130,#DEV_IS #ReGLOSS #Singing,1,"Arts: Do-Re-Mi-Fa-So-La-Si-Do!
+Cost: 1 any color
+Power: 20
+
+Arts: Aspiring Musician, Otonose Kanade~!
+Cost: 3 any color
+Power: 50
+
+Extra: You may include any number of this holomem in the deck",,HR,,
+hBP04-028_P,"セシリア・イマーグリーン
+(Cecilia Immergreen)",,Debut holomem,C,Green,100,#EN #Justice #Language,1,"Arts: Melody of Justice
+Cost: 1 any color
+Power: 30
+
+Extra: You may include any number of this holomem in the deck",,,,
+hBP08-005_P,"鷹嶺ルイ
+(Takane Lui)",,Oshi holomem,OSR,Purple,5,,,"Oshi Stage Skill: It's Already Friday Lui
+At the end of your turn, if your center holomem is <Takane Lui> and you have a collab holomem, draw cards until your hand has 4 cards.
+
+Oshi Skill holo Power -2: Hoisa Hoisa
+[1/Turn] Archive 2 cards from your hand. If you archived 2 cards with this ability, deal 50 special damage to your opponent's [center holomem and collab holomem] other than Debut.
+
+[OUR is the same as SEC but without the signature]",,SEC,,
+hBP08-008_P,IRyS,,Debut holomem,C,White,130,#EN #Promise #Singing,1,"Collab Effect: Promise of Spring
+If you went second and it is your first turn, choose 1 holomem on your stage with #Promise. During this turn, the chosen holomem gets Arts+30. Then, if there is purple cheer on your stage, draw 1 card.
+
+Arts: Budding Spring
+Cost: 1 any color
+Power: 30",,,,
+hBP08-012_P,IRyS,,1st holomem,R,White,160,#EN #Promise #Singing,1,"Bloom Effect: A Road Illuminated by Hope
+You may return 1 cheer from your stage to the bottom of the cheer deck: Send the top card of your cheer deck to your <IRyS>.
+
+Arts: One Part Angel, One Part Demon
+Cost: 1 white, 1 any color
+Power: 50
+If a purple cheer is attached to this holomem, deal 20 special damage to your opponent's center holomem.",,,,
+hBP08-017_P,"ときのそら
+(Tokino Sora)",,1st holomem,R,White,170,#JP #Gen 0 #Singing,1,"Collab Effect: ""Vah!""
+Reveal 1 <Ankimo> from your deck, and add it to hand. Then, shuffle the deck.
+
+Arts: Let's All Keep Moving Forward!
+Cost: 1 white, 1 any color
+Power: 40+
+If you have a 2nd holomem with #Gen 0 on your stage, this Arts gets +20.",,,,
+hBP08-017_P_02,"ときのそら
+(Tokino Sora)",,1st holomem,R,White,170,#JP #Gen 0 #Singing,1,"Collab Effect: ""Vah!""
+Reveal 1 <Ankimo> from your deck, and add it to hand. Then, shuffle the deck.
+
+Arts: Let's All Keep Moving Forward!
+Cost: 1 white, 1 any color
+Power: 40+
+If you have a 2nd holomem with #Gen 0 on your stage, this Arts gets +20.",,,,
+hBP08-021_P,"セシリア・イマーグリーン
+(Cecilia Immergreen)",,Debut holomem,C,Green,120,#EN #Justice #Language,0,"Collab Effect: Automaton, Roll Out!
+If you went second and it is your first turn, reveal 2 <Otomo> from your deck, and add them to hand. Then, shuffle the deck.
+
+Arts: Let the Festival Resound
+Cost: 1 any color
+Power: 30",,,,
+hBP08-034_P,"モココ・アビスガード
+(Mococo Abyssgard)",,Debut holomem,C,Red,120,#EN #Advent #Kemomimi,0,"Collab Effect: Trust in FUWAMOCO!
+If you went second and it is your first turn, place 1 debut holomem [<Fuwawa Abyssgard> and <Mococo Abyssgard>] each from your deck on stage. Then, shuffle the deck.
+
+Arts: Your Fuzzy Mococo
+Cost: 1 any color
+Power: 30",,,,
+hBP08-041_P,"小鳥遊キアラ
+(Takanashi Kiara)",,Debut holomem,C,Red,130,#EN #Myth #Bird,1,"Gift: Phoenix Style Aerobics
+During your opponent's turn, when this holomem is downed, you may return this holomem to hand instead of archive.
+
+Arts: It's a Real ""Fever Night""!!!
+Cost: 1 any color
+Power: 20
+Archive the top card of your deck.",,,,
+hBP08-047_P,"水宮枢
+(Mizumiya Su)",,Debut holomem,C,Blue,120,#DEV_IS #FLOW GLOW,1,"Collab Effect: Yes, Genius!
+If you went second and it is your first turn, draw 1 card, and draw 1 more card for each colorless required for your opponent's center holomem's baton pass.
+
+Arts: Is Your Su-Charge at 100%?
+Cost: 1 blue
+Power: 30",,,,
+hBP08-049_P,"水宮枢
+(Mizumiya Su)",,1st holomem,C,Blue,140,#DEV_IS #FLOW GLOW,1,"Gift: I Get You on the Phone All to Myself
+[Collab Position Only]While you have a center holomem with #FLOW GLOW, your opponent's holomem's Arts can only target your collab holomem. However, it excludes special damage.
+
+Arts: If It's Okay with You, Let's Talk More
+Cost: 1 blue, 1 any color
+Power: 50",,,,
+hBP08-053_P,"水宮枢
+(Mizumiya Su)",,2nd holomem,RR,Blue,160,#DEV_IS #FLOW GLOW,2,"Gift: Shupi-shuwa~~!!!!
+[Center Position Only] While your opponent's center holomem requires 5 or more colorless cheers for its baton pass, your opponent's center holomem requires +2 colorless cheers for its Arts.
+
+Arts: Deliver This Love
+Cost: 2 blue, 1 any color
+Power: 50, +50 vs white
+If your opponent's center holomem requires 5 or more colorless cheers for its baton pass, deal 100 special damage to 1 of your opponent's holomem other than Debut.",,,,
+hBP08-057_P,"フワワ・アビスガード
+(Fuwawa Abyssgard)",,1st holomem,R,Blue,180,#EN #Advent #Kemomimi,1,"Collab Effect: Swing in the Sunlight Filtering through the Trees
+You may choose any number of cheers on your stage, and reattach them to 1 of your <Mococo Abyssgard>. Then, if your stage has 8 or more cheers, during this turn, this holomem gets Arts+40.
+
+Arts: Two People Close Together
+Cost: 1 blue
+Power: 30+
+If a red cheer is attached to this holomem, this Arts gets +20.",,,,
+hBP08-060_P,FUWAMOCO,,1st holomem,R,Red/Blue,170,#EN #Advent #Kemomimi,1,"Gift: ""BAU"" DOL♡
+[Collab Position Only] Your Oshi Skill ""Moco-chan!"" has its ""[holo Power:-3]"" changed to ""[holo Power:-2]"".
+
+Arts: Together Forever♡
+Cost: 2 any color
+Power: 50
+If your Oshi holomem is blue <FUWAMOCO>, put the top card of your deck to holo Power.
+
+Extra: This holomem is also regarded as <Fuwawa Abyssgard> <Mococo Abyssgard>",,,,
+hBP08-061_P,"鷹嶺ルイ
+(Takane Lui)",,Debut holomem,C,Purple,120,#JP #holoX #Bird #Alcohol,1,"Collab Effect: Secret Society Hospitality
+If you went second and it is your first turn, and your Oshi holomem is <Takane Lui>, your opponent adds the top card of their holo Power to hand.
+
+Arts: Have Some holoX Coffee
+Cost: 1 any color
+Power: 30",,,,
+hBP08-062_P,"鷹嶺ルイ
+(Takane Lui)",,Debut holomem,U,Purple,130,#JP #holoX #Bird #Alcohol,1,"Collab Effect: Prepared to be Taken Down
+You may archive 1 card from your hand: Place 1 Debut holomem with Extra ""You may include any number of this holomem in the deck"" from your deck on stage. Then, shuffle the deck.
+
+Arts: The Will to Take Down
+Cost: 1 any color
+Power: 20",,,,
+hBP08-063_P,"鷹嶺ルイ
+(Takane Lui)",,1st holomem,C,Purple,150,#JP #holoX #Bird #Alcohol,1,"Collab Effect: holoX Deal
+Look at the top 3 cards of your deck. Reveal 1 holomem with #holoX from among them, and add it to hand. Then, return the remaining cards to the bottom of the deck in any order.
+
+Arts: How Do You Like It???
+Cost: 1 purple
+Power: 40",,,,
+hBP08-068_P,"一伊那尓栖
+(Ninomae Ina'nis)",,Debut holomem,C,Purple,140,#EN #Myth #Painting #Sea,1,"Collab Effect: Tako This!
+If you went second and it is your first turn, during this turn, all of your opponent's holomem are regarded as holomem with all colors.
+
+Arts: Dreamt I Went Outside
+Cost: 1 purple
+Power: 10
+Deal 20 special damage to your opponent's center holomem and collab holomem with a different color to their Oshi holomem.",,,,
+hBP08-070_P,"一伊那尓栖
+(Ninomae Ina'nis)",,1st holomem,C,Purple,180,#EN #Myth #Painting #Sea,2,"Collab Effect: Ina Imagination
+Reveal 1 <Takodachi> from your deck, and add it to hand. Then, shuffle the deck.
+
+Arts: My Lifelong Friend
+Cost: 1 purple
+Power: 30
+Restore 10 HP to 1 of your holomem with #Myth for each holomem on your opponent's stage with a different color to their Oshi holomem.",,,,
+hBP08-077_P,"音乃瀬奏
+(Otonose Kanade)",,Debut holomem,C,Yellow,120,#DEV_IS #ReGLOSS #Singing,1,"Collab Effect: Please Listen to My Cover Song
+If you went second and it is your first turn, reveal 1 [1st holomem <Otonose Kanade> and/or <Recorder>] each from your deck, and add them to hand. Then, shuffle the deck.
+
+Arts: Kanade Standby
+Cost: 1 any color
+Power: 20",,,,
+hBP08-079_P,"音乃瀬奏
+(Otonose Kanade)",,1st holomem,C,Yellow,170,#DEV_IS #ReGLOSS #Singing,1,"Gift: Dawn Diva
+While you have a 2nd holomem with #ReGLOSS on your stage, this holomem gets +50 HP.
+
+Arts: Pure Singing Voice
+Cost: 1 any color
+Power: 10
+You may send 1 cheer from your archive to your center holomem with #ReGLOSS.",,,,
+hBP08-085_P,"不知火フレア
+(Shiranui Flare)",,Debut holomem,C,Yellow,120,#JP #Gen 3 #Half-Elf,1,"Collab Effect: Holding Hands Feels So Warm
+You may archive 1 card from your hand: Return 1 [Debut holomem, 1st holomem or Spot holomem] from your archive to hand.
+
+Arts: You're Not Very Good at Hiding Your Embarrassment
+Cost: 1 any color
+Power: 10",,,,
+hBP08-092_P,"思い出のドーナツショップ
+(Donut Shop Full of Memories)",,Support (Event),U,,,,,"LIMITED: Only one can be used per turn.
+
+Reveal 1 [<Fuwawa Abyssgard> and/or <Mococo Abyssgard>] each from your deck, and add them to hand. Then, shuffle the deck. If your life is less than your opponent's, deal 20 special damage to 1 of your opponent's holomem.",,,,
+hBP08-094_P,"パパは仕事を辞める
+(Papa Quits His Job)",,Support (Event),U,,,,,"LIMITED: Only one can be used per turn.
+
+This card can only be used if you have a collab holomem.
+
+Choose your center holomem. During your opponent's next turn, when the chosen holomem would take Arts damage for the first time while in the center position, that holomem takes -300 damage.",,,,

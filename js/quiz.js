@@ -183,7 +183,7 @@ window.startQuiz = function(mode) {
     if (mode === 'visual') {
         const setPrefix = correctCard.card_id.split('-')[0];
         const imagePath = `images/${setPrefix}/${correctCard.card_id}.webp`;
-        displayArea.innerHTML = `<img id="quiz-art" src="${imagePath}" class="quiz-image silhouette-mode" onerror="this.src=''; this.alt='Image not found'; this.classList.remove('silhouette-mode');" />`;
+        displayArea.innerHTML = `<img id="quiz-art" src="${imagePath}" class="quiz-image silhouette-mode" onerror="window.handleCardImageError&&window.handleCardImageError(this)" />`;
     } else {
         let hiddenText = correctCard.skills_text;
 
