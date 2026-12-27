@@ -181,6 +181,8 @@ async function initWeeklyChampion() {
     const oshiImg = document.getElementById("wc-oshi-img");
     const oshiCap = document.getElementById("wc-oshi-cap");
     if (oshiImg && oshiCard) {
+      oshiImg.dataset.cardId = oshiCard.card_id;
+      oshiImg.onerror = () => window.handleCardImageError && window.handleCardImageError(oshiImg);
       oshiImg.src = getImagePath(oshiCard.card_id);
       oshiImg.alt = `${oshiCard.card_name} card`;
     } else if (oshiImg && photos[0]) {
@@ -352,6 +354,8 @@ async function initOshiOfTheHour() {
   );
   const selected = oshiCards.length > 0 ? oshiCards[Math.floor(Math.random() * oshiCards.length)] : masterCardPool[0];
   
+  oshiCard.dataset.cardId = selected.card_id;
+  oshiCard.onerror = () => window.handleCardImageError && window.handleCardImageError(oshiCard);
   oshiCard.src = getImagePath(selected.card_id);
   oshiCard.alt = `${selected.card_name} card`;
   oshiName.textContent = selected.card_name;
@@ -393,6 +397,8 @@ function initHeroStack() {
     <figure class="stack-card ${className}">
       <img
         src="${escapeHtml(getImagePath(card.card_id))}"
+        data-card-id="${escapeHtml(card.card_id)}"
+        onerror="window.handleCardImageError&&window.handleCardImageError(this)"
         alt=""
         width="320"
         height="447"
