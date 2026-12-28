@@ -16,7 +16,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="images/holodeck-icon-180.png" />
     <link rel="stylesheet" href="css/theme.css?v=1.11.1" />
     <link rel="stylesheet" href="css/component.css?v=1.11.1" />
-    <link rel="stylesheet" href="css/landing.css?v=1.11.1" />
+    <link rel="stylesheet" href="css/landing.css?v=1.11.2" />
     <link rel="stylesheet" href="css/polish.css?v=1.11.1" />
     <script src="js/polish.js?v=1.11.1" defer></script>
     <script src="js/version.js?v=1.11.1"></script>
@@ -260,8 +260,119 @@
           Also inside:
           <a href="Modern-Library.html">Bookmarks</a>,
           <a href="daily.html">Daily Gauntlet</a>,
+          <a href="learn/">JP Trainer</a>,
           and <a href="Modern-Library.html">English + Japanese card text</a>.
         </p>
+      </section>
+
+      <!-- ── JP TRAINER / TRANSLATION SHOWCASE ── -->
+      <section class="jp-trainer-section" id="jp-trainer-section" aria-labelledby="jp-trainer-heading">
+        <div class="jp-trainer-card">
+          <div class="jp-trainer-copy">
+            <span class="jp-trainer-badge">
+              <i class="ti ti-language" aria-hidden="true"></i>
+              New · JP Trainer
+            </span>
+            <h2 class="jp-trainer-title" id="jp-trainer-heading">
+              Read Japanese card text without guessing.
+            </h2>
+            <p class="jp-trainer-desc">
+              A free 7-day katakana and card-effect trainer built for hololive OCG,
+              with stroke-order animation, native JP audio, and real effect breakdowns.
+            </p>
+
+            <!-- Interactive mini-decoder preview -->
+            <div class="jp-decoder" aria-label="Interactive card keyword preview">
+              <div class="jp-decoder-head">
+                <span class="jp-decoder-kicker">Try a keyword</span>
+                <span class="jp-decoder-hint">Tap to decode</span>
+              </div>
+              <div class="jp-decoder-tabs" role="tablist" aria-label="Sample katakana keywords">
+                <button
+                  type="button"
+                  class="jp-decoder-tab is-active"
+                  role="tab"
+                  aria-selected="true"
+                  data-jp="ブルーム"
+                  data-romaji="bu-rū-mu"
+                  data-meaning="Bloom"
+                  data-note="Evolve a Debut or 1st holomem to the next tier."
+                >ブルーム</button>
+                <button
+                  type="button"
+                  class="jp-decoder-tab"
+                  role="tab"
+                  aria-selected="false"
+                  data-jp="コラボ"
+                  data-romaji="ko-ra-bo"
+                  data-meaning="Collab"
+                  data-note="Move a backstage holomem to the Collab position."
+                >コラボ</button>
+                <button
+                  type="button"
+                  class="jp-decoder-tab"
+                  role="tab"
+                  aria-selected="false"
+                  data-jp="ダメージ"
+                  data-romaji="da-mē-ji"
+                  data-meaning="Damage"
+                  data-note="Deal damage to the opposing holomem."
+                >ダメージ</button>
+              </div>
+              <div class="jp-decoder-output" id="jp-decoder-output" aria-live="polite">
+                <div class="jp-decoder-eq">
+                  <span class="jp-decoder-jp" id="jp-decoder-jp">ブルーム</span>
+                  <span class="jp-decoder-arrow" aria-hidden="true">→</span>
+                  <span class="jp-decoder-romaji" id="jp-decoder-romaji">bu-rū-mu</span>
+                  <span class="jp-decoder-meaning" id="jp-decoder-meaning">Bloom</span>
+                </div>
+                <p class="jp-decoder-note" id="jp-decoder-note">
+                  Evolve a Debut or 1st holomem to the next tier.
+                </p>
+              </div>
+            </div>
+
+            <div class="jp-trainer-meta" aria-label="Trainer highlights">
+              <div class="jp-trainer-meta-item">
+                <strong>7 Days</strong>
+                <span>Guided katakana path</span>
+              </div>
+              <div class="jp-trainer-meta-item">
+                <strong>Offline PWA</strong>
+                <span>Study at locals</span>
+              </div>
+              <div class="jp-trainer-meta-item">
+                <strong>Audio + Strokes</strong>
+                <span>Listen &amp; trace</span>
+              </div>
+            </div>
+
+            <div class="jp-trainer-actions">
+              <a class="spotlight-cta jp-trainer-cta" href="learn/">
+                <i class="ti ti-arrow-up-right" aria-hidden="true"></i>
+                <span>Open JP Trainer</span>
+              </a>
+              <span class="jp-trainer-free">Free · No account needed</span>
+            </div>
+          </div>
+
+          <figure class="jp-trainer-visual">
+            <div class="jp-trainer-frame">
+              <img
+                src="images/jp-trainer-showcase.webp"
+                alt="Isometric illustration of stylized trading cards featuring katakana characters ア, カ, and ホ in slate and cyan"
+                width="960"
+                height="720"
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption class="jp-trainer-chip">
+                <span class="jp-trainer-chip-kana">ア → A</span>
+                <span class="jp-trainer-chip-label">Interactive Guide</span>
+              </figcaption>
+            </div>
+          </figure>
+        </div>
       </section>
 
       <!-- ── LATEST SETS CAROUSEL ── -->
@@ -378,6 +489,7 @@
             <li><a href="Modern-Library.html">Card Library</a></li>
             <li><a href="deckbuilder.html">Deck Builder</a></li>
             <li><a href="tournaments.html">Winning Decks</a></li>
+            <li><a href="learn/">JP Trainer</a></li>
             <li><a href="quiz.html">Quiz</a></li>
           </ul>
         </nav>
@@ -512,5 +624,30 @@
     </script>
     <script type="module" src="js/about-modal.js?v=1.11.1"></script>
     <script type="module" src="js/landing.js?v=1.11.10" defer></script>
+    <script>
+      // Interactive mini keyword decoder inside the JP Trainer showcase section
+      (() => {
+        const tabs = document.querySelectorAll('.jp-decoder-tab');
+        if (!tabs.length) return;
+        const elJp = document.getElementById('jp-decoder-jp');
+        const elRomaji = document.getElementById('jp-decoder-romaji');
+        const elMeaning = document.getElementById('jp-decoder-meaning');
+        const elNote = document.getElementById('jp-decoder-note');
+        tabs.forEach((tab) => {
+          tab.addEventListener('click', () => {
+            tabs.forEach((t) => {
+              t.classList.remove('is-active');
+              t.setAttribute('aria-selected', 'false');
+            });
+            tab.classList.add('is-active');
+            tab.setAttribute('aria-selected', 'true');
+            if (elJp) elJp.textContent = tab.dataset.jp || '';
+            if (elRomaji) elRomaji.textContent = tab.dataset.romaji || '';
+            if (elMeaning) elMeaning.textContent = tab.dataset.meaning || '';
+            if (elNote) elNote.textContent = tab.dataset.note || '';
+          });
+        });
+      })();
+    </script>
   </body>
 </html>
