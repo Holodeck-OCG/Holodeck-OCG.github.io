@@ -112,13 +112,18 @@ function Search-Cards {
                 $text = if ($textIdx -ge 0 -and $textIdx -lt $cols.Count) { $cols[$textIdx] } else { "" }
 
                 $reasons = New-Object System.Collections.ArrayList
-                if ($name.IndexOf($term, [System.StringComparison]::OrdinalIgnoreCase) -ge 0) {
+                $escapedTerm = [regex]::Escape($term)
+                $nameTagPattern = "(?i)\b$escapedTerm"
+                # In Effect text, only match inside <...> card-name references or as a standalone word
+                # so short names like "Ina" don't match inside words like "original" or "finally".
+                $effectRefPattern = "(?i)(<[^>]*\b$escapedTerm[^>]*>|\b$escapedTerm\b)"
+                if ($name -match $nameTagPattern) {
                     [void]$reasons.Add("Name")
                 }
-                if ($tags.IndexOf($term, [System.StringComparison]::OrdinalIgnoreCase) -ge 0) {
+                if ($tags -match $nameTagPattern) {
                     [void]$reasons.Add("Tag")
                 }
-                if ($text.IndexOf($term, [System.StringComparison]::OrdinalIgnoreCase) -ge 0) {
+                if ($text -match $effectRefPattern) {
                     [void]$reasons.Add("Effect")
                 }
 
